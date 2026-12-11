@@ -104,7 +104,16 @@
       "name": "Farhan Ali Qadri",
       "nameUrdu": "فرحان علی قادری",
       "subtitle": "نبي سائين نور آ",
-      "naats": []
+      "naats": [
+        {
+          "id": "naat-1797025470706",
+          "title": "Nabi Sain Noor AA",
+          "titleUrdu": "نبي سائين نور آ",
+          "duration": "04:35",
+          "audioUrl": "https://raw.githubusercontent.com/abidoflove-prog/islami-app-data/main/audio/1797025459402-nabisainnooraaa-download-from-ytpak.com.mp3",
+          "lyrics": ""
+        }
+      ]
     }
   ]
 }
