@@ -1,0 +1,486 @@
+{
+  "title": "Quran Sharif — 30 Paras",
+  "titleUrdu": "قرآنِ شریف — تیس پارے",
+  "paras": [
+    {
+      "number": 1,
+      "name": "Alif Laam Meem",
+      "nameArabic": "الٓمّٓ",
+      "nameUrdu": "پارہ ۱ — الٓمّٓ",
+      "range": "سورۃ الفاتحہ ۱ تا سورۃ البقرہ ۱۴۱",
+      "bismillah": true,
+      "start": {
+        "chapter": 1,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 2,
+        "verse": 141
+      }
+    },
+    {
+      "number": 2,
+      "name": "Sayaqool",
+      "nameArabic": "سَيَقُولُ",
+      "nameUrdu": "پارہ ۲ — سَيَقُولُ",
+      "range": "سورۃ البقرہ ۱۴۲ تا ۲۵۲",
+      "bismillah": false,
+      "start": {
+        "chapter": 2,
+        "verse": 142
+      },
+      "end": {
+        "chapter": 2,
+        "verse": 252
+      }
+    },
+    {
+      "number": 3,
+      "name": "Tilkal Rusul",
+      "nameArabic": "تِلْكَ الرُّسُلُ",
+      "nameUrdu": "پارہ ۳ — تِلْكَ الرُّسُلُ",
+      "range": "سورۃ البقرہ ۲۵۳ تا آل عمران ۹۲",
+      "bismillah": false,
+      "start": {
+        "chapter": 2,
+        "verse": 253
+      },
+      "end": {
+        "chapter": 3,
+        "verse": 92
+      }
+    },
+    {
+      "number": 4,
+      "name": "Lan Tanaaloo",
+      "nameArabic": "لَنْ تَنَالُوا",
+      "nameUrdu": "پارہ ۴ — لَنْ تَنَالُوا",
+      "range": "آل عمران ۹۳ تا النساء ۲۳",
+      "bismillah": false,
+      "start": {
+        "chapter": 3,
+        "verse": 93
+      },
+      "end": {
+        "chapter": 4,
+        "verse": 23
+      }
+    },
+    {
+      "number": 5,
+      "name": "Wal Mohsanat",
+      "nameArabic": "وَالْمُحْصَنَاتُ",
+      "nameUrdu": "پارہ ۵ — وَالْمُحْصَنَاتُ",
+      "range": "النساء ۲۴ تا ۱۴۷",
+      "bismillah": false,
+      "start": {
+        "chapter": 4,
+        "verse": 24
+      },
+      "end": {
+        "chapter": 4,
+        "verse": 147
+      }
+    },
+    {
+      "number": 6,
+      "name": "La Yuhibbullah",
+      "nameArabic": "لَا يُحِبُّ اللّٰهُ",
+      "nameUrdu": "پارہ ۶ — لَا يُحِبُّ اللّٰهُ",
+      "range": "النساء ۱۴۸ تا المائدہ ۸۱",
+      "bismillah": false,
+      "start": {
+        "chapter": 4,
+        "verse": 148
+      },
+      "end": {
+        "chapter": 5,
+        "verse": 81
+      }
+    },
+    {
+      "number": 7,
+      "name": "Wa Iza Samiu",
+      "nameArabic": "وَإِذَا سَمِعُوا",
+      "nameUrdu": "پارہ ۷ — وَإِذَا سَمِعُوا",
+      "range": "المائدہ ۸۲ تا الانعام ۱۱۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 5,
+        "verse": 82
+      },
+      "end": {
+        "chapter": 6,
+        "verse": 110
+      }
+    },
+    {
+      "number": 8,
+      "name": "Wa Lau Annana",
+      "nameArabic": "وَلَوْ أَنَّنَا",
+      "nameUrdu": "پارہ ۸ — وَلَوْ أَنَّنَا",
+      "range": "الانعام ۱۱۱ تا الاعراف ۸۷",
+      "bismillah": false,
+      "start": {
+        "chapter": 6,
+        "verse": 111
+      },
+      "end": {
+        "chapter": 7,
+        "verse": 87
+      }
+    },
+    {
+      "number": 9,
+      "name": "Qalal Malao",
+      "nameArabic": "قَالَ الْمَلَأُ",
+      "nameUrdu": "پارہ ۹ — قَالَ الْمَلَأُ",
+      "range": "الاعراف ۸۸ تا الانفال ۴۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 7,
+        "verse": 88
+      },
+      "end": {
+        "chapter": 8,
+        "verse": 40
+      }
+    },
+    {
+      "number": 10,
+      "name": "Wa A'lamu",
+      "nameArabic": "وَاعْلَمُوا",
+      "nameUrdu": "پارہ ۱۰ — وَاعْلَمُوا",
+      "range": "الانفال ۴۱ تا التوبہ ۹۲",
+      "bismillah": false,
+      "start": {
+        "chapter": 8,
+        "verse": 41
+      },
+      "end": {
+        "chapter": 9,
+        "verse": 92
+      }
+    },
+    {
+      "number": 11,
+      "name": "Yatazeroon",
+      "nameArabic": "يَعْتَذِرُونَ",
+      "nameUrdu": "پارہ ۱۱ — يَعْتَذِرُونَ",
+      "range": "التوبہ ۹۳ تا ہود ۵",
+      "bismillah": false,
+      "start": {
+        "chapter": 9,
+        "verse": 93
+      },
+      "end": {
+        "chapter": 11,
+        "verse": 5
+      }
+    },
+    {
+      "number": 12,
+      "name": "Wa Mamin Da'abat",
+      "nameArabic": "وَمَا مِنْ دَابَّةٍ",
+      "nameUrdu": "پارہ ۱۲ — وَمَا مِنْ دَابَّةٍ",
+      "range": "ہود ۶ تا یوسف ۵۲",
+      "bismillah": false,
+      "start": {
+        "chapter": 11,
+        "verse": 6
+      },
+      "end": {
+        "chapter": 12,
+        "verse": 52
+      }
+    },
+    {
+      "number": 13,
+      "name": "Wa Ma Ubrioo",
+      "nameArabic": "وَمَا أُبَرِّئُ",
+      "nameUrdu": "پارہ ۱۳ — وَمَا أُبَرِّئُ",
+      "range": "یوسف ۵۳ تا الحجر ۱",
+      "bismillah": false,
+      "start": {
+        "chapter": 12,
+        "verse": 53
+      },
+      "end": {
+        "chapter": 14,
+        "verse": 52
+      }
+    },
+    {
+      "number": 14,
+      "name": "Rubama",
+      "nameArabic": "رُبَمَا",
+      "nameUrdu": "پارہ ۱۴ — رُبَمَا",
+      "range": "الحجر ۲ تا النحل ۱۲۸",
+      "bismillah": false,
+      "start": {
+        "chapter": 15,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 16,
+        "verse": 128
+      }
+    },
+    {
+      "number": 15,
+      "name": "Subhanallazi",
+      "nameArabic": "سُبْحَانَ الَّذِي",
+      "nameUrdu": "پارہ ۱۵ — سُبْحَانَ الَّذِي",
+      "range": "بنی اسرائیل ۱ تا الکہف ۷۴",
+      "bismillah": false,
+      "start": {
+        "chapter": 17,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 18,
+        "verse": 74
+      }
+    },
+    {
+      "number": 16,
+      "name": "Qal Alam",
+      "nameArabic": "قَالَ أَلَمْ",
+      "nameUrdu": "پارہ ۱۶ — قَالَ أَلَمْ",
+      "range": "الکہف ۷۵ تا طٰہٰ ۱۳۵",
+      "bismillah": false,
+      "start": {
+        "chapter": 18,
+        "verse": 75
+      },
+      "end": {
+        "chapter": 20,
+        "verse": 135
+      }
+    },
+    {
+      "number": 17,
+      "name": "Iqtaraba",
+      "nameArabic": "اِقْتَرَبَ",
+      "nameUrdu": "پارہ ۱۷ — اِقْتَرَبَ",
+      "range": "الانبیاء ۱ تا الحج ۷۸",
+      "bismillah": false,
+      "start": {
+        "chapter": 21,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 22,
+        "verse": 78
+      }
+    },
+    {
+      "number": 18,
+      "name": "Qadd Aflaha",
+      "nameArabic": "قَدْ أَفْلَحَ",
+      "nameUrdu": "پارہ ۱۸ — قَدْ أَفْلَحَ",
+      "range": "المؤمنون ۱ تا الفرقان ۲۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 23,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 25,
+        "verse": 20
+      }
+    },
+    {
+      "number": 19,
+      "name": "Wa Qalallazina",
+      "nameArabic": "وَقَالَ الَّذِينَ",
+      "nameUrdu": "پارہ ۱۹ — وَقَالَ الَّذِينَ",
+      "range": "الفرقان ۲۱ تا النمل ۵۵",
+      "bismillah": false,
+      "start": {
+        "chapter": 25,
+        "verse": 21
+      },
+      "end": {
+        "chapter": 27,
+        "verse": 55
+      }
+    },
+    {
+      "number": 20,
+      "name": "A'man Khalaq",
+      "nameArabic": "أَمَّنْ خَلَقَ",
+      "nameUrdu": "پارہ ۲۰ — أَمَّنْ خَلَقَ",
+      "range": "النمل ۵۶ تا العنکبوت ۴۵",
+      "bismillah": false,
+      "start": {
+        "chapter": 27,
+        "verse": 56
+      },
+      "end": {
+        "chapter": 29,
+        "verse": 45
+      }
+    },
+    {
+      "number": 21,
+      "name": "Utlu Ma Oohi",
+      "nameArabic": "اُتْلُ مَا أُوحِيَ",
+      "nameUrdu": "پارہ ۲۱ — اُتْلُ مَا أُوحِيَ",
+      "range": "العنکبوت ۴۶ تا الاحزاب ۳۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 29,
+        "verse": 46
+      },
+      "end": {
+        "chapter": 33,
+        "verse": 30
+      }
+    },
+    {
+      "number": 22,
+      "name": "Wa Manyaqnut",
+      "nameArabic": "وَمَنْ يَّقْنُتْ",
+      "nameUrdu": "پارہ ۲۲ — وَمَنْ يَّقْنُتْ",
+      "range": "الاحزاب ۳۱ تا یٰسٓ ۲۷",
+      "bismillah": false,
+      "start": {
+        "chapter": 33,
+        "verse": 31
+      },
+      "end": {
+        "chapter": 36,
+        "verse": 27
+      }
+    },
+    {
+      "number": 23,
+      "name": "Wa Mali",
+      "nameArabic": "وَمَا لِيَ",
+      "nameUrdu": "پارہ ۲۳ — وَمَا لِيَ",
+      "range": "یٰسٓ ۲۸ تا الزمر ۳۱",
+      "bismillah": false,
+      "start": {
+        "chapter": 36,
+        "verse": 28
+      },
+      "end": {
+        "chapter": 39,
+        "verse": 31
+      }
+    },
+    {
+      "number": 24,
+      "name": "Faman Azlam",
+      "nameArabic": "فَمَنْ أَظْلَمُ",
+      "nameUrdu": "پارہ ۲۴ — فَمَنْ أَظْلَمُ",
+      "range": "الزمر ۳۲ تا حٰمٓ السجدہ ۴۶",
+      "bismillah": false,
+      "start": {
+        "chapter": 39,
+        "verse": 32
+      },
+      "end": {
+        "chapter": 41,
+        "verse": 46
+      }
+    },
+    {
+      "number": 25,
+      "name": "Elahe Yuruddo",
+      "nameArabic": "إِلَيْهِ يُرَدُّ",
+      "nameUrdu": "پارہ ۲۵ — إِلَيْهِ يُرَدُّ",
+      "range": "حٰمٓ السجدہ ۴۷ تا الجاثیہ ۳۷",
+      "bismillah": false,
+      "start": {
+        "chapter": 41,
+        "verse": 47
+      },
+      "end": {
+        "chapter": 45,
+        "verse": 37
+      }
+    },
+    {
+      "number": 26,
+      "name": "Ha'a Meem",
+      "nameArabic": "حٰمٓ",
+      "nameUrdu": "پارہ ۲۶ — حٰمٓ",
+      "range": "الاحقاف ۱ تا الذاریات ۳۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 46,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 51,
+        "verse": 30
+      }
+    },
+    {
+      "number": 27,
+      "name": "Qala Fama Khatbukum",
+      "nameArabic": "قَالَ فَمَا خَطْبُكُمْ",
+      "nameUrdu": "پارہ ۲۷ — قَالَ فَمَا خَطْبُكُمْ",
+      "range": "الذاریات ۳۱ تا الحدید ۲۹",
+      "bismillah": false,
+      "start": {
+        "chapter": 51,
+        "verse": 31
+      },
+      "end": {
+        "chapter": 57,
+        "verse": 29
+      }
+    },
+    {
+      "number": 28,
+      "name": "Qadd Sami Allah",
+      "nameArabic": "قَدْ سَمِعَ اللّٰهُ",
+      "nameUrdu": "پارہ ۲۸ — قَدْ سَمِعَ اللّٰهُ",
+      "range": "المجادلہ ۱ تا التحریم ۱۲",
+      "bismillah": false,
+      "start": {
+        "chapter": 58,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 66,
+        "verse": 12
+      }
+    },
+    {
+      "number": 29,
+      "name": "Tabarakallazi",
+      "nameArabic": "تَبَارَكَ الَّذِي",
+      "nameUrdu": "پارہ ۲۹ — تَبَارَكَ الَّذِي",
+      "range": "الملک ۱ تا المرسلات ۵۰",
+      "bismillah": false,
+      "start": {
+        "chapter": 67,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 77,
+        "verse": 50
+      }
+    },
+    {
+      "number": 30,
+      "name": "Amma Yatasa'aloon",
+      "nameArabic": "عَمَّ يَتَسَاءَلُونَ",
+      "nameUrdu": "پارہ ۳۰ — عَمَّ يَتَسَاءَلُونَ",
+      "range": "النبأ ۱ تا الناس ۶",
+      "bismillah": true,
+      "start": {
+        "chapter": 78,
+        "verse": 1
+      },
+      "end": {
+        "chapter": 114,
+        "verse": 6
+      }
+    }
+  ]
+}

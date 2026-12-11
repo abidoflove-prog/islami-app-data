@@ -1,0 +1,220 @@
+{
+  "title": "Quran Sharif — 114 Surahs",
+  "titleUrdu": "قرآنِ شریف — ۱۱۴ سورتیں",
+  "surahs": [
+    {
+      "number": 1, "name": "Al-Fatihah", "nameArabic": "الْفَاتِحَة", "nameUrdu": "سورۃ الفاتحہ", "type": "مکی", "ayahCount": 7, "bismillah": false,
+      "ayahs": [
+        { "number": 1, "arabic": "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ", "urdu": "اللہ کے نام سے شروع جو نہایت مہربان رحم والا ہے۔" },
+        { "number": 2, "arabic": "اَلْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ", "urdu": "سب تعریفیں اللہ ہی کے لیے ہیں جو تمام جہانوں کا پالنے والا ہے۔" },
+        { "number": 3, "arabic": "الرَّحْمٰنِ الرَّحِيمِ", "urdu": "بڑا مہربان نہایت رحم والا۔" },
+        { "number": 4, "arabic": "مَالِكِ يَوْمِ الدِّينِ", "urdu": "روزِ جزا کا مالک ہے۔" },
+        { "number": 5, "arabic": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "urdu": "ہم تیری ہی عبادت کرتے ہیں اور تجھ ہی سے مدد مانگتے ہیں۔" },
+        { "number": 6, "arabic": "اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "urdu": "ہمیں سیدھے راستے پر چلا۔" },
+        { "number": 7, "arabic": "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "urdu": "ان لوگوں کا راستہ جن پر تو نے انعام فرمایا، نہ کہ ان کا جن پر غضب کیا گیا اور نہ گمراہوں کا۔" }
+      ]
+    },
+    {
+      "number": 2, "name": "Al-Baqarah", "nameArabic": "الْبَقَرَة", "nameUrdu": "سورۃ البقرہ", "type": "مدنی", "ayahCount": 286, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "الٓمّٓ", "urdu": "الف لام میم۔" },
+        { "number": 2, "arabic": "ذٰلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِّلْمُتَّقِينَ", "urdu": "یہ وہ عظیم کتاب ہے جس میں کوئی شک نہیں، پرہیزگاروں کے لیے ہدایت ہے۔" },
+        { "number": 3, "arabic": "الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلَاةَ وَمِمَّا رَزَقْنَاهُمْ يُنْفِقُونَ", "urdu": "جو غیب پر ایمان لاتے ہیں اور نماز قائم کرتے ہیں اور جو کچھ ہم نے انہیں دیا ہے اس میں سے خرچ کرتے ہیں۔" },
+        { "number": 4, "arabic": "وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ", "urdu": "اور جو ایمان لاتے ہیں اس پر جو آپ کی طرف نازل کیا گیا اور جو آپ سے پہلے نازل کیا گیا اور آخرت پر یقین رکھتے ہیں۔" },
+        { "number": 5, "arabic": "أُولٰئِكَ عَلٰى هُدًى مِّنْ رَّبِّهِمْ وَأُولٰئِكَ هُمُ الْمُفْلِحُونَ", "urdu": "یہی لوگ اپنے رب کی طرف سے ہدایت پر ہیں اور یہی کامیاب ہونے والے ہیں۔" }
+      ]
+    },
+    { "number": 3, "name": "Aal-e-Imran", "nameArabic": "آلِ عِمْرَان", "nameUrdu": "سورۃ آل عمران", "type": "مدنی", "ayahCount": 200, "bismillah": true, "ayahs": [] },
+    {
+      "number": 4, "name": "An-Nisa", "nameArabic": "النِّسَاء", "nameUrdu": "سورۃ النساء", "type": "مدنی", "ayahCount": 176, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "يٰأَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُمْ مِّنْ نَّفْسٍ وَّاحِدَةٍ وَّخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَّنِسَاءً ۚ وَاتَّقُوا اللّٰهَ الَّذِي تَسَاءَلُونَ بِهِ وَالْأَرْحَامَ ۚ إِنَّ اللّٰهَ كَانَ عَلَيْكُمْ رَقِيبًا", "urdu": "اے لوگو! اپنے رب سے ڈرو جس نے تمہیں ایک جان سے پیدا کیا اور اسی سے اس کا جوڑا پیدا کیا اور ان دونوں سے کثرت سے مرد و عورت پھیلا دیے۔" },
+        { "number": 2, "arabic": "وَآتُوا الْيَتَامٰى أَمْوَالَهُمْ وَلَا تَتَبَدَّلُوا الْخَبِيثَ بِالطَّيِّبِ وَلَا تَأْكُلُوا أَمْوَالَهُمْ إِلٰى أَمْوَالِكُمْ ۚ إِنَّهُ كَانَ حُوبًا كَبِيرًا", "urdu": "اور یتیموں کو ان کے مال دے دو اور پاک چیز کے بدلے ناپاک چیز نہ بدلو اور ان کے مال اپنے مالوں کے ساتھ ملا کر نہ کھاؤ۔" },
+        { "number": 3, "arabic": "وَإِنْ خِفْتُمْ أَلَّا تُقْسِطُوا فِي الْيَتَامٰى فَانْكِحُوا مَا طَابَ لَكُمْ مِّنَ النِّسَاءِ مَثْنٰى وَثُلَاثَ وَرُبَاعَ ۖ فَإِنْ خِفْتُمْ أَلَّا تَعْدِلُوا فَوَاحِدَةً أَوْ مَا مَلَكَتْ أَيْمَانُكُمْ ۚ ذٰلِكَ أَدْنٰى أَلَّا تَعُولُوا", "urdu": "اور اگر تمہیں اندیشہ ہو کہ یتیم لڑکیوں کے معاملے میں انصاف نہ کر سکو گے تو جو عورتیں تمہیں پسند ہوں ان سے نکاح کر لو، اور اگر انصاف نہ کر سکنے کا خوف ہو تو ایک ہی کافی ہے۔" },
+        { "number": 4, "arabic": "وَآتُوا النِّسَاءَ صَدُقَاتِهِنَّ نِحْلَةً ۚ فَإِنْ طِبْنَ لَكُمْ عَنْ شَيْءٍ مِّنْهُ نَفْسًا فَكُلُوهُ هَنِيئًا مَّرِيئًا", "urdu": "اور عورتوں کو ان کے مہر خوش دلی سے ادا کرو، پھر اگر وہ اپنی خوشی سے اس میں سے کچھ تمہیں معاف کر دیں تو اسے خوشگواری سے کھاؤ۔" },
+        { "number": 5, "arabic": "وَلَا تُؤْتُوا السُّفَهَاءَ أَمْوَالَكُمُ الَّتِي جَعَلَ اللّٰهُ لَكُمْ قِيَامًا وَارْزُقُوهُمْ فِيهَا وَاكْسُوهُمْ وَقُولُوا لَهُمْ قَوْلًا مَّعْرُوفًا", "urdu": "اور کم عقل لوگوں کو اپنا وہ مال نہ دو جسے اللہ نے تمہارے لیے معیشت کا سہارا بنایا ہے، البتہ اس میں سے انہیں کھلاؤ اور پہناؤ اور ان سے بھلی بات کہو۔" }
+      ]
+    },
+    { "number": 5, "name": "Al-Ma'idah", "nameArabic": "الْمَائِدَة", "nameUrdu": "سورۃ المائدہ", "type": "مدنی", "ayahCount": 120, "bismillah": true, "ayahs": [] },
+    { "number": 6, "name": "Al-An'am", "nameArabic": "الْأَنْعَام", "nameUrdu": "سورۃ الانعام", "type": "مکی", "ayahCount": 165, "bismillah": true, "ayahs": [] },
+    { "number": 7, "name": "Al-A'raf", "nameArabic": "الْأَعْرَاف", "nameUrdu": "سورۃ الاعراف", "type": "مکی", "ayahCount": 206, "bismillah": true, "ayahs": [] },
+    { "number": 8, "name": "Al-Anfal", "nameArabic": "الْأَنْفَال", "nameUrdu": "سورۃ الانفال", "type": "مدنی", "ayahCount": 75, "bismillah": true, "ayahs": [] },
+    { "number": 9, "name": "At-Tawbah", "nameArabic": "التَّوْبَة", "nameUrdu": "سورۃ التوبہ", "type": "مدنی", "ayahCount": 129, "bismillah": false, "ayahs": [] },
+    { "number": 10, "name": "Yunus", "nameArabic": "يُونُس", "nameUrdu": "سورۃ یونس", "type": "مکی", "ayahCount": 109, "bismillah": true, "ayahs": [] },
+    { "number": 11, "name": "Hud", "nameArabic": "هُود", "nameUrdu": "سورۃ ہود", "type": "مکی", "ayahCount": 123, "bismillah": true, "ayahs": [] },
+    { "number": 12, "name": "Yusuf", "nameArabic": "يُوسُف", "nameUrdu": "سورۃ یوسف", "type": "مکی", "ayahCount": 111, "bismillah": true, "ayahs": [] },
+    { "number": 13, "name": "Ar-Ra'd", "nameArabic": "الرَّعْد", "nameUrdu": "سورۃ الرعد", "type": "مدنی", "ayahCount": 43, "bismillah": true, "ayahs": [] },
+    { "number": 14, "name": "Ibrahim", "nameArabic": "إِبْرَاهِيم", "nameUrdu": "سورۃ ابراہیم", "type": "مکی", "ayahCount": 52, "bismillah": true, "ayahs": [] },
+    { "number": 15, "name": "Al-Hijr", "nameArabic": "الْحِجْر", "nameUrdu": "سورۃ الحجر", "type": "مکی", "ayahCount": 99, "bismillah": true, "ayahs": [] },
+    { "number": 16, "name": "An-Nahl", "nameArabic": "النَّحْل", "nameUrdu": "سورۃ النحل", "type": "مکی", "ayahCount": 128, "bismillah": true, "ayahs": [] },
+    { "number": 17, "name": "Al-Isra", "nameArabic": "الْإِسْرَاء", "nameUrdu": "سورۃ بنی اسرائیل", "type": "مکی", "ayahCount": 111, "bismillah": true, "ayahs": [] },
+    { "number": 18, "name": "Al-Kahf", "nameArabic": "الْكَهْف", "nameUrdu": "سورۃ الکہف", "type": "مکی", "ayahCount": 110, "bismillah": true, "ayahs": [] },
+    { "number": 19, "name": "Maryam", "nameArabic": "مَرْيَم", "nameUrdu": "سورۃ مریم", "type": "مکی", "ayahCount": 98, "bismillah": true, "ayahs": [] },
+    { "number": 20, "name": "Ta-Ha", "nameArabic": "طٰهٰ", "nameUrdu": "سورۃ طٰہٰ", "type": "مکی", "ayahCount": 135, "bismillah": true, "ayahs": [] },
+    { "number": 21, "name": "Al-Anbiya", "nameArabic": "الْأَنْبِيَاء", "nameUrdu": "سورۃ الانبیاء", "type": "مکی", "ayahCount": 112, "bismillah": true, "ayahs": [] },
+    { "number": 22, "name": "Al-Hajj", "nameArabic": "الْحَجّ", "nameUrdu": "سورۃ الحج", "type": "مدنی", "ayahCount": 78, "bismillah": true, "ayahs": [] },
+    { "number": 23, "name": "Al-Mu'minun", "nameArabic": "الْمُؤْمِنُون", "nameUrdu": "سورۃ المؤمنون", "type": "مکی", "ayahCount": 118, "bismillah": true, "ayahs": [] },
+    { "number": 24, "name": "An-Nur", "nameArabic": "النُّور", "nameUrdu": "سورۃ النور", "type": "مدنی", "ayahCount": 64, "bismillah": true, "ayahs": [] },
+    { "number": 25, "name": "Al-Furqan", "nameArabic": "الْفُرْقَان", "nameUrdu": "سورۃ الفرقان", "type": "مکی", "ayahCount": 77, "bismillah": true, "ayahs": [] },
+    { "number": 26, "name": "Ash-Shu'ara", "nameArabic": "الشُّعَرَاء", "nameUrdu": "سورۃ الشعراء", "type": "مکی", "ayahCount": 227, "bismillah": true, "ayahs": [] },
+    { "number": 27, "name": "An-Naml", "nameArabic": "النَّمْل", "nameUrdu": "سورۃ النمل", "type": "مکی", "ayahCount": 93, "bismillah": true, "ayahs": [] },
+    { "number": 28, "name": "Al-Qasas", "nameArabic": "الْقَصَص", "nameUrdu": "سورۃ القصص", "type": "مکی", "ayahCount": 88, "bismillah": true, "ayahs": [] },
+    { "number": 29, "name": "Al-Ankabut", "nameArabic": "الْعَنْكَبُوت", "nameUrdu": "سورۃ العنکبوت", "type": "مکی", "ayahCount": 69, "bismillah": true, "ayahs": [] },
+    { "number": 30, "name": "Ar-Rum", "nameArabic": "الرُّوم", "nameUrdu": "سورۃ الروم", "type": "مکی", "ayahCount": 60, "bismillah": true, "ayahs": [] },
+    { "number": 31, "name": "Luqman", "nameArabic": "لُقْمَان", "nameUrdu": "سورۃ لقمان", "type": "مکی", "ayahCount": 34, "bismillah": true, "ayahs": [] },
+    { "number": 32, "name": "As-Sajdah", "nameArabic": "السَّجْدَة", "nameUrdu": "سورۃ السجدہ", "type": "مکی", "ayahCount": 30, "bismillah": true, "ayahs": [] },
+    { "number": 33, "name": "Al-Ahzab", "nameArabic": "الْأَحْزَاب", "nameUrdu": "سورۃ الاحزاب", "type": "مدنی", "ayahCount": 73, "bismillah": true, "ayahs": [] },
+    { "number": 34, "name": "Saba", "nameArabic": "سَبَأ", "nameUrdu": "سورۃ سبا", "type": "مکی", "ayahCount": 54, "bismillah": true, "ayahs": [] },
+    { "number": 35, "name": "Fatir", "nameArabic": "فَاطِر", "nameUrdu": "سورۃ فاطر", "type": "مکی", "ayahCount": 45, "bismillah": true, "ayahs": [] },
+    {
+      "number": 36, "name": "Ya-Sin", "nameArabic": "يٰسٓ", "nameUrdu": "سورۃ یٰسٓ", "type": "مکی", "ayahCount": 83, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "يٰسٓ", "urdu": "یٰسٓ۔" },
+        { "number": 2, "arabic": "وَالْقُرْآنِ الْحَكِيمِ", "urdu": "قسم ہے حکمت والے قرآن کی۔" },
+        { "number": 3, "arabic": "إِنَّكَ لَمِنَ الْمُرْسَلِينَ", "urdu": "بے شک آپ رسولوں میں سے ہیں۔" },
+        { "number": 4, "arabic": "عَلٰى صِرَاطٍ مُّسْتَقِيمٍ", "urdu": "سیدھے راستے پر ہیں۔" },
+        { "number": 5, "arabic": "تَنْزِيلَ الْعَزِيزِ الرَّحِيمِ", "urdu": "یہ (قرآن) غالب مہربان کی طرف سے اتارا ہوا ہے۔" },
+        { "number": 6, "arabic": "لِتُنْذِرَ قَوْمًا مَّا أُنْذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ", "urdu": "تاکہ آپ اس قوم کو ڈرائیں جن کے باپ دادا نہیں ڈرائے گئے تھے سو وہ غفلت میں ہیں۔" },
+        { "number": 7, "arabic": "لَقَدْ حَقَّ الْقَوْلُ عَلٰى أَكْثَرِهِمْ فَهُمْ لَا يُؤْمِنُونَ", "urdu": "بے شک ان میں سے اکثر پر (عذاب کی) بات ثابت ہو چکی ہے سو وہ ایمان نہیں لائیں گے۔" }
+      ]
+    },
+    { "number": 37, "name": "As-Saffat", "nameArabic": "الصَّافَّات", "nameUrdu": "سورۃ الصافات", "type": "مکی", "ayahCount": 182, "bismillah": true, "ayahs": [] },
+    { "number": 38, "name": "Sad", "nameArabic": "صٓ", "nameUrdu": "سورۃ صٓ", "type": "مکی", "ayahCount": 88, "bismillah": true, "ayahs": [] },
+    { "number": 39, "name": "Az-Zumar", "nameArabic": "الزُّمَر", "nameUrdu": "سورۃ الزمر", "type": "مکی", "ayahCount": 75, "bismillah": true, "ayahs": [] },
+    { "number": 40, "name": "Ghafir", "nameArabic": "غَافِر", "nameUrdu": "سورۃ المؤمن", "type": "مکی", "ayahCount": 85, "bismillah": true, "ayahs": [] },
+    { "number": 41, "name": "Fussilat", "nameArabic": "فُصِّلَت", "nameUrdu": "سورۃ حٰمٓ السجدہ", "type": "مکی", "ayahCount": 54, "bismillah": true, "ayahs": [] },
+    { "number": 42, "name": "Ash-Shura", "nameArabic": "الشُّورٰى", "nameUrdu": "سورۃ الشوریٰ", "type": "مکی", "ayahCount": 53, "bismillah": true, "ayahs": [] },
+    { "number": 43, "name": "Az-Zukhruf", "nameArabic": "الزُّخْرُف", "nameUrdu": "سورۃ الزخرف", "type": "مکی", "ayahCount": 89, "bismillah": true, "ayahs": [] },
+    { "number": 44, "name": "Ad-Dukhan", "nameArabic": "الدُّخَان", "nameUrdu": "سورۃ الدخان", "type": "مکی", "ayahCount": 59, "bismillah": true, "ayahs": [] },
+    { "number": 45, "name": "Al-Jathiyah", "nameArabic": "الْجَاثِيَة", "nameUrdu": "سورۃ الجاثیہ", "type": "مکی", "ayahCount": 37, "bismillah": true, "ayahs": [] },
+    { "number": 46, "name": "Al-Ahqaf", "nameArabic": "الْأَحْقَاف", "nameUrdu": "سورۃ الاحقاف", "type": "مکی", "ayahCount": 35, "bismillah": true, "ayahs": [] },
+    { "number": 47, "name": "Muhammad", "nameArabic": "مُحَمَّد", "nameUrdu": "سورۃ محمد", "type": "مدنی", "ayahCount": 38, "bismillah": true, "ayahs": [] },
+    { "number": 48, "name": "Al-Fath", "nameArabic": "الْفَتْح", "nameUrdu": "سورۃ الفتح", "type": "مدنی", "ayahCount": 29, "bismillah": true, "ayahs": [] },
+    { "number": 49, "name": "Al-Hujurat", "nameArabic": "الْحُجُرَات", "nameUrdu": "سورۃ الحجرات", "type": "مدنی", "ayahCount": 18, "bismillah": true, "ayahs": [] },
+    { "number": 50, "name": "Qaf", "nameArabic": "قٓ", "nameUrdu": "سورۃ قٓ", "type": "مکی", "ayahCount": 45, "bismillah": true, "ayahs": [] },
+    { "number": 51, "name": "Adh-Dhariyat", "nameArabic": "الذَّارِيَات", "nameUrdu": "سورۃ الذاریات", "type": "مکی", "ayahCount": 60, "bismillah": true, "ayahs": [] },
+    { "number": 52, "name": "At-Tur", "nameArabic": "الطُّور", "nameUrdu": "سورۃ الطور", "type": "مکی", "ayahCount": 49, "bismillah": true, "ayahs": [] },
+    { "number": 53, "name": "An-Najm", "nameArabic": "النَّجْم", "nameUrdu": "سورۃ النجم", "type": "مکی", "ayahCount": 62, "bismillah": true, "ayahs": [] },
+    { "number": 54, "name": "Al-Qamar", "nameArabic": "الْقَمَر", "nameUrdu": "سورۃ القمر", "type": "مکی", "ayahCount": 55, "bismillah": true, "ayahs": [] },
+    {
+      "number": 55, "name": "Ar-Rahman", "nameArabic": "الرَّحْمٰن", "nameUrdu": "سورۃ الرحمٰن", "type": "مدنی", "ayahCount": 78, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "اَلرَّحْمٰنُ", "urdu": "نہایت رحم کرنے والے (اللہ) نے۔" },
+        { "number": 2, "arabic": "عَلَّمَ الْقُرْآنَ", "urdu": "قرآن کی تعلیم دی۔" },
+        { "number": 3, "arabic": "خَلَقَ الْإِنْسَانَ", "urdu": "اس نے انسان کو پیدا کیا۔" },
+        { "number": 4, "arabic": "عَلَّمَهُ الْبَيَانَ", "urdu": "اسے بولنا (بیان کرنا) سکھایا۔" },
+        { "number": 5, "arabic": "اَلشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ", "urdu": "سورج اور چاند مقررہ حساب سے چل رہے ہیں۔" },
+        { "number": 6, "arabic": "وَالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ", "urdu": "اور بیلیں اور درخت (سب) سجدہ کرتے ہیں۔" }
+      ]
+    },
+    {
+      "number": 56, "name": "Al-Waqi'ah", "nameArabic": "الْوَاقِعَة", "nameUrdu": "سورۃ الواقعہ", "type": "مکی", "ayahCount": 96, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "إِذَا وَقَعَتِ الْوَاقِعَةُ", "urdu": "جب واقع ہونے والی (قیامت) واقع ہو جائے گی۔" },
+        { "number": 2, "arabic": "لَيْسَ لِوَقْعَتِهَا كَاذِبَةٌ", "urdu": "اس کے واقع ہونے میں کوئی جھوٹ نہیں۔" },
+        { "number": 3, "arabic": "خَافِضَةٌ رَّافِعَةٌ", "urdu": "کسی کو پست کرنے والی کسی کو بلند کرنے والی۔" },
+        { "number": 4, "arabic": "إِذَا رُجَّتِ الْأَرْضُ رَجًّا", "urdu": "جب زمین شدت سے ہلا دی جائے گی۔" },
+        { "number": 5, "arabic": "وَبُسَّتِ الْجِبَالُ بَسًّا", "urdu": "اور پہاڑ ریزہ ریزہ کر دیے جائیں گے۔" }
+      ]
+    },
+    { "number": 57, "name": "Al-Hadid", "nameArabic": "الْحَدِيد", "nameUrdu": "سورۃ الحدید", "type": "مدنی", "ayahCount": 29, "bismillah": true, "ayahs": [] },
+    { "number": 58, "name": "Al-Mujadila", "nameArabic": "الْمُجَادَلَة", "nameUrdu": "سورۃ المجادلہ", "type": "مدنی", "ayahCount": 22, "bismillah": true, "ayahs": [] },
+    { "number": 59, "name": "Al-Hashr", "nameArabic": "الْحَشْر", "nameUrdu": "سورۃ الحشر", "type": "مدنی", "ayahCount": 24, "bismillah": true, "ayahs": [] },
+    { "number": 60, "name": "Al-Mumtahanah", "nameArabic": "الْمُمْتَحَنَة", "nameUrdu": "سورۃ الممتحنہ", "type": "مدنی", "ayahCount": 13, "bismillah": true, "ayahs": [] },
+    { "number": 61, "name": "As-Saff", "nameArabic": "الصَّفّ", "nameUrdu": "سورۃ الصف", "type": "مدنی", "ayahCount": 14, "bismillah": true, "ayahs": [] },
+    { "number": 62, "name": "Al-Jumu'ah", "nameArabic": "الْجُمُعَة", "nameUrdu": "سورۃ الجمعہ", "type": "مدنی", "ayahCount": 11, "bismillah": true, "ayahs": [] },
+    { "number": 63, "name": "Al-Munafiqun", "nameArabic": "الْمُنَافِقُون", "nameUrdu": "سورۃ المنافقون", "type": "مدنی", "ayahCount": 11, "bismillah": true, "ayahs": [] },
+    { "number": 64, "name": "At-Taghabun", "nameArabic": "التَّغَابُن", "nameUrdu": "سورۃ التغابن", "type": "مدنی", "ayahCount": 18, "bismillah": true, "ayahs": [] },
+    { "number": 65, "name": "At-Talaq", "nameArabic": "الطَّلَاق", "nameUrdu": "سورۃ الطلاق", "type": "مدنی", "ayahCount": 12, "bismillah": true, "ayahs": [] },
+    { "number": 66, "name": "At-Tahrim", "nameArabic": "التَّحْرِيم", "nameUrdu": "سورۃ التحریم", "type": "مدنی", "ayahCount": 12, "bismillah": true, "ayahs": [] },
+    {
+      "number": 67, "name": "Al-Mulk", "nameArabic": "الْمُلْك", "nameUrdu": "سورۃ الملک", "type": "مکی", "ayahCount": 30, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيرٌ", "urdu": "بڑی برکت والا ہے وہ جس کے قبضہ قدرت میں ساری بادشاہی ہے اور وہ ہر چیز پر قادر ہے۔" },
+        { "number": 2, "arabic": "الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ", "urdu": "جس نے موت اور زندگی کو پیدا کیا تاکہ تمہیں آزمائے کہ تم میں سے عمل کے اعتبار سے کون بہتر ہے، اور وہ غالب بخشنے والا ہے۔" },
+        { "number": 3, "arabic": "الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرٰى فِي خَلْقِ الرَّحْمٰنِ مِنْ تَفَاوُتٍ", "urdu": "جس نے اوپر تلے سات آسمان بنائے، تم رحمٰن کی تخلیق میں کوئی بے ربطگی نہ دیکھو گے۔" }
+      ]
+    },
+    { "number": 68, "name": "Al-Qalam", "nameArabic": "الْقَلَم", "nameUrdu": "سورۃ القلم", "type": "مکی", "ayahCount": 52, "bismillah": true, "ayahs": [] },
+    { "number": 69, "name": "Al-Haqqah", "nameArabic": "الْحَاقَّة", "nameUrdu": "سورۃ الحاقہ", "type": "مکی", "ayahCount": 52, "bismillah": true, "ayahs": [] },
+    { "number": 70, "name": "Al-Ma'arij", "nameArabic": "الْمَعَارِج", "nameUrdu": "سورۃ المعارج", "type": "مکی", "ayahCount": 44, "bismillah": true, "ayahs": [] },
+    { "number": 71, "name": "Nuh", "nameArabic": "نُوح", "nameUrdu": "سورۃ نوح", "type": "مکی", "ayahCount": 28, "bismillah": true, "ayahs": [] },
+    { "number": 72, "name": "Al-Jinn", "nameArabic": "الْجِنّ", "nameUrdu": "سورۃ الجن", "type": "مکی", "ayahCount": 28, "bismillah": true, "ayahs": [] },
+    { "number": 73, "name": "Al-Muzzammil", "nameArabic": "الْمُزَّمِّل", "nameUrdu": "سورۃ المزمل", "type": "مکی", "ayahCount": 20, "bismillah": true, "ayahs": [] },
+    { "number": 74, "name": "Al-Muddaththir", "nameArabic": "الْمُدَّثِّر", "nameUrdu": "سورۃ المدثر", "type": "مکی", "ayahCount": 56, "bismillah": true, "ayahs": [] },
+    { "number": 75, "name": "Al-Qiyamah", "nameArabic": "الْقِيَامَة", "nameUrdu": "سورۃ القیامہ", "type": "مکی", "ayahCount": 40, "bismillah": true, "ayahs": [] },
+    { "number": 76, "name": "Al-Insan", "nameArabic": "الْإِنْسَان", "nameUrdu": "سورۃ الدہر", "type": "مدنی", "ayahCount": 31, "bismillah": true, "ayahs": [] },
+    { "number": 77, "name": "Al-Mursalat", "nameArabic": "الْمُرْسَلَات", "nameUrdu": "سورۃ المرسلات", "type": "مکی", "ayahCount": 50, "bismillah": true, "ayahs": [] },
+    { "number": 78, "name": "An-Naba", "nameArabic": "النَّبَأ", "nameUrdu": "سورۃ النبأ", "type": "مکی", "ayahCount": 40, "bismillah": true, "ayahs": [] },
+    { "number": 79, "name": "An-Nazi'at", "nameArabic": "النَّازِعَات", "nameUrdu": "سورۃ النازعات", "type": "مکی", "ayahCount": 46, "bismillah": true, "ayahs": [] },
+    { "number": 80, "name": "Abasa", "nameArabic": "عَبَسَ", "nameUrdu": "سورۃ عبس", "type": "مکی", "ayahCount": 42, "bismillah": true, "ayahs": [] },
+    { "number": 81, "name": "At-Takwir", "nameArabic": "التَّكْوِير", "nameUrdu": "سورۃ التکویر", "type": "مکی", "ayahCount": 29, "bismillah": true, "ayahs": [] },
+    { "number": 82, "name": "Al-Infitar", "nameArabic": "الْإِنْفِطَار", "nameUrdu": "سورۃ الانفطار", "type": "مکی", "ayahCount": 19, "bismillah": true, "ayahs": [] },
+    { "number": 83, "name": "Al-Mutaffifin", "nameArabic": "الْمُطَفِّفِين", "nameUrdu": "سورۃ المطففین", "type": "مکی", "ayahCount": 36, "bismillah": true, "ayahs": [] },
+    { "number": 84, "name": "Al-Inshiqaq", "nameArabic": "الْإِنْشِقَاق", "nameUrdu": "سورۃ الانشقاق", "type": "مکی", "ayahCount": 25, "bismillah": true, "ayahs": [] },
+    { "number": 85, "name": "Al-Buruj", "nameArabic": "الْبُرُوج", "nameUrdu": "سورۃ البروج", "type": "مکی", "ayahCount": 22, "bismillah": true, "ayahs": [] },
+    { "number": 86, "name": "At-Tariq", "nameArabic": "الطَّارِق", "nameUrdu": "سورۃ الطارق", "type": "مکی", "ayahCount": 17, "bismillah": true, "ayahs": [] },
+    { "number": 87, "name": "Al-A'la", "nameArabic": "الْأَعْلٰى", "nameUrdu": "سورۃ الاعلیٰ", "type": "مکی", "ayahCount": 19, "bismillah": true, "ayahs": [] },
+    { "number": 88, "name": "Al-Ghashiyah", "nameArabic": "الْغَاشِيَة", "nameUrdu": "سورۃ الغاشیہ", "type": "مکی", "ayahCount": 26, "bismillah": true, "ayahs": [] },
+    { "number": 89, "name": "Al-Fajr", "nameArabic": "الْفَجْر", "nameUrdu": "سورۃ الفجر", "type": "مکی", "ayahCount": 30, "bismillah": true, "ayahs": [] },
+    { "number": 90, "name": "Al-Balad", "nameArabic": "الْبَلَد", "nameUrdu": "سورۃ البلد", "type": "مکی", "ayahCount": 20, "bismillah": true, "ayahs": [] },
+    { "number": 91, "name": "Ash-Shams", "nameArabic": "الشَّمْس", "nameUrdu": "سورۃ الشمس", "type": "مکی", "ayahCount": 15, "bismillah": true, "ayahs": [] },
+    { "number": 92, "name": "Al-Layl", "nameArabic": "اللَّيْل", "nameUrdu": "سورۃ اللیل", "type": "مکی", "ayahCount": 21, "bismillah": true, "ayahs": [] },
+    { "number": 93, "name": "Ad-Duha", "nameArabic": "الضُّحٰى", "nameUrdu": "سورۃ الضحیٰ", "type": "مکی", "ayahCount": 11, "bismillah": true, "ayahs": [] },
+    { "number": 94, "name": "Ash-Sharh", "nameArabic": "الشَّرْح", "nameUrdu": "سورۃ الم نشرح", "type": "مکی", "ayahCount": 8, "bismillah": true, "ayahs": [] },
+    { "number": 95, "name": "At-Tin", "nameArabic": "التِّين", "nameUrdu": "سورۃ التین", "type": "مکی", "ayahCount": 8, "bismillah": true, "ayahs": [] },
+    { "number": 96, "name": "Al-Alaq", "nameArabic": "الْعَلَق", "nameUrdu": "سورۃ العلق", "type": "مکی", "ayahCount": 19, "bismillah": true, "ayahs": [] },
+    { "number": 97, "name": "Al-Qadr", "nameArabic": "الْقَدْر", "nameUrdu": "سورۃ القدر", "type": "مکی", "ayahCount": 5, "bismillah": true, "ayahs": [] },
+    { "number": 98, "name": "Al-Bayyinah", "nameArabic": "الْبَيِّنَة", "nameUrdu": "سورۃ البینہ", "type": "مدنی", "ayahCount": 8, "bismillah": true, "ayahs": [] },
+    { "number": 99, "name": "Az-Zalzalah", "nameArabic": "الزَّلْزَلَة", "nameUrdu": "سورۃ الزلزال", "type": "مدنی", "ayahCount": 8, "bismillah": true, "ayahs": [] },
+    { "number": 100, "name": "Al-Adiyat", "nameArabic": "الْعَادِيَات", "nameUrdu": "سورۃ العادیات", "type": "مکی", "ayahCount": 11, "bismillah": true, "ayahs": [] },
+    { "number": 101, "name": "Al-Qari'ah", "nameArabic": "الْقَارِعَة", "nameUrdu": "سورۃ القارعہ", "type": "مکی", "ayahCount": 11, "bismillah": true, "ayahs": [] },
+    { "number": 102, "name": "At-Takathur", "nameArabic": "التَّكَاثُر", "nameUrdu": "سورۃ التکاثر", "type": "مکی", "ayahCount": 8, "bismillah": true, "ayahs": [] },
+    { "number": 103, "name": "Al-Asr", "nameArabic": "الْعَصْر", "nameUrdu": "سورۃ العصر", "type": "مکی", "ayahCount": 3, "bismillah": true, "ayahs": [] },
+    { "number": 104, "name": "Al-Humazah", "nameArabic": "الْهُمَزَة", "nameUrdu": "سورۃ الہمزہ", "type": "مکی", "ayahCount": 9, "bismillah": true, "ayahs": [] },
+    { "number": 105, "name": "Al-Fil", "nameArabic": "الْفِيل", "nameUrdu": "سورۃ الفیل", "type": "مکی", "ayahCount": 5, "bismillah": true, "ayahs": [] },
+    { "number": 106, "name": "Quraysh", "nameArabic": "قُرَيْش", "nameUrdu": "سورۃ قریش", "type": "مکی", "ayahCount": 4, "bismillah": true, "ayahs": [] },
+    { "number": 107, "name": "Al-Ma'un", "nameArabic": "الْمَاعُون", "nameUrdu": "سورۃ الماعون", "type": "مکی", "ayahCount": 7, "bismillah": true, "ayahs": [] },
+    {
+      "number": 108, "name": "Al-Kawthar", "nameArabic": "الْكَوْثَر", "nameUrdu": "سورۃ الکوثر", "type": "مکی", "ayahCount": 3, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ", "urdu": "بے شک ہم نے آپ کو کوثر عطا فرمایا۔" },
+        { "number": 2, "arabic": "فَصَلِّ لِرَبِّكَ وَانْحَرْ", "urdu": "پس آپ اپنے رب کے لیے نماز پڑھیں اور قربانی کریں۔" },
+        { "number": 3, "arabic": "إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ", "urdu": "بے شک آپ کا دشمن ہی بے نام و نشان ہے۔" }
+      ]
+    },
+    { "number": 109, "name": "Al-Kafirun", "nameArabic": "الْكَافِرُون", "nameUrdu": "سورۃ الکافرون", "type": "مکی", "ayahCount": 6, "bismillah": true, "ayahs": [] },
+    { "number": 110, "name": "An-Nasr", "nameArabic": "النَّصْر", "nameUrdu": "سورۃ النصر", "type": "مدنی", "ayahCount": 3, "bismillah": true, "ayahs": [] },
+    { "number": 111, "name": "Al-Masad", "nameArabic": "الْمَسَد", "nameUrdu": "سورۃ اللہب", "type": "مکی", "ayahCount": 5, "bismillah": true, "ayahs": [] },
+    {
+      "number": 112, "name": "Al-Ikhlas", "nameArabic": "الْإِخْلَاص", "nameUrdu": "سورۃ الاخلاص", "type": "مکی", "ayahCount": 4, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "قُلْ هُوَ اللّٰهُ أَحَدٌ", "urdu": "فرما دیجیے وہ اللہ ایک ہے۔" },
+        { "number": 2, "arabic": "اللّٰهُ الصَّمَدُ", "urdu": "اللہ بے نیاز ہے۔" },
+        { "number": 3, "arabic": "لَمْ يَلِدْ وَلَمْ يُولَدْ", "urdu": "نہ اس سے کوئی پیدا ہوا اور نہ وہ کسی سے پیدا ہوا۔" },
+        { "number": 4, "arabic": "وَلَمْ يَكُنْ لَّهُ كُفُوًا أَحَدٌ", "urdu": "اور نہ کوئی اس کے برابر کا ہے۔" }
+      ]
+    },
+    {
+      "number": 113, "name": "Al-Falaq", "nameArabic": "الْفَلَق", "nameUrdu": "سورۃ الفلق", "type": "مکی", "ayahCount": 5, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", "urdu": "فرما دیجیے میں صبح کے رب کی پناہ مانگتا ہوں۔" },
+        { "number": 2, "arabic": "مِنْ شَرِّ مَا خَلَقَ", "urdu": "ہر اس چیز کے شر سے جو اس نے پیدا کی۔" },
+        { "number": 3, "arabic": "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ", "urdu": "اور اندھیری رات کے شر سے جب وہ چھا جائے۔" },
+        { "number": 4, "arabic": "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", "urdu": "اور گرہوں میں پھونک مارنے والیوں کے شر سے۔" },
+        { "number": 5, "arabic": "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ", "urdu": "اور حسد کرنے والے کے شر سے جب وہ حسد کرے۔" }
+      ]
+    },
+    {
+      "number": 114, "name": "An-Nas", "nameArabic": "النَّاس", "nameUrdu": "سورۃ الناس", "type": "مکی", "ayahCount": 6, "bismillah": true,
+      "ayahs": [
+        { "number": 1, "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", "urdu": "فرما دیجیے میں تمام انسانوں کے رب کی پناہ مانگتا ہوں۔" },
+        { "number": 2, "arabic": "مَلِكِ النَّاسِ", "urdu": "سب انسانوں کے بادشاہ کی۔" },
+        { "number": 3, "arabic": "إِلٰهِ النَّاسِ", "urdu": "سب انسانوں کے معبود کی۔" },
+        { "number": 4, "arabic": "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", "urdu": "اس وسوسہ ڈالنے والے کے شر سے جو پیچھے ہٹ جاتا ہے۔" },
+        { "number": 5, "arabic": "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", "urdu": "جو لوگوں کے سینوں میں وسوسے ڈالتا ہے۔" },
+        { "number": 6, "arabic": "مِنَ الْجِنَّةِ وَالنَّاسِ", "urdu": "جنات میں سے ہو یا انسانوں میں سے۔" }
+      ]
+    }
+  ]
+}

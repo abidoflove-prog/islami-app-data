@@ -1,0 +1,43 @@
+{
+  "title": "Selected Surahs",
+  "titleUrdu": "منتخب سورتیں",
+  "note": "Nayi Surah add karne ke liye bas is list mein ek naya item add karein aur uska surahNumber likh dein (jo quran_surahs.json se ayahs utha lega, ya aap seedha custom ayahs bhi yahan likh sakte hain).",
+  "items": [
+    {
+      "surahNumber": 36,
+      "name": "Surah Yaseen",
+      "nameArabic": "سُورَةُ يٰسٓ",
+      "nameUrdu": "سورۃ یٰسٓ",
+      "fazilat": "قرآنِ پاک کا دل — صبح پڑھنے سے سارے دن کی حاجتیں پوری ہوتی ہیں۔",
+      "ayahCount": 83,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 67,
+      "name": "Surah Al-Mulk",
+      "nameArabic": "سُورَةُ الْمُلْكِ",
+      "nameUrdu": "سورۃ الملک",
+      "fazilat": "رات کو سونے سے پہلے پڑھنا عذابِ قبر سے نجات کا ذریعہ ہے۔",
+      "ayahCount": 30,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 55,
+      "name": "Surah Ar-Rahman",
+      "nameArabic": "سُورَةُ الرَّحْمٰنِ",
+      "nameUrdu": "سورۃ الرحمٰن",
+      "fazilat": "قرآن کی زینت — دل کے سکون اور اللہ کی نعمتوں کے شکر کی سورت۔",
+      "ayahCount": 78,
+      "type": "مدنی"
+    },
+    {
+      "surahNumber": 56,
+      "name": "Surah Al-Waqiah",
+      "nameArabic": "سُورَةُ الْوَاقِعَةِ",
+      "nameUrdu": "سورۃ الواقعہ",
+      "fazilat": "ہر رات سورۃ الواقعہ پڑھنے والا کبھی فاقے کا شکار نہیں ہوتا۔",
+      "ayahCount": 96,
+      "type": "مکی"
+    }
+  ]
+}
