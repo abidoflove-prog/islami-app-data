@@ -1,14 +1,14 @@
 {
   "title": "Selected Surahs",
-  "titleUrdu": "منتخب سورتیں",
-  "note": "Nayi Surah add karne ke liye bas is list mein ek naya item add karein aur uska surahNumber likh dein (jo quran_surahs.json se ayahs utha lega, ya aap seedha custom ayahs bhi yahan likh sakte hain).",
+  "titleUrdu": "منتخب سورتیں و آیات",
+  "note": "Koi bhi mukammal Surah ya kisi Surah ki khas aayaat (startAyah aur endAyah ke sath) yahan aasani se add ki ja sakti hain.",
   "items": [
     {
       "surahNumber": 36,
       "name": "Surah Yaseen",
       "nameArabic": "سُورَةُ يٰسٓ",
       "nameUrdu": "سورۃ یٰسٓ",
-      "fazilat": "قرآنِ پاک کا دل — صبح پڑھنے سے سارے دن کی حاجتیں پوری ہوتی ہیں۔",
+      "fazilat": "قرآنِ پاک کا دل — حدیثِ پاک میں ہے کہ جو شخص صبح کے وقت سورۃ یٰسٓ پڑھے، اس کی پورے دن کی تمام حاجتیں پوری کر دی جاتی ہیں۔",
       "ayahCount": 83,
       "type": "مکی"
     },
@@ -17,16 +17,38 @@
       "name": "Surah Al-Mulk",
       "nameArabic": "سُورَةُ الْمُلْكِ",
       "nameUrdu": "سورۃ الملک",
-      "fazilat": "رات کو سونے سے پہلے پڑھنا عذابِ قبر سے نجات کا ذریعہ ہے۔",
+      "fazilat": "ہر رات سونے سے پہلے سورۃ الملک پڑھنے کی عادت عذابِ قبر سے بچاتی ہے اور قیامت کے دن اپنے پڑھنے والے کی شفاعت کرے گی۔",
       "ayahCount": 30,
       "type": "مکی"
+    },
+    {
+      "surahNumber": 2,
+      "startAyah": 285,
+      "endAyah": 286,
+      "name": "Surah Al-Baqarah (Last 2 Ayat)",
+      "nameArabic": "آمَنَ الرَّسُولُ",
+      "nameUrdu": "سورۃ البقرہ کی آخری ۲ آیات",
+      "fazilat": "نبی کریم ﷺ نے فرمایا: جو شخص رات کو سورۃ البقرہ کی آخری دو آیات پڑھ لے، تو وہ اس کے لیے (ہر آفت و شر سے حفاظت اور قیامِ لیل کے لیے) کافی ہو جاتی ہیں۔",
+      "ayahCount": 2,
+      "type": "مدنی"
+    },
+    {
+      "surahNumber": 2,
+      "startAyah": 255,
+      "endAyah": 255,
+      "name": "Ayat-ul-Kursi",
+      "nameArabic": "آيَةُ الْكُرْسِيِّ",
+      "nameUrdu": "آیۃ الکرسی",
+      "fazilat": "قرآنِ مجید کی سب سے عظیم آیت — ہر فرض نماز کے بعد پڑھنے والے اور جنت کے درمیان صرف موت حائل ہے، اور سونے سے پہلے پڑھنے سے صبح تک فرشتہ حفاظت کرتا ہے۔",
+      "ayahCount": 1,
+      "type": "مدنی"
     },
     {
       "surahNumber": 55,
       "name": "Surah Ar-Rahman",
       "nameArabic": "سُورَةُ الرَّحْمٰنِ",
       "nameUrdu": "سورۃ الرحمٰن",
-      "fazilat": "قرآن کی زینت — دل کے سکون اور اللہ کی نعمتوں کے شکر کی سورت۔",
+      "fazilat": "قرآنِ پاک کی زینت — دل کے سکون، روحانی شفاء اور اللہ تعالیٰ کی نعمتوں کے شکر کے لیے نہایت بابرکت سورت ہے۔",
       "ayahCount": 78,
       "type": "مدنی"
     },
@@ -35,8 +57,64 @@
       "name": "Surah Al-Waqiah",
       "nameArabic": "سُورَةُ الْوَاقِعَةِ",
       "nameUrdu": "سورۃ الواقعہ",
-      "fazilat": "ہر رات سورۃ الواقعہ پڑھنے والا کبھی فاقے کا شکار نہیں ہوتا۔",
+      "fazilat": "حدیثِ مبارکہ میں ہے کہ جو شخص ہر رات سورۃ الواقعہ پڑھے، اس پر کبھی فاقہ اور تنگدستی نہیں آتی اور رزق میں برکت ہوتی ہے۔",
       "ayahCount": 96,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 18,
+      "name": "Surah Al-Kahf",
+      "nameArabic": "سُورَةُ الْكَهْفِ",
+      "nameUrdu": "سورۃ الکہف",
+      "fazilat": "جمعہ کے دن سورۃ الکہف پڑھنے سے اگلے جمعہ تک نور رہتا ہے، اور اس کی ابتدائی دس آیات یاد کرنے والا فتنۂ دجال سے محفوظ رہتا ہے۔",
+      "ayahCount": 110,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 73,
+      "name": "Surah Al-Muzzammil",
+      "nameArabic": "سُورَةُ الْمُزَّمِّلِ",
+      "nameUrdu": "سورۃ المزمل",
+      "fazilat": "بزرگانِ دین کے نزدیک رزق میں کشادگی، مشکلات کے حل اور دل کے اطمینان کے لیے سورۃ المزمل کی تلاوت بے حد مجرب ہے۔",
+      "ayahCount": 20,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 59,
+      "startAyah": 22,
+      "endAyah": 24,
+      "name": "Surah Al-Hashr (Last 3 Ayat)",
+      "nameArabic": "هُوَ اللّٰهُ الَّذِي",
+      "nameUrdu": "سورۃ الحشر کی آخری ۳ آیات",
+      "fazilat": "صبح و شام تین مرتبہ اعوذ باللہ السمیع العلیم کے بعد یہ تین آیات پڑھنے والے کے لیے ستر ہزار فرشتے دعائے مغفرت کرتے ہیں۔",
+      "ayahCount": 3,
+      "type": "مدنی"
+    },
+    {
+      "surahNumber": 112,
+      "name": "Surah Al-Ikhlas",
+      "nameArabic": "سُورَةُ الْإِخْلَاصِ",
+      "nameUrdu": "سورۃ الاخلاص",
+      "fazilat": "ایک مرتبہ سورۃ الاخلاص پڑھنا ایک تہائی (1/3) قرآنِ پاک پڑھنے کے برابر ثواب رکھتا ہے، اور تین مرتبہ پڑھنے سے پورے قرآن کا ثواب ملتا ہے۔",
+      "ayahCount": 4,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 113,
+      "name": "Surah Al-Falaq",
+      "nameArabic": "سُورَةُ الْفَلَقِ",
+      "nameUrdu": "سورۃ الفلق",
+      "fazilat": "جادو، حسد، نظرِ بد اور ہر قسم کے شر سے حفاظت کے لیے صبح و شام اور سونے سے پہلے پڑھنا مسنون ہے۔",
+      "ayahCount": 5,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 114,
+      "name": "Surah An-Nas",
+      "nameArabic": "سُورَةُ النَّاسِ",
+      "nameUrdu": "سورۃ الناس",
+      "fazilat": "شیطانی وسوسوں، جنات اور انسانی شر سے اللہ تعالیٰ کی پناہ حاصل کرنے کی عظیم سورت ہے۔",
+      "ayahCount": 6,
       "type": "مکی"
     }
   ]
