@@ -1560,6 +1560,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/068s-Qalm.mp3"
+        },
+        {
+          "id": "qa-1797103071008",
+          "group": "surah",
+          "title": "069 - Surah Al-Haqqah",
+          "titleUrdu": "سورۃ الحاقہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/069s-Haaqah.mp3"
         }
       ]
     }
