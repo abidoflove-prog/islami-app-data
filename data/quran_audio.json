@@ -1128,6 +1128,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/017s-Bani-Israil.mp3"
+        },
+        {
+          "id": "qa-1797088315792",
+          "group": "surah",
+          "title": "018 - Surah Al-Kahf",
+          "titleUrdu": "سورۃ الکہف",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/018s-Kahf.mp3"
         }
       ]
     }
