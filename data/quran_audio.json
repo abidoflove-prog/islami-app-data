@@ -1380,6 +1380,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/045s-Jasia.mp3"
+        },
+        {
+          "id": "qa-1797101637326",
+          "group": "surah",
+          "title": "046 - Surah Al-Ahqaf",
+          "titleUrdu": "سورۃ الاحقاف",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/046s-Ahkaf.mp3"
         }
       ]
     }
