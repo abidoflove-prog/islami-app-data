@@ -1182,6 +1182,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/023s-Mominoon.mp3"
+        },
+        {
+          "id": "qa-1797101493371",
+          "group": "surah",
+          "title": "024 - Surah An-Nur",
+          "titleUrdu": "سورۃ النور",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/024s-Noor.mp3"
         }
       ]
     }
