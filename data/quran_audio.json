@@ -1740,6 +1740,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/088s-Ghashiah.mp3"
+        },
+        {
+          "id": "qa-1797103191343",
+          "group": "surah",
+          "title": "089 - Surah Al-Fajr",
+          "titleUrdu": "سورۃ الفجر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/089s-Fajr.mp3"
         }
       ]
     }
