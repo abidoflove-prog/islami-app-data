@@ -1776,6 +1776,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/092s-Lail.mp3"
+        },
+        {
+          "id": "qa-1797103222815",
+          "group": "surah",
+          "title": "093 - Surah Ad-Duha",
+          "titleUrdu": "سورۃ الضحیٰ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/093s-Duha.mp3"
         }
       ]
     }
