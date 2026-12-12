@@ -1659,6 +1659,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/079s-Naziaat.mp3"
+        },
+        {
+          "id": "qa-1797103136593",
+          "group": "surah",
+          "title": "080 - Surah Abasa",
+          "titleUrdu": "سورۃ عبس",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/080s-Abas.mp3"
         }
       ]
     }
