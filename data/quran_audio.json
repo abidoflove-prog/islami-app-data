@@ -1479,6 +1479,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/056s-Waqia.mp3"
+        },
+        {
+          "id": "qa-1797103017537",
+          "group": "surah",
+          "title": "057 - Surah Al-Hadid",
+          "titleUrdu": "سورۃ الحدید",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/057s-Hadeed.mp3"
         }
       ]
     }
