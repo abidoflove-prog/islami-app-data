@@ -1281,6 +1281,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/034s-Saba.mp3"
+        },
+        {
+          "id": "qa-1797101570872",
+          "group": "surah",
+          "title": "035 - Surah Fatir",
+          "titleUrdu": "سورۃ فاطر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/035s-Fatir.mp3"
         }
       ]
     }
