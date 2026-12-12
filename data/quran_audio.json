@@ -1452,6 +1452,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/053s-Najam.mp3"
+        },
+        {
+          "id": "qa-1797103001273",
+          "group": "surah",
+          "title": "054 - Surah Al-Qamar",
+          "titleUrdu": "سورۃ القمر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/054s-Qamar.mp3"
         }
       ]
     }
