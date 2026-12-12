@@ -1020,6 +1020,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/005s-Maida.mp3"
+        },
+        {
+          "id": "qa-1797085590089",
+          "group": "surah",
+          "title": "006 - Surah Al-An'am",
+          "titleUrdu": "سورۃ الانعام",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/006sAnham.mp3"
         }
       ]
     }
