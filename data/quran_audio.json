@@ -1893,6 +1893,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/105s-feel.mp3"
+        },
+        {
+          "id": "qa-1797103305134",
+          "group": "surah",
+          "title": "106 - Surah Quraysh",
+          "titleUrdu": "سورۃ قریش",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/106s-Qureish.mp3"
         }
       ]
     }
