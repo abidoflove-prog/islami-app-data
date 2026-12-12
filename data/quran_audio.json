@@ -1371,6 +1371,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/044s-Dukham.mp3"
+        },
+        {
+          "id": "qa-1797101631567",
+          "group": "surah",
+          "title": "045 - Surah Al-Jathiyah",
+          "titleUrdu": "سورۃ الجاثیہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/045s-Jasia.mp3"
         }
       ]
     }
