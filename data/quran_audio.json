@@ -1650,6 +1650,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/078s-Naba.mp3"
+        },
+        {
+          "id": "qa-1797103130769",
+          "group": "surah",
+          "title": "079 - Surah An-Nazi'at",
+          "titleUrdu": "سورۃ النازعات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/079s-Naziaat.mp3"
         }
       ]
     }
