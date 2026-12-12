@@ -1533,6 +1533,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/065s-Talaq.mp3"
+        },
+        {
+          "id": "qa-1797103054080",
+          "group": "surah",
+          "title": "066 - Surah At-Tahrim",
+          "titleUrdu": "سورۃ التحریم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/066s-Tahreem.mp3"
         }
       ]
     }
