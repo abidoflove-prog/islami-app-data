@@ -1425,6 +1425,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/050s-Qaaf.mp3"
+        },
+        {
+          "id": "qa-1797101667430",
+          "group": "surah",
+          "title": "051 - Surah Adh-Dhariyat",
+          "titleUrdu": "سورۃ الذاریات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/051s-Zaryeat.mp3"
         }
       ]
     }
