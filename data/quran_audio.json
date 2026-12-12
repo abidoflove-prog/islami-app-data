@@ -1146,6 +1146,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/019s-Mariam.mp3"
+        },
+        {
+          "id": "qa-1797088327319",
+          "group": "surah",
+          "title": "020 - Surah Ta-Ha",
+          "titleUrdu": "سورۃ طٰہٰ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/020s-Taha.mp3"
         }
       ]
     }
