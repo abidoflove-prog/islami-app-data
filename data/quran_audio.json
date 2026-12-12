@@ -1002,6 +1002,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/003s-Imran.mp3"
+        },
+        {
+          "id": "qa-1797085577378",
+          "group": "surah",
+          "title": "004 - Surah An-Nisa",
+          "titleUrdu": "سورۃ النساء",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/004s-Nisa.mp3"
         }
       ]
     }
