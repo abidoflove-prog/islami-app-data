@@ -1353,6 +1353,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/042s-Shoora.mp3"
+        },
+        {
+          "id": "qa-1797101619511",
+          "group": "surah",
+          "title": "043 - Surah Az-Zukhruf",
+          "titleUrdu": "سورۃ الزخرف",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/043s-Zukhraf.mp3"
         }
       ]
     }
