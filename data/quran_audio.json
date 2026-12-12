@@ -1749,6 +1749,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/089s-Fajr.mp3"
+        },
+        {
+          "id": "qa-1797103197991",
+          "group": "surah",
+          "title": "090 - Surah Al-Balad",
+          "titleUrdu": "سورۃ البلد",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/090s-Balad.mp3"
         }
       ]
     }
