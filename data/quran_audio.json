@@ -1443,6 +1443,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/052s-Toor.mp3"
+        },
+        {
+          "id": "qa-1797102992266",
+          "group": "surah",
+          "title": "053 - Surah An-Najm",
+          "titleUrdu": "سورۃ النجم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/053s-Najam.mp3"
         }
       ]
     }
