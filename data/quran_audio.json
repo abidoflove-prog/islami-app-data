@@ -1335,6 +1335,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/040s-Momin.mp3"
+        },
+        {
+          "id": "qa-1797101606878",
+          "group": "surah",
+          "title": "041 - Surah Fussilat",
+          "titleUrdu": "سورۃ حٰمٓ السجدہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/041s-H-Sajda.mp3"
         }
       ]
     }
