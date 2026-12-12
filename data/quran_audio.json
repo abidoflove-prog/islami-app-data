@@ -1713,6 +1713,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/085s-Burooj.mp3"
+        },
+        {
+          "id": "qa-1797103173122",
+          "group": "surah",
+          "title": "086 - Surah At-Tariq",
+          "titleUrdu": "سورۃ الطارق",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/086s-Tariq.mp3"
         }
       ]
     }
