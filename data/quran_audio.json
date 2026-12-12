@@ -1326,6 +1326,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/039s-Zomar.mp3"
+        },
+        {
+          "id": "qa-1797101600894",
+          "group": "surah",
+          "title": "040 - Surah Ghafir",
+          "titleUrdu": "سورۃ المؤمن",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/040s-Momin.mp3"
         }
       ]
     }
