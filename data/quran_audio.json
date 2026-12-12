@@ -1569,6 +1569,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/069s-Haaqah.mp3"
+        },
+        {
+          "id": "qa-1797103077824",
+          "group": "surah",
+          "title": "070 - Surah Al-Ma'arij",
+          "titleUrdu": "سورۃ المعارج",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/070s-Maarij.mp3"
         }
       ]
     }
