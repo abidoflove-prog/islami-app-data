@@ -1362,6 +1362,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/043s-Zukhraf.mp3"
+        },
+        {
+          "id": "qa-1797101625863",
+          "group": "surah",
+          "title": "044 - Surah Ad-Dukhan",
+          "titleUrdu": "سورۃ الدخان",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/044s-Dukham.mp3"
         }
       ]
     }
