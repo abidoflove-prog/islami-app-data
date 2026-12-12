@@ -1272,6 +1272,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/033s-Ahzab.mp3"
+        },
+        {
+          "id": "qa-1797101564015",
+          "group": "surah",
+          "title": "034 - Surah Saba",
+          "titleUrdu": "سورۃ سبا",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/034s-Saba.mp3"
         }
       ]
     }
