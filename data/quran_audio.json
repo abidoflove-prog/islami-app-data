@@ -55,7 +55,16 @@
       "name": "Urdu Only",
       "nameUrdu": "صرف اردو ترجمہ",
       "subtitle": "قرآنِ پاک کا آسان اردو ترجمہ آڈیو",
-      "items": []
+      "items": [
+        {
+          "id": "qa-1797078390143",
+          "title": "001 - Al-Fatihah ( The Opening )",
+          "titleUrdu": "- سورة الفاتحة",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/Quran-e-Kareem-With-Urdu-ONLY-Translation-Fateh-Muhammad-Jalandhari-------Audio-MP3-CD/001%20-%20Al-Fatihah%20%28%20The%20Opening%20%29%20-%20%D8%B3%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%81%D8%A7%D8%AA%D8%AD%D8%A9.mp3"
+        }
+      ]
     },
     {
       "id": "arabic_urdu",
