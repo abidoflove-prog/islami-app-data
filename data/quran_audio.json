@@ -1911,6 +1911,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/107s-Maoon.mp3"
+        },
+        {
+          "id": "qa-1797103319038",
+          "group": "surah",
+          "title": "108 - Surah Al-Kawthar",
+          "titleUrdu": "سورۃ الکوثر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/108s-Kusar.mp3"
         }
       ]
     }
