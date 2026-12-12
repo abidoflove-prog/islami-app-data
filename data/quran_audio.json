@@ -1065,6 +1065,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/010s-Younus.mp3"
+        },
+        {
+          "id": "qa-1797088270720",
+          "group": "surah",
+          "title": "011 - Surah Hud",
+          "titleUrdu": "سورۃ ہود",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/011s-Hood.mp3"
         }
       ]
     }
