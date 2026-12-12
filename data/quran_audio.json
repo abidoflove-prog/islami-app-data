@@ -1902,6 +1902,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/106s-Qureish.mp3"
+        },
+        {
+          "id": "qa-1797103311198",
+          "group": "surah",
+          "title": "107 - Surah Al-Ma'un",
+          "titleUrdu": "سورۃ الماعون",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/107s-Maoon.mp3"
         }
       ]
     }
