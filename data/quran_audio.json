@@ -1407,6 +1407,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/048s-Fatah.mp3"
+        },
+        {
+          "id": "qa-1797101655134",
+          "group": "surah",
+          "title": "049 - Surah Al-Hujurat",
+          "titleUrdu": "سورۃ الحجرات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/049s-Hujara.mp3"
         }
       ]
     }
