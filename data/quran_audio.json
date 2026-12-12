@@ -1254,6 +1254,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/031s-Luqmaan.mp3"
+        },
+        {
+          "id": "qa-1797101552538",
+          "group": "surah",
+          "title": "032 - Surah As-Sajdah",
+          "titleUrdu": "سورۃ السجدہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/032s-Sajda.mp3"
         }
       ]
     }
