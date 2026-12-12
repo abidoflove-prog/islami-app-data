@@ -1947,6 +1947,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/111s-Tabat.mp3"
+        },
+        {
+          "id": "qa-1797103348421",
+          "group": "surah",
+          "title": "112 - Surah Al-Ikhlas",
+          "titleUrdu": "سورۃ الاخلاص",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/112s-Akhlaas.mp3"
         }
       ]
     }
