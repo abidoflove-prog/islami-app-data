@@ -1542,6 +1542,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/066s-Tahreem.mp3"
+        },
+        {
+          "id": "qa-1797103060169",
+          "group": "surah",
+          "title": "067 - Surah Al-Mulk",
+          "titleUrdu": "سورۃ الملک",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/067s-Mulk.mp3"
         }
       ]
     }
