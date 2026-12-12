@@ -1200,6 +1200,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/025s-Furqaan.mp3"
+        },
+        {
+          "id": "qa-1797101506610",
+          "group": "surah",
+          "title": "026 - Surah Ash-Shu'ara",
+          "titleUrdu": "سورۃ الشعراء",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/026s-Shuaara.mp3"
         }
       ]
     }
