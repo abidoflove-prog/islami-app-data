@@ -1137,6 +1137,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/018s-Kahf.mp3"
+        },
+        {
+          "id": "qa-1797088321319",
+          "group": "surah",
+          "title": "019 - Surah Maryam",
+          "titleUrdu": "سورۃ مریم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/019s-Mariam.mp3"
         }
       ]
     }
