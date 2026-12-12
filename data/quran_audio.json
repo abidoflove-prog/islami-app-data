@@ -1857,6 +1857,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/101s-Qariah.mp3"
+        },
+        {
+          "id": "qa-1797103279742",
+          "group": "surah",
+          "title": "102 - Surah At-Takathur",
+          "titleUrdu": "سورۃ التکاثر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/102s-Takasur.mp3"
         }
       ]
     }
