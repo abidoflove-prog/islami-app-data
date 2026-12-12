@@ -1596,6 +1596,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/072s-Jin.mp3"
+        },
+        {
+          "id": "qa-1797103094336",
+          "group": "surah",
+          "title": "073 - Surah Al-Muzzammil",
+          "titleUrdu": "سورۃ المزمل",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/073s-Muzammil.mp3"
         }
       ]
     }
