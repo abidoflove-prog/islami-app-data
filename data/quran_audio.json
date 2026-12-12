@@ -1434,6 +1434,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/051s-Zaryeat.mp3"
+        },
+        {
+          "id": "qa-1797101685005",
+          "group": "surah",
+          "title": "052 - Surah At-Tur",
+          "titleUrdu": "سورۃ الطور",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/052s-Toor.mp3"
         }
       ]
     }
