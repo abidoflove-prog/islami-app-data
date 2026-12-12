@@ -1029,6 +1029,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/006sAnham.mp3"
+        },
+        {
+          "id": "qa-1797085597057",
+          "group": "surah",
+          "title": "007 - Surah Al-A'raf",
+          "titleUrdu": "سورۃ الاعراف",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/007s-Aaraf.mp3"
         }
       ]
     }
