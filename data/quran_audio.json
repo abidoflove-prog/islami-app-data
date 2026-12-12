@@ -1299,6 +1299,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/036s-Yaseen.mp3"
+        },
+        {
+          "id": "qa-1797101583432",
+          "group": "surah",
+          "title": "037 - Surah As-Saffat",
+          "titleUrdu": "سورۃ الصافات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/037s-Saafaat.mp3"
         }
       ]
     }
