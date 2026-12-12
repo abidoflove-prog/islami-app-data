@@ -1848,6 +1848,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/100s-Aadiyeat.mp3"
+        },
+        {
+          "id": "qa-1797103274118",
+          "group": "surah",
+          "title": "101 - Surah Al-Qari'ah",
+          "titleUrdu": "سورۃ القارعہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/101s-Qariah.mp3"
         }
       ]
     }
