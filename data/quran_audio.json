@@ -1605,6 +1605,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/073s-Muzammil.mp3"
+        },
+        {
+          "id": "qa-1797103100064",
+          "group": "surah",
+          "title": "074 - Surah Al-Muddaththir",
+          "titleUrdu": "سورۃ المدثر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/074s-Mudasir.mp3"
         }
       ]
     }
