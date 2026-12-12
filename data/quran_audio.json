@@ -1587,6 +1587,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/071s-Nooh.mp3"
+        },
+        {
+          "id": "qa-1797103089120",
+          "group": "surah",
+          "title": "072 - Surah Al-Jinn",
+          "titleUrdu": "سورۃ الجن",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/072s-Jin.mp3"
         }
       ]
     }
