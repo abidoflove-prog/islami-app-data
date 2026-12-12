@@ -1191,6 +1191,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/024s-Noor.mp3"
+        },
+        {
+          "id": "qa-1797101499833",
+          "group": "surah",
+          "title": "025 - Surah Al-Furqan",
+          "titleUrdu": "سورۃ الفرقان",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/025s-Furqaan.mp3"
         }
       ]
     }
