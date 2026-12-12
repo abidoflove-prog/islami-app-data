@@ -4,6 +4,15 @@
   "note": "Koi bhi mukammal Surah ya kisi Surah ki khas aayaat (startAyah aur endAyah ke sath) yahan aasani se add ki ja sakti hain.",
   "items": [
     {
+      "surahNumber": 1,
+      "name": "Surah Al-Fatihah",
+      "nameArabic": "سُورَةُ الْفَاتِحَةِ",
+      "nameUrdu": "سورۃ الفاتحہ (سورۃ الشفاء)",
+      "fazilat": "قرآنِ پاک کی سب سے عظیم سورت (اُمّ الکتاب) — ہر بیماری سے شفاء، دعا کی قبولیت اور اللہ کی رحمت کے حصول کے لیے نہایت بابرکت ہے۔",
+      "ayahCount": 7,
+      "type": "مکی"
+    },
+    {
       "surahNumber": 36,
       "name": "Surah Yaseen",
       "nameArabic": "سُورَةُ يٰسٓ",
@@ -20,6 +29,17 @@
       "fazilat": "ہر رات سونے سے پہلے سورۃ الملک پڑھنے کی عادت عذابِ قبر سے بچاتی ہے اور قیامت کے دن اپنے پڑھنے والے کی شفاعت کرے گی۔",
       "ayahCount": 30,
       "type": "مکی"
+    },
+    {
+      "surahNumber": 9,
+      "startAyah": 128,
+      "endAyah": 129,
+      "name": "Laqad Jaa'akum Rasool (Surah At-Tawbah Last 2 Ayat)",
+      "nameArabic": "لَقَدْ جَاءَكُمْ رَسُولٌ",
+      "nameUrdu": "لقد جاءکم رسول (سورۃ التوبہ کی آخری ۲ آیات)",
+      "fazilat": "حدیثِ مبارکہ میں ہے کہ جو شخص صبح و شام سات مرتبہ آخری آیت (حَسْبِیَ اللّٰہُ لَا اِلٰہَ اِلَّا ھُوَ...) پڑھے، اللہ تعالیٰ اس کے دنیا و آخرت کے تمام غموں اور فکروں کے لیے کافی ہو جاتا ہے۔",
+      "ayahCount": 2,
+      "type": "مدنی"
     },
     {
       "surahNumber": 2,
@@ -44,6 +64,17 @@
       "type": "مدنی"
     },
     {
+      "surahNumber": 21,
+      "startAyah": 87,
+      "endAyah": 87,
+      "name": "Ayat-e-Kareema (Dua-e-Yunus)",
+      "nameArabic": "لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ",
+      "nameUrdu": "آیتِ کریمہ (دعائے یونسؑ)",
+      "fazilat": "حدیثِ پاک میں ہے کہ جو مسلمان کسی بھی مصیبت، پریشانی یا حاجت میں آیتِ کریمہ کے ذریعے دعا کرے، اللہ تعالیٰ اس کی دعا ضرور قبول فرماتا ہے۔",
+      "ayahCount": 1,
+      "type": "مکی"
+    },
+    {
       "surahNumber": 55,
       "name": "Surah Ar-Rahman",
       "nameArabic": "سُورَةُ الرَّحْمٰنِ",
@@ -63,9 +94,20 @@
     },
     {
       "surahNumber": 18,
-      "name": "Surah Al-Kahf",
+      "startAyah": 1,
+      "endAyah": 10,
+      "name": "Surah Al-Kahf (First 10 Ayat)",
+      "nameArabic": "سُورَةُ الْكَهْفِ (پہلی ۱۰ آیات)",
+      "nameUrdu": "سورۃ الکہف کی ابتدائی ۱۰ آیات",
+      "fazilat": "نبی کریم ﷺ نے فرمایا: جس نے سورۃ الکہف کی ابتدائی دس آیات یاد کر لیں، وہ فتنۂ دجال سے محفوظ رہے گا۔",
+      "ayahCount": 10,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 18,
+      "name": "Surah Al-Kahf (Complete)",
       "nameArabic": "سُورَةُ الْكَهْفِ",
-      "nameUrdu": "سورۃ الکہف",
+      "nameUrdu": "سورۃ الکہف (مکمل)",
       "fazilat": "جمعہ کے دن سورۃ الکہف پڑھنے سے اگلے جمعہ تک نور رہتا ہے، اور اس کی ابتدائی دس آیات یاد کرنے والا فتنۂ دجال سے محفوظ رہتا ہے۔",
       "ayahCount": 110,
       "type": "مکی"
@@ -80,6 +122,33 @@
       "type": "مکی"
     },
     {
+      "surahNumber": 48,
+      "name": "Surah Al-Fath",
+      "nameArabic": "سُورَةُ الْفَتْحِ",
+      "nameUrdu": "سورۃ الفتح",
+      "fazilat": "فتح، کامرانی، مشکلات میں آسانی اور اللہ کی خاص نصرت کے لیے نہایت فضیلت والی سورت — حضور ﷺ کو یہ سورت دنیا کی ہر چیز سے زیادہ محبوب تھی۔",
+      "ayahCount": 29,
+      "type": "مدنی"
+    },
+    {
+      "surahNumber": 44,
+      "name": "Surah Ad-Dukhan",
+      "nameArabic": "سُورَةُ الدُّخَانِ",
+      "nameUrdu": "سورۃ الدخان",
+      "fazilat": "حدیث میں ہے کہ جو شخص رات کو سورۃ الدخان پڑھے، صبح تک ستر ہزار فرشتے اس کے لیے مغفرت کی دعا کرتے ہیں۔",
+      "ayahCount": 59,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 32,
+      "name": "Surah As-Sajdah",
+      "nameArabic": "سُورَةُ السَّجْدَةِ",
+      "nameUrdu": "سورۃ السجدہ",
+      "fazilat": "نبی کریم ﷺ ہر رات سونے سے پہلے سورۃ السجدہ اور سورۃ الملک کی تلاوت فرمایا کرتے تھے۔",
+      "ayahCount": 30,
+      "type": "مکی"
+    },
+    {
       "surahNumber": 59,
       "startAyah": 22,
       "endAyah": 24,
@@ -89,6 +158,33 @@
       "fazilat": "صبح و شام تین مرتبہ اعوذ باللہ السمیع العلیم کے بعد یہ تین آیات پڑھنے والے کے لیے ستر ہزار فرشتے دعائے مغفرت کرتے ہیں۔",
       "ayahCount": 3,
       "type": "مدنی"
+    },
+    {
+      "surahNumber": 94,
+      "name": "Surah Ash-Sharh (Alam Nashrah)",
+      "nameArabic": "سُورَةُ الشَّرْحِ",
+      "nameUrdu": "سورۃ الم نشرح",
+      "fazilat": "دل کی گھبراہٹ دور کرنے، سینے کی کشادگی، ذہنی سکون اور ہر مشکل کے بعد آسانی کے حصول کے لیے بے حد مجرب سورت ہے۔",
+      "ayahCount": 8,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 97,
+      "name": "Surah Al-Qadr",
+      "nameArabic": "سُورَةُ الْقَدْرِ",
+      "nameUrdu": "سورۃ القدر",
+      "fazilat": "شبِ قدر کی عظمت بیان کرنے والی بابرکت سورت — رزق میں برکت، ایمان کی سلامتی اور برے وقت سے حفاظت کے لیے نہایت فضیلت رکھتی ہے۔",
+      "ayahCount": 5,
+      "type": "مکی"
+    },
+    {
+      "surahNumber": 109,
+      "name": "Surah Al-Kafirun",
+      "nameArabic": "سُورَةُ الْكَافِرُونَ",
+      "nameUrdu": "سورۃ الکافرون",
+      "fazilat": "ایک چوتھائی (1/4) قرآن کے برابر ثواب — سونے سے پہلے پڑھنے سے شرک سے براءت اور حفاظت نصیب ہوتی ہے۔",
+      "ayahCount": 6,
+      "type": "مکی"
     },
     {
       "surahNumber": 112,
