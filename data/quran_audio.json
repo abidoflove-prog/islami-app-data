@@ -1092,6 +1092,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/013s-Raad.mp3"
+        },
+        {
+          "id": "qa-1797088291927",
+          "group": "surah",
+          "title": "014 - Surah Ibrahim",
+          "titleUrdu": "سورۃ ابراہیم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/014s-Ibraheem.mp3"
         }
       ]
     }
