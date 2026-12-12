@@ -1083,6 +1083,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/012s-Yousuf.mp3"
+        },
+        {
+          "id": "qa-1797088285672",
+          "group": "surah",
+          "title": "013 - Surah Ar-Ra'd",
+          "titleUrdu": "سورۃ الرعد",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/013s-Raad.mp3"
         }
       ]
     }
