@@ -55,7 +55,16 @@
       "name": "Urdu Only",
       "nameUrdu": "صرف اردو ترجمہ",
       "subtitle": "قرآنِ پاک کا آسان اردو ترجمہ آڈیو",
-      "items": []
+      "items": [
+        {
+          "id": "qa-1797077957546",
+          "title": "001 - Al-Fatihah ( The Opening )",
+          "titleUrdu": "سورة الفاتحة",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "1 001 - Al-Fatihah ( The Opening ) - سورة الفاتحة"
+        }
+      ]
     },
     {
       "id": "arabic_urdu",
