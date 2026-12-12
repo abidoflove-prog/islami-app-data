@@ -1578,6 +1578,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/070s-Maarij.mp3"
+        },
+        {
+          "id": "qa-1797103083560",
+          "group": "surah",
+          "title": "071 - Surah Nuh",
+          "titleUrdu": "سورۃ نوح",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/071s-Nooh.mp3"
         }
       ]
     }
