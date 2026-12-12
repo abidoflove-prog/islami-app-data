@@ -975,7 +975,17 @@
       "name": "Arabic + Urdu",
       "nameUrdu": "عربی مع اردو ترجمہ",
       "subtitle": "عربی تلاوت کے ساتھ اردو ترجمہ",
-      "items": []
+      "items": [
+        {
+          "id": "qa-1797085482042",
+          "group": "surah",
+          "title": "001 - Surah Al-Fatihah",
+          "titleUrdu": "سورۃ الفاتحہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/001s-fatiha.mp3"
+        }
+      ]
     }
   ]
 }
