@@ -1830,6 +1830,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/098s-Bayina.mp3"
+        },
+        {
+          "id": "qa-1797103260903",
+          "group": "surah",
+          "title": "099 - Surah Az-Zalzalah",
+          "titleUrdu": "سورۃ الزلزال",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/099s-Zilzaal.mp3"
         }
       ]
     }
