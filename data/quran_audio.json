@@ -1758,6 +1758,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/090s-Balad.mp3"
+        },
+        {
+          "id": "qa-1797103206319",
+          "group": "surah",
+          "title": "091 - Surah Ash-Shams",
+          "titleUrdu": "سورۃ الشمس",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/091s-Shams.mp3"
         }
       ]
     }
