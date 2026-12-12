@@ -1785,6 +1785,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/093s-Duha.mp3"
+        },
+        {
+          "id": "qa-1797103229263",
+          "group": "surah",
+          "title": "094 - Surah Ash-Sharh",
+          "titleUrdu": "سورۃ الم نشرح",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/094s-Alam-Nashrah.mp3"
         }
       ]
     }
