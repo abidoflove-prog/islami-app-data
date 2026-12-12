@@ -1803,6 +1803,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/095s-Teen.mp3"
+        },
+        {
+          "id": "qa-1797103242006",
+          "group": "surah",
+          "title": "096 - Surah Al-Alaq",
+          "titleUrdu": "سورۃ العلق",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/096s-Alaq.mp3"
         }
       ]
     }
