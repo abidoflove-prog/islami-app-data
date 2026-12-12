@@ -1173,6 +1173,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/022s-Haj.mp3"
+        },
+        {
+          "id": "qa-1797101486289",
+          "group": "surah",
+          "title": "023 - Surah Al-Mu'minun",
+          "titleUrdu": "سورۃ المؤمنون",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/023s-Mominoon.mp3"
         }
       ]
     }
