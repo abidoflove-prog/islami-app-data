@@ -1101,6 +1101,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/014s-Ibraheem.mp3"
+        },
+        {
+          "id": "qa-1797088297680",
+          "group": "surah",
+          "title": "015 - Surah Al-Hijr",
+          "titleUrdu": "سورۃ الحجر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/015s-Hijr.mp3"
         }
       ]
     }
