@@ -1794,6 +1794,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/094s-Alam-Nashrah.mp3"
+        },
+        {
+          "id": "qa-1797103235398",
+          "group": "surah",
+          "title": "095 - Surah At-Tin",
+          "titleUrdu": "سورۃ التین",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/095s-Teen.mp3"
         }
       ]
     }
