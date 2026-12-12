@@ -1038,6 +1038,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/007s-Aaraf.mp3"
+        },
+        {
+          "id": "qa-1797085606705",
+          "group": "surah",
+          "title": "008 - Surah Al-Anfal",
+          "titleUrdu": "سورۃ الانفال",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/008s-Anfal.mp3"
         }
       ]
     }
