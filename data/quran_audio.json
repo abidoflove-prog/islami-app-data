@@ -1497,6 +1497,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/058s-Mojadilah.mp3"
+        },
+        {
+          "id": "qa-1797103028289",
+          "group": "surah",
+          "title": "059 - Surah Al-Hashr",
+          "titleUrdu": "سورۃ الحشر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/059s-Hashar.mp3"
         }
       ]
     }
