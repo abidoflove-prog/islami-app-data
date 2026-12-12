@@ -112,7 +112,16 @@
       "name": "Aamir Liaquat Hussain",
       "nameUrdu": "عامر لیاقت حسین",
       "subtitle": "ثناء خوانِ رسول ﷺ",
-      "naats": []
+      "naats": [
+        {
+          "id": "naat-1797094123315",
+          "title": "Qaseeda Burda Shareef",
+          "titleUrdu": "قصیدہ بردہ شریف",
+          "duration": "05:00",
+          "audioUrl": "https://www.naatsharif.com/download-mp3/aamir-liaquat-hussain/qaseeda-burda-shareef.mp3",
+          "lyrics": ""
+        }
+      ]
     }
   ]
 }
