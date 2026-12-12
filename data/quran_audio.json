@@ -967,6 +967,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/quran-urdu-tarjuma-fateh-jalandhari/114.mp3"
+        },
+        {
+          "id": "qa-1797106147425",
+          "group": "para",
+          "title": "001 - Surah Al-Fatihah",
+          "titleUrdu": "سورۃ الفاتحہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://raw.githubusercontent.com/abidoflove-prog/islami-app-data/main/audio/quran/QURAN%20PARA%201%20JUSTONLY%20URDU%20TRANSLATION%20WITH%20TEXT%20HD%20FATEH%20MUHAMMAD%20JALANDRI%20(1).mp3"
         }
       ]
     },
