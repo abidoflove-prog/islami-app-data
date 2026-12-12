@@ -1551,6 +1551,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/067s-Mulk.mp3"
+        },
+        {
+          "id": "qa-1797103065736",
+          "group": "surah",
+          "title": "068 - Surah Al-Qalam",
+          "titleUrdu": "سورۃ القلم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/068s-Qalm.mp3"
         }
       ]
     }
