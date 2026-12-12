@@ -1938,6 +1938,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/110s-Nasr.mp3"
+        },
+        {
+          "id": "qa-1797103341269",
+          "group": "surah",
+          "title": "111 - Surah Al-Masad",
+          "titleUrdu": "سورۃ اللہب",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/111s-Tabat.mp3"
         }
       ]
     }
