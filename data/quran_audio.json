@@ -1920,6 +1920,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/108s-Kusar.mp3"
+        },
+        {
+          "id": "qa-1797103329093",
+          "group": "surah",
+          "title": "109 - Surah Al-Kafirun",
+          "titleUrdu": "سورۃ الکافرون",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/109s-Kafiroon.mp3"
         }
       ]
     }
