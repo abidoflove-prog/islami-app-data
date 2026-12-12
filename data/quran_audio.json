@@ -1263,6 +1263,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/032s-Sajda.mp3"
+        },
+        {
+          "id": "qa-1797101558528",
+          "group": "surah",
+          "title": "033 - Surah Al-Ahzab",
+          "titleUrdu": "سورۃ الاحزاب",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/033s-Ahzab.mp3"
         }
       ]
     }
