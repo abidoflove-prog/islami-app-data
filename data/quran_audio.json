@@ -993,6 +993,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/002s-Baqarah.mp3"
+        },
+        {
+          "id": "qa-1797085570313",
+          "group": "surah",
+          "title": "003 - Surah Aal-e-Imran",
+          "titleUrdu": "سورۃ آل عمران",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/003s-Imran.mp3"
         }
       ]
     }
