@@ -1290,6 +1290,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/035s-Fatir.mp3"
+        },
+        {
+          "id": "qa-1797101577511",
+          "group": "surah",
+          "title": "036 - Surah Ya-Sin",
+          "titleUrdu": "سورۃ یٰسٓ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/036s-Yaseen.mp3"
         }
       ]
     }
