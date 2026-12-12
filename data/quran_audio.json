@@ -1155,6 +1155,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/020s-Taha.mp3"
+        },
+        {
+          "id": "qa-1797101468786",
+          "group": "surah",
+          "title": "021 - Surah Al-Anbiya",
+          "titleUrdu": "سورۃ الانبیاء",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/021s-Anbiyea.mp3"
         }
       ]
     }
