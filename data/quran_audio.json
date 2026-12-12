@@ -1119,6 +1119,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/016s-Nihal.mp3"
+        },
+        {
+          "id": "qa-1797088309199",
+          "group": "surah",
+          "title": "017 - Surah Al-Isra",
+          "titleUrdu": "سورۃ بنی اسرائیل",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/017s-Bani-Israil.mp3"
         }
       ]
     }
