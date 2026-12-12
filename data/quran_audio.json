@@ -1695,6 +1695,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/083s-Mutafifeen.mp3"
+        },
+        {
+          "id": "qa-1797103161871",
+          "group": "surah",
+          "title": "084 - Surah Al-Inshiqaq",
+          "titleUrdu": "سورۃ الانشقاق",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/084s-Inshiqaq.mp3"
         }
       ]
     }
