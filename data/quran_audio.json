@@ -1614,6 +1614,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/074s-Mudasir.mp3"
+        },
+        {
+          "id": "qa-1797103106601",
+          "group": "surah",
+          "title": "075 - Surah Al-Qiyamah",
+          "titleUrdu": "سورۃ القیامہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/075s-Qeamah.mp3"
         }
       ]
     }
