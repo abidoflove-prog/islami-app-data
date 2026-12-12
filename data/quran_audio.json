@@ -1164,6 +1164,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/021s-Anbiyea.mp3"
+        },
+        {
+          "id": "qa-1797101478865",
+          "group": "surah",
+          "title": "022 - Surah Al-Hajj",
+          "titleUrdu": "سورۃ الحج",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/022s-Haj.mp3"
         }
       ]
     }
