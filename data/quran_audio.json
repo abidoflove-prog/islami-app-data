@@ -1704,6 +1704,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/084s-Inshiqaq.mp3"
+        },
+        {
+          "id": "qa-1797103167255",
+          "group": "surah",
+          "title": "085 - Surah Al-Buruj",
+          "titleUrdu": "سورۃ البروج",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/085s-Burooj.mp3"
         }
       ]
     }
