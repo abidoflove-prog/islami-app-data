@@ -1632,6 +1632,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/076s-Dahar.mp3"
+        },
+        {
+          "id": "qa-1797103118248",
+          "group": "surah",
+          "title": "077 - Surah Al-Mursalat",
+          "titleUrdu": "سورۃ المرسلات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/077s-Mursalat.mp3"
         }
       ]
     }
