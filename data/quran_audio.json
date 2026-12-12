@@ -1722,6 +1722,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/086s-Tariq.mp3"
+        },
+        {
+          "id": "qa-1797103179119",
+          "group": "surah",
+          "title": "087 - Surah Al-A'la",
+          "titleUrdu": "سورۃ الاعلیٰ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/087s-Aala.mp3"
         }
       ]
     }
