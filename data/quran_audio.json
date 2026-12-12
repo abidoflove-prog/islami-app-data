@@ -1488,6 +1488,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/057s-Hadeed.mp3"
+        },
+        {
+          "id": "qa-1797103022761",
+          "group": "surah",
+          "title": "058 - Surah Al-Mujadila",
+          "titleUrdu": "سورۃ المجادلہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/058s-Mojadilah.mp3"
         }
       ]
     }
