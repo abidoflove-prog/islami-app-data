@@ -1731,6 +1731,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/087s-Aala.mp3"
+        },
+        {
+          "id": "qa-1797103185183",
+          "group": "surah",
+          "title": "088 - Surah Al-Ghashiyah",
+          "titleUrdu": "سورۃ الغاشیہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/088s-Ghashiah.mp3"
         }
       ]
     }
