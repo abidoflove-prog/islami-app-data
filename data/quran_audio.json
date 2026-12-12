@@ -1929,6 +1929,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/109s-Kafiroon.mp3"
+        },
+        {
+          "id": "qa-1797103334717",
+          "group": "surah",
+          "title": "110 - Surah An-Nasr",
+          "titleUrdu": "سورۃ النصر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/110s-Nasr.mp3"
         }
       ]
     }
