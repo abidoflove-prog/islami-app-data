@@ -1767,6 +1767,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/091s-Shams.mp3"
+        },
+        {
+          "id": "qa-1797103215975",
+          "group": "surah",
+          "title": "092 - Surah Al-Layl",
+          "titleUrdu": "سورۃ اللیل",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/092s-Lail.mp3"
         }
       ]
     }
