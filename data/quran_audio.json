@@ -1524,6 +1524,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/064s-Taghabun.mp3"
+        },
+        {
+          "id": "qa-1797103047945",
+          "group": "surah",
+          "title": "065 - Surah At-Talaq",
+          "titleUrdu": "سورۃ الطلاق",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/065s-Talaq.mp3"
         }
       ]
     }
