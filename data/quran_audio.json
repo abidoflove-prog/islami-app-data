@@ -1506,6 +1506,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/059s-Hashar.mp3"
+        },
+        {
+          "id": "qa-1797103033417",
+          "group": "surah",
+          "title": "060 - Surah Al-Mumtahanah",
+          "titleUrdu": "سورۃ الممتحنہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/060s-Mumtahina.mp3"
         }
       ]
     }
