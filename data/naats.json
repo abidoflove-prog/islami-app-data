@@ -128,7 +128,16 @@
       "name": "Hafiz Ahmed Raza Qadri",
       "nameUrdu": "حافظ احمد رضا قادری",
       "subtitle": "ثناء خوانِ رسول ﷺ",
-      "naats": []
+      "naats": [
+        {
+          "id": "naat-1797094363633",
+          "title": "Qaseeda Burda Shareef",
+          "titleUrdu": "قصیدہ بردہ شریف",
+          "duration": "05:00",
+          "audioUrl": "https://www.naatsharif.com/download-mp3/hafiz-ahmed-raza-qadri/qaseeda-burda-shareef.mp3",
+          "lyrics": ""
+        }
+      ]
     }
   ]
 }
