@@ -1110,6 +1110,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/015s-Hijr.mp3"
+        },
+        {
+          "id": "qa-1797088303751",
+          "group": "surah",
+          "title": "016 - Surah An-Nahl",
+          "titleUrdu": "سورۃ النحل",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/016s-Nihal.mp3"
         }
       ]
     }
