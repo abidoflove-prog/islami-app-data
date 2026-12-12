@@ -1236,6 +1236,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/029s-Ankaboot.mp3"
+        },
+        {
+          "id": "qa-1797101540215",
+          "group": "surah",
+          "title": "030 - Surah Ar-Rum",
+          "titleUrdu": "سورۃ الروم",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/030s-Room.mp3"
         }
       ]
     }
