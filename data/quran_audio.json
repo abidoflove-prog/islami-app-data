@@ -1218,6 +1218,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/027s-Namal.mp3"
+        },
+        {
+          "id": "qa-1797101519616",
+          "group": "surah",
+          "title": "028 - Surah Al-Qasas",
+          "titleUrdu": "سورۃ القصص",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/028s-Qasas.mp3"
         }
       ]
     }
