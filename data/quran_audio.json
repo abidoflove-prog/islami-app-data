@@ -1389,6 +1389,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/046s-Ahkaf.mp3"
+        },
+        {
+          "id": "qa-1797101643047",
+          "group": "surah",
+          "title": "047 - Surah Muhammad",
+          "titleUrdu": "سورۃ محمد",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/047s-Mohammad.mp3"
         }
       ]
     }
