@@ -984,6 +984,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/001s-fatiha.mp3"
+        },
+        {
+          "id": "qa-1797085560145",
+          "group": "surah",
+          "title": "002 - Surah Al-Baqarah",
+          "titleUrdu": "سورۃ البقرہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/002s-Baqarah.mp3"
         }
       ]
     }
