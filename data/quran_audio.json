@@ -1074,6 +1074,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/011s-Hood.mp3"
+        },
+        {
+          "id": "qa-1797088278088",
+          "group": "surah",
+          "title": "012 - Surah Yusuf",
+          "titleUrdu": "سورۃ یوسف",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/012s-Yousuf.mp3"
         }
       ]
     }
