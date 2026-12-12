@@ -1344,6 +1344,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/041s-H-Sajda.mp3"
+        },
+        {
+          "id": "qa-1797101612630",
+          "group": "surah",
+          "title": "042 - Surah Ash-Shura",
+          "titleUrdu": "سورۃ الشوریٰ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/042s-Shoora.mp3"
         }
       ]
     }
