@@ -1308,6 +1308,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/037s-Saafaat.mp3"
+        },
+        {
+          "id": "qa-1797101589207",
+          "group": "surah",
+          "title": "038 - Surah Sad",
+          "titleUrdu": "سورۃ صٓ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/038s-Swad.mp3"
         }
       ]
     }
