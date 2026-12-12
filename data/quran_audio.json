@@ -1416,6 +1416,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/049s-Hujara.mp3"
+        },
+        {
+          "id": "qa-1797101661070",
+          "group": "surah",
+          "title": "050 - Surah Qaf",
+          "titleUrdu": "سورۃ قٓ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/050s-Qaaf.mp3"
         }
       ]
     }
