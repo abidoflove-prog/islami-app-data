@@ -1812,6 +1812,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/096s-Alaq.mp3"
+        },
+        {
+          "id": "qa-1797103248502",
+          "group": "surah",
+          "title": "097 - Surah Al-Qadr",
+          "titleUrdu": "سورۃ القدر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/097s-Qadar.mp3"
         }
       ]
     }
