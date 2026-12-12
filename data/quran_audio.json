@@ -1821,6 +1821,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/097s-Qadar.mp3"
+        },
+        {
+          "id": "qa-1797103255102",
+          "group": "surah",
+          "title": "098 - Surah Al-Bayyinah",
+          "titleUrdu": "سورۃ البینہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/098s-Bayina.mp3"
         }
       ]
     }
