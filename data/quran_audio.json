@@ -1,0 +1,36 @@
+{
+  "title": "Quran Sharif MP3",
+  "titleUrdu": "قرآنِ شریف آڈیو",
+  "categories": [
+    {
+      "id": "arabic",
+      "name": "Arabic Only",
+      "nameUrdu": "صرف عربی تلاوت",
+      "subtitle": "خوبصورت عربی تلاوتِ قرآنِ پاک",
+      "items": [
+        {
+          "id": "qa-1797077398933",
+          "title": "Surah Al-Fatihah",
+          "titleUrdu": "سورة الفاتحة",
+          "reciter": "Abdur-Rahman as-Sudais",
+          "duration": "MP3",
+          "audioUrl": "https://download.quranicaudio.com/quran/abdurrahmaan_as-sudays/001.mp3"
+        }
+      ]
+    },
+    {
+      "id": "urdu",
+      "name": "Urdu Only",
+      "nameUrdu": "صرف اردو ترجمہ",
+      "subtitle": "قرآنِ پاک کا آسان اردو ترجمہ آڈیو",
+      "items": []
+    },
+    {
+      "id": "arabic_urdu",
+      "name": "Arabic + Urdu",
+      "nameUrdu": "عربی مع اردو ترجمہ",
+      "subtitle": "عربی تلاوت کے ساتھ اردو ترجمہ",
+      "items": []
+    }
+  ]
+}
