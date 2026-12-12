@@ -1011,6 +1011,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/004s-Nisa.mp3"
+        },
+        {
+          "id": "qa-1797085583457",
+          "group": "surah",
+          "title": "005 - Surah Al-Ma'idah",
+          "titleUrdu": "سورۃ المائدہ",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/005s-Maida.mp3"
         }
       ]
     }
