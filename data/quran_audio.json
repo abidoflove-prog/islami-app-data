@@ -1965,6 +1965,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/113s-Falaq.mp3"
+        },
+        {
+          "id": "qa-1797103361957",
+          "group": "surah",
+          "title": "114 - Surah An-Nas",
+          "titleUrdu": "سورۃ الناس",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/114s-Naas.mp3"
         }
       ]
     }
