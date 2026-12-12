@@ -1839,6 +1839,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/099s-Zilzaal.mp3"
+        },
+        {
+          "id": "qa-1797103268239",
+          "group": "surah",
+          "title": "100 - Surah Al-Adiyat",
+          "titleUrdu": "سورۃ العادیات",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/100s-Aadiyeat.mp3"
         }
       ]
     }
