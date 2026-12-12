@@ -1056,6 +1056,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/009s-Tobah.mp3"
+        },
+        {
+          "id": "qa-1797085619873",
+          "group": "surah",
+          "title": "010 - Surah Yunus",
+          "titleUrdu": "سورۃ یونس",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/010s-Younus.mp3"
         }
       ]
     }
