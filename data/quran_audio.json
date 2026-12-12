@@ -1668,6 +1668,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/080s-Abas.mp3"
+        },
+        {
+          "id": "qa-1797103143183",
+          "group": "surah",
+          "title": "081 - Surah At-Takwir",
+          "titleUrdu": "سورۃ التکویر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/081s-Taqweer.mp3"
         }
       ]
     }
