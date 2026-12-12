@@ -1623,6 +1623,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/075s-Qeamah.mp3"
+        },
+        {
+          "id": "qa-1797103112289",
+          "group": "surah",
+          "title": "076 - Surah Al-Insan",
+          "titleUrdu": "سورۃ الدہر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/076s-Dahar.mp3"
         }
       ]
     }
