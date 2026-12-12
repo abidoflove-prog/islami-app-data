@@ -1317,6 +1317,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/038s-Swad.mp3"
+        },
+        {
+          "id": "qa-1797101594694",
+          "group": "surah",
+          "title": "039 - Surah Az-Zumar",
+          "titleUrdu": "سورۃ الزمر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/039s-Zomar.mp3"
         }
       ]
     }
