@@ -1677,6 +1677,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/081s-Taqweer.mp3"
+        },
+        {
+          "id": "qa-1797103149695",
+          "group": "surah",
+          "title": "082 - Surah Al-Infitar",
+          "titleUrdu": "سورۃ الانفطار",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/082s-Infitaar.mp3"
         }
       ]
     }
