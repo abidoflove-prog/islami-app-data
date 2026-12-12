@@ -1245,6 +1245,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/030s-Room.mp3"
+        },
+        {
+          "id": "qa-1797101546639",
+          "group": "surah",
+          "title": "031 - Surah Luqman",
+          "titleUrdu": "سورۃ لقمان",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/031s-Luqmaan.mp3"
         }
       ]
     }
