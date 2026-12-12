@@ -1209,6 +1209,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/026s-Shuaara.mp3"
+        },
+        {
+          "id": "qa-1797101513648",
+          "group": "surah",
+          "title": "027 - Surah An-Naml",
+          "titleUrdu": "سورۃ النمل",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/027s-Namal.mp3"
         }
       ]
     }
