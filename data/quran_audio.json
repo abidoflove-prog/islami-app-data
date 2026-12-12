@@ -1686,6 +1686,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/082s-Infitaar.mp3"
+        },
+        {
+          "id": "qa-1797103155207",
+          "group": "surah",
+          "title": "083 - Surah Al-Mutaffifin",
+          "titleUrdu": "سورۃ المطففین",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/083s-Mutafifeen.mp3"
         }
       ]
     }
