@@ -1866,6 +1866,15 @@
           "reciter": "",
           "duration": "MP3",
           "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/102s-Takasur.mp3"
+        },
+        {
+          "id": "qa-1797103286639",
+          "group": "surah",
+          "title": "103 - Surah Al-Asr",
+          "titleUrdu": "سورۃ العصر",
+          "reciter": "",
+          "duration": "MP3",
+          "audioUrl": "https://archive.org/download/HolyQuranWithUrduTranslation/103s-Aasar.mp3"
         }
       ]
     }
