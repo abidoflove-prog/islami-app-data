@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=90';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=91';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=90';
+} from './dataService.js?v=91';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=90';
+} from './islamicExtras.js?v=91';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=90';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=90';
+} from './namesData.js?v=91';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=91';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -362,6 +362,22 @@ function setupBottomNav() {
     };
     liveNtfyMessages.unshift(item);
     if (liveNtfyMessages.length > 10) liveNtfyMessages = liveNtfyMessages.slice(0, 10);
+
+    // If this push is a New App Update (e.g. "Noor-e-Islam Update v1.0.23"), unlock Update Now in 1 SECOND (zero CDN wait)!
+    const verMatch = String(item.title || '').match(/Update\s+v?(\d+\.\d+(?:\.\d+)?)/i);
+    if (verMatch) {
+      const pushedVer = verMatch[1];
+      if (!liveCompanionDoc) liveCompanionDoc = {};
+      if (compareAppVersions(pushedVer, liveCompanionDoc.latestVersion || '1.0.0') > 0) {
+        liveCompanionDoc.latestVersion = pushedVer;
+        liveCompanionDoc.updateNotes = item.body || liveCompanionDoc.updateNotes || '';
+      }
+      if (compareAppVersions(pushedVer, getInstalledAppVersion()) > 0) {
+        showInstantUpdateBanner(pushedVer, (liveCompanionDoc.apkDownloadUrl || '').trim(), item.body || '');
+        if (state.currentView.name === 'settings') renderSettings();
+      }
+    }
+
     updateBellBadge();
     if (isRealtime) {
       showToast(`🔔 ${item.title}: ${item.body}`, 4000);
