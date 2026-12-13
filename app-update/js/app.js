@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=85';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=86';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=85';
+} from './dataService.js?v=86';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=85';
+} from './islamicExtras.js?v=86';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=85';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=85';
+} from './namesData.js?v=86';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=86';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -456,7 +456,10 @@ function setupBottomNav() {
           liveCompanionDoc = freshComp;
         }
         const freshMas = await fetchAppData('masajid', { forceRefresh: true }).catch(() => null);
-        if (freshMas) syncHomeMasjidFromDoc(freshMas);
+        if (freshMas) {
+          syncHomeMasjidFromDoc(freshMas);
+          if (state.currentView.name === 'home') renderHome();
+        }
         syncNativePrayerAlarms();
       } catch {}
     }
@@ -4443,7 +4446,10 @@ async function renderSettings() {
       </div>
       <div class="settings-btn-group">
         <button id="btn-set-test-notif" class="tool-btn" style="padding:0.55rem;width:100%;">🕌 Test Azan &amp; Notification (Now)</button>
-        <button id="btn-set-test-bg-azan" class="tool-btn active" style="padding:0.55rem;width:100%;">⏰ Test Background Azan (Close App — 10s)</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
+          <button id="btn-set-test-bg-azan" class="tool-btn active" style="padding:0.55rem;font-size:0.75rem;">⏰ Closed-App Azan (10s)</button>
+          <button id="btn-set-test-bg-bell" class="tool-btn active" style="padding:0.55rem;font-size:0.75rem;">🔔 Closed-App Bell (10s)</button>
+        </div>
         <button id="btn-set-bg-perm" class="tool-btn" style="padding:0.55rem;width:100%;background:#FEF3C7;color:#92400E;border-color:#F59E0B;">🔋 Allow Background / Auto-Launch (OPPO/Realme)</button>
         <button id="btn-set-location" class="pin-submit-btn">📍 Allow Location &amp; Detect My City</button>
       </div>
@@ -4562,6 +4568,15 @@ async function renderSettings() {
     if (window.AndroidBridge?.scheduleTestBackgroundAlarm) {
       window.AndroidBridge.scheduleTestBackgroundAlarm(10, true);
       showToast('⏰ 10-second Background Azan set ho gayi! Ab app close kar dein — 10 sec mein Azan bajegi!', 5000);
+    } else {
+      showToast('Yeh Background Alarm test Android APK par chalta hai.');
+    }
+  });
+
+  document.getElementById('btn-set-test-bg-bell')?.addEventListener('click', () => {
+    if (window.AndroidBridge?.scheduleTestBackgroundAlarm) {
+      window.AndroidBridge.scheduleTestBackgroundAlarm(10, false);
+      showToast('🔔 10-second Background Namaz Bell set ho gayi! Ab app close kar dein!', 5000);
     } else {
       showToast('Yeh Background Alarm test Android APK par chalta hai.');
     }
