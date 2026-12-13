@@ -1,0 +1,20 @@
+{
+  "books": [
+    {
+      "id": "barkat-ul-salat",
+      "title": "Barkat-ul-Salat",
+      "titleUrdu": "برکاتُ الصَّلٰوۃ",
+      "subtitle": "Durood Pak jo Kamil ain Mukammal Majmuo (365 Pages)",
+      "subtitleUrdu": "درودِ پاک جو کامل ۽ مکمل مجموعو",
+      "author": "Faqir Muhammad Ismail Naqshbandi (Rahmatullah Alaih)",
+      "language": "Sindhi / Arabic",
+      "pages": 365,
+      "archiveId": "barkat-ul-salat",
+      "coverUrl": "https://archive.org/services/img/barkat-ul-salat",
+      "pdfUrl": "https://raw.githubusercontent.com/abidoflove-prog/islami-app-data/main/books/barkat-ul-salat-barkat-ul-salat_text.pdf",
+      "pdfHdUrl": "https://archive.org/download/barkat-ul-salat/Barkat%20ul%20Salat.pdf",
+      "description": "Durood-e-Pak ka nihayat mashhoor, mustanad aur mukammal majmua (365 safhaat) — rozana wird aur wazaif ke liye.",
+      "githubPdfUrl": "https://raw.githubusercontent.com/abidoflove-prog/islami-app-data/main/books/barkat-ul-salat-barkat-ul-salat_text.pdf"
+    }
+  ]
+}
