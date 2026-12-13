@@ -22,12 +22,13 @@
       "name": "Muhammadi Masjid",
       "area": "Dastgir Colony",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muhammadi%20Masjid%20Dastgir%20Colony%20Shikarpur",
-      "fajr": "",
-      "zuhar": "",
-      "asr": "",
-      "maghrib": "",
-      "isha": "",
-      "jummah": "",
+      "photoUrl": "",
+      "fajr": "06:45 AM",
+      "zuhar": "02:00 PM",
+      "asr": "04:30 PM",
+      "maghrib": "05:35 PM",
+      "isha": "07:30 PM",
+      "jummah": "02:45 PM",
       "updatedAt": "13 Dec 2026"
     }
   ]
