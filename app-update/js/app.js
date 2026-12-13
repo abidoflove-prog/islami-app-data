@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=79';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=80';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=79';
+} from './dataService.js?v=80';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=79';
+} from './islamicExtras.js?v=80';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=79';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=79';
+} from './namesData.js?v=80';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=80';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -334,7 +334,7 @@ function setupBottomNav() {
   document.getElementById('drawer-btn-admin')?.addEventListener('click', () => {
     closeSidebar();
     adminPinInput.value = '';
-    pinError.classList.add('hidden');
+    pinErrorEl.classList.add('hidden');
     adminPinModal.classList.remove('hidden');
     setTimeout(() => adminPinInput.focus(), 100);
   });
@@ -3867,8 +3867,10 @@ async function renderHadith() {
 
   let searchQ = '';
   let shownCount = 20;
+  let langMode = state.hadithLangMode || 'both'; // 'both' | 'arabic' | 'urdu'
 
   const draw = () => {
+    state.hadithLangMode = langMode;
     const lq = searchQ.trim().toLowerCase();
     const filtered = items.filter((h) =>
       !lq ||
@@ -3882,6 +3884,21 @@ async function renderHadith() {
     const slice = filtered.slice(0, shownCount);
 
     mainEl.innerHTML = `
+      <div class="segmented-tabs" style="margin-bottom:0.65rem;">
+        <button class="tab-btn ${langMode === 'both' ? 'active' : ''}" data-had-lang="both">
+          <span>Arabic + Urdu</span>
+          <span class="urdu-sub">عربی + اردو</span>
+        </button>
+        <button class="tab-btn ${langMode === 'arabic' ? 'active' : ''}" data-had-lang="arabic">
+          <span>Arabic Only</span>
+          <span class="urdu-sub">صرف عربی</span>
+        </button>
+        <button class="tab-btn ${langMode === 'urdu' ? 'active' : ''}" data-had-lang="urdu">
+          <span>Urdu Only</span>
+          <span class="urdu-sub">صرف اردو</span>
+        </button>
+      </div>
+
       <div class="search-box" style="margin-bottom:0.65rem;">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
         <input type="text" id="hadith-search" value="${escapeHtml(searchQ)}" placeholder="Search Sahih Bukhari (e.g. 1, 25, یا اردو لفظ)..." />
@@ -3900,11 +3917,13 @@ async function renderHadith() {
               </div>
               <div class="content-card-title-ur urdu-text">${escapeHtml(h.ref || `صحیح بخاری: ${h.num}`)}</div>
             </div>
-            <div class="arabic-block arabic-text">${escapeHtml(h.arabic)}</div>
-            <div class="urdu-block">
-              <span class="urdu-block-label urdu-text">اردو ترجمہ:</span>
-              <div class="urdu-block-text urdu-text">${escapeHtml(h.urdu)}</div>
-            </div>
+            ${langMode !== 'urdu' ? `<div class="arabic-block arabic-text">${escapeHtml(h.arabic)}</div>` : ''}
+            ${langMode !== 'arabic' ? `
+              <div class="urdu-block">
+                <span class="urdu-block-label urdu-text">اردو ترجمہ:</span>
+                <div class="urdu-block-text urdu-text">${escapeHtml(h.urdu)}</div>
+              </div>
+            ` : ''}
           </article>
         `).join('') || `<div class="info-notice">Koi Hadith nahi mili.</div>`}
       </div>
@@ -3915,10 +3934,19 @@ async function renderHadith() {
       ` : ''}
     `;
 
+    mainEl.querySelectorAll('[data-had-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        langMode = btn.dataset.hadLang;
+        draw();
+      });
+    });
+
     const sInput = document.getElementById('hadith-search');
     if (sInput) {
-      sInput.focus();
-      sInput.setSelectionRange(sInput.value.length, sInput.value.length);
+      if (searchQ) {
+        sInput.focus();
+        sInput.setSelectionRange(sInput.value.length, sInput.value.length);
+      }
       sInput.addEventListener('input', (e) => {
         searchQ = e.target.value;
         shownCount = 20;
@@ -4461,7 +4489,7 @@ async function renderSettings() {
 
   document.getElementById('btn-set-admin')?.addEventListener('click', () => {
     adminPinInput.value = '';
-    pinError.classList.add('hidden');
+    pinErrorEl.classList.add('hidden');
     adminPinModal.classList.remove('hidden');
     setTimeout(() => adminPinInput.focus(), 100);
   });
