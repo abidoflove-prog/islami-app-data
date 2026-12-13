@@ -2368,7 +2368,7 @@ document.getElementById('btn-push-ota-live')?.addEventListener('click', async ()
     'css/style.css', 'css/admin.css',
     'js/config.js', 'js/dataService.js', 'js/islamicExtras.js',
     'js/namesData.js', 'js/app.js', 'js/admin.js',
-    'extra/hadith.js'
+    'extra/hadith.js', 'data/hadith.json', 'data/books.json'
   ];
 
   try {
