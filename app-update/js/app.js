@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=86';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=87';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=86';
+} from './dataService.js?v=87';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=86';
+} from './islamicExtras.js?v=87';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=86';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=86';
+} from './namesData.js?v=87';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=87';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -447,13 +447,51 @@ function setupBottomNav() {
     if (e.target === notifModal) notifModal.classList.add('hidden');
   });
 
-  // Auto-check GitHub live on startup (and every 2 min) so Bell Red Badge lights up IMMEDIATELY when a new update is published!
+  // Auto-check GitHub live on startup, on tab/app resume, and every 30s so Update Bell & Alert trigger INSTANTLY!
+  let lastNotifiedUpdateVer = '';
+  const showInstantUpdateBanner = (newVer, apkUrl, notes) => {
+    if (lastNotifiedUpdateVer === newVer) return;
+    lastNotifiedUpdateVer = newVer;
+    if (window.AndroidBridge?.sendTestNotification) {
+      try {
+        window.AndroidBridge.sendTestNotification(
+          `🔴 Noor-e-Islam Update v${newVer}`,
+          notes || 'Naya update available hai — app khol kar Update Now par click karein!'
+        );
+      } catch {}
+    }
+    document.getElementById('live-update-alert-banner')?.remove();
+    const b = document.createElement('div');
+    b.id = 'live-update-alert-banner';
+    b.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(94vw,430px);z-index:340;background:#FEF2F2;color:#991B1B;border:1.5px solid #EF4444;border-radius:14px;padding:0.75rem 0.9rem;box-shadow:0 12px 28px rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;';
+    b.innerHTML = `
+      <div style="min-width:0;">
+        <div style="font-weight:800;font-size:0.84rem;">🔴 New Update v${escapeHtml(newVer)} Available!</div>
+        <div style="font-size:0.74rem;color:#7F1D1D;margin-top:2px;">${escapeHtml(notes || 'Naye features ke liye abhi update karein.')}</div>
+      </div>
+      <div style="display:flex;gap:0.35rem;align-items:center;">
+        <button id="btn-banner-update-now" style="border:none;background:#DC2626;color:#FFF;font-weight:700;font-size:0.74rem;padding:0.42rem 0.65rem;border-radius:9px;cursor:pointer;white-space:nowrap;">⬇ Update</button>
+        <button id="btn-banner-update-close" style="border:none;background:transparent;color:#991B1B;font-weight:700;font-size:0.95rem;padding:0.2rem 0.35rem;cursor:pointer;">✕</button>
+      </div>
+    `;
+    document.body.appendChild(b);
+    b.querySelector('#btn-banner-update-now')?.addEventListener('click', (e) => {
+      performAppUpdate(apkUrl, newVer, e.currentTarget);
+    });
+    b.querySelector('#btn-banner-update-close')?.addEventListener('click', () => b.remove());
+  };
+
   const checkLiveUpdateForBell = async () => {
     if (navigator.onLine) {
       try {
         const freshComp = await fetchAppData('companion', { forceRefresh: true });
         if (freshComp && typeof freshComp === 'object') {
           liveCompanionDoc = freshComp;
+          const curVer = getInstalledAppVersion();
+          const latVer = String(freshComp.latestVersion || curVer).replace(/^v/i, '');
+          if (compareAppVersions(latVer, curVer) > 0) {
+            showInstantUpdateBanner(latVer, (freshComp.apkDownloadUrl || '').trim(), (freshComp.updateNotes || '').trim());
+          }
         }
         const freshMas = await fetchAppData('masajid', { forceRefresh: true }).catch(() => null);
         if (freshMas) {
@@ -466,9 +504,12 @@ function setupBottomNav() {
     updateBellBadge();
   };
 
-  setTimeout(checkLiveUpdateForBell, 1400);
-  setInterval(updateBellBadge, 30000);
-  setInterval(checkLiveUpdateForBell, 180000);
+  setTimeout(checkLiveUpdateForBell, 900);
+  setInterval(checkLiveUpdateForBell, 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') checkLiveUpdateForBell();
+  });
+  window.addEventListener('focus', () => checkLiveUpdateForBell());
 
   // Header Refresh button (force-refreshes live data, updates Home Masjid times & current view)
   document.getElementById('btn-refresh-app')?.addEventListener('click', async (e) => {
