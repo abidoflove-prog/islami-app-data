@@ -3783,7 +3783,7 @@ html, body {
   background: rgba(2, 24, 18, 0.58);
   backdrop-filter: blur(3px);
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   animation: fadeInOverlay 0.18s ease;
 }
 
@@ -3795,11 +3795,11 @@ html, body {
   width: min(82vw, 315px);
   height: 100%;
   background: var(--bg-page);
-  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.32);
+  box-shadow: 8px 0 30px rgba(0, 0, 0, 0.32);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: slideInRight 0.22s ease;
+  animation: slideInLeft 0.22s ease;
 }
 
 @keyframes fadeInOverlay {
@@ -3807,8 +3807,8 @@ html, body {
   to { opacity: 1; }
 }
 
-@keyframes slideInRight {
-  from { transform: translateX(100%); }
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
 
