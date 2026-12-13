@@ -68,7 +68,8 @@ const docs = {
   kalimat: { data: null, sha: null },
   companion: { data: null, sha: null },
   masajid: { data: null, sha: null },
-  books: { data: null, sha: null }
+  books: { data: null, sha: null },
+  hadith: { data: null, sha: null }
 };
 
 function makeDefaultQuranAudioDoc() {
@@ -359,6 +360,7 @@ function switchTab(tabName) {
     if ((tabName === 'companion' || tabName === 'duas') && !docs.companion.data) loadCompanion();
     if (tabName === 'masajid' && !docs.masajid.data) loadMasajid();
     if (tabName === 'books' && !docs.books.data) loadBooks();
+    if (tabName === 'hadith' && !docs.hadith.data) loadHadith();
   }
 }
 
@@ -1986,7 +1988,9 @@ const ALL_HOME_FEATURES_META = [
   { key: 'durood', label: 'Durood Pak' },
   { key: 'duas', label: 'Masnoon Duas' },
   { key: 'calendar', label: 'Islamic Calendar' },
-  { key: 'prayer-times', label: 'Prayer Times' }
+  { key: 'prayer-times', label: 'Prayer Times' },
+  { key: 'books', label: 'Islamic Books' },
+  { key: 'hadith', label: 'Hadith ﷺ (Sahih Bukhari)' }
 ];
 
 const ADMIN_PAKISTAN_CITIES = [
@@ -2067,16 +2071,75 @@ function renderCompanionAdmin() {
       masList.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === curMas ? 'selected' : ''}>🕌 ${escapeHtml(m.name)} (${escapeHtml(m.area || '')})</option>`).join('');
   }
 
-  const vis = new Set(d.visibleFeatures || ALL_HOME_FEATURES_META.map((f) => f.key));
-  const checksEl = document.getElementById('comp-features-checks');
-  if (checksEl) {
-    checksEl.innerHTML = ALL_HOME_FEATURES_META.map((f) => `
-      <label class="check-inline" style="background:#FFFEFB;border:1px solid #E3DCCD;padding:0.45rem 0.65rem;border-radius:9px;">
-        <input type="checkbox" data-feat-key="${f.key}" ${vis.has(f.key) ? 'checked' : ''} />
-        <span>${escapeHtml(f.label)}</span>
-      </label>
-    `).join('');
+  const notifBeforeEl = document.getElementById('comp-notif-before');
+  const notifAtTimeEl = document.getElementById('comp-notif-attime');
+  const featLimitEl = document.getElementById('comp-feat-limit');
+  if (notifBeforeEl) notifBeforeEl.value = String(typeof d.notifBeforeMin === 'number' ? d.notifBeforeMin : 5);
+  if (notifAtTimeEl) notifAtTimeEl.value = d.notifAtTime === false ? '0' : '1';
+  if (featLimitEl) featLimitEl.value = String(Number(d.homeFeatureLimit || 0));
+
+  // Build ordered feature list
+  const defaultKeys = ALL_HOME_FEATURES_META.map((f) => f.key);
+  let orderedKeys = Array.isArray(d.featureOrder) && d.featureOrder.length
+    ? [...d.featureOrder.filter((k) => defaultKeys.includes(k)), ...defaultKeys.filter((k) => !d.featureOrder.includes(k))]
+    : [...defaultKeys];
+  d.featureOrder = orderedKeys;
+
+  const vis = new Set(Array.isArray(d.visibleFeatures) && d.visibleFeatures.length ? d.visibleFeatures : defaultKeys);
+  if (!Array.isArray(d.featureOrder) || (!d.visibleFeatures?.includes('books') && !d.visibleFeatures?.includes('hadith'))) {
+    vis.add('books');
+    vis.add('hadith');
   }
+
+  const metaMap = new Map(ALL_HOME_FEATURES_META.map((f) => [f.key, f]));
+  const checksEl = document.getElementById('comp-features-checks');
+  const drawFeatureOrderList = () => {
+    if (!checksEl) return;
+    checksEl.innerHTML = orderedKeys.map((key, idx) => {
+      const f = metaMap.get(key);
+      if (!f) return '';
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;background:#FFFEFB;border:1px solid #E3DCCD;padding:0.45rem 0.65rem;border-radius:10px;">
+          <label class="check-inline" style="margin:0;flex:1;">
+            <input type="checkbox" data-feat-key="${f.key}" ${vis.has(f.key) ? 'checked' : ''} />
+            <span><strong>${idx + 1}.</strong> ${escapeHtml(f.label)}</span>
+          </label>
+          <div style="display:flex;gap:0.25rem;">
+            <button type="button" class="btn btn-outline btn-sm" data-move-feat-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move Up">↑</button>
+            <button type="button" class="btn btn-outline btn-sm" data-move-feat-dn="${idx}" ${idx === orderedKeys.length - 1 ? 'disabled' : ''} title="Move Down">↓</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    checksEl.querySelectorAll('[data-feat-key]').forEach((cb) => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) vis.add(cb.dataset.featKey);
+        else vis.delete(cb.dataset.featKey);
+      });
+    });
+    checksEl.querySelectorAll('[data-move-feat-up]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.moveFeatUp);
+        if (i > 0) {
+          [orderedKeys[i - 1], orderedKeys[i]] = [orderedKeys[i], orderedKeys[i - 1]];
+          d.featureOrder = [...orderedKeys];
+          drawFeatureOrderList();
+        }
+      });
+    });
+    checksEl.querySelectorAll('[data-move-feat-dn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.moveFeatDn);
+        if (i < orderedKeys.length - 1) {
+          [orderedKeys[i + 1], orderedKeys[i]] = [orderedKeys[i], orderedKeys[i + 1]];
+          d.featureOrder = [...orderedKeys];
+          drawFeatureOrderList();
+        }
+      });
+    });
+  };
+  drawFeatureOrderList();
 
   // Daily Inspirations list
   const inspEl = document.getElementById('insp-admin-list');
@@ -2192,6 +2255,10 @@ document.getElementById('btn-save-home-cfg')?.addEventListener('click', async ()
     d.hijriOffset = Number(document.getElementById('comp-hijri-offset')?.value ?? 0);
     d.defaultMasjidId = document.getElementById('comp-default-masjid')?.value || '';
     d.heroPhotoUrl = heroUrl;
+    d.notifBeforeMin = Number(document.getElementById('comp-notif-before')?.value ?? 5);
+    d.notifAtTime = document.getElementById('comp-notif-attime')?.value !== '0';
+    d.homeFeatureLimit = Number(document.getElementById('comp-feat-limit')?.value ?? 0);
+    d.featureOrder = Array.from(document.querySelectorAll('[data-feat-key]')).map((c) => c.dataset.featKey);
     d.visibleFeatures = Array.from(document.querySelectorAll('[data-feat-key]:checked')).map((c) => c.dataset.featKey);
 
     docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, `Update Home Settings (City: ${d.defaultCity})`);
@@ -2760,6 +2827,125 @@ document.getElementById('btn-add-book')?.addEventListener('click', async () => {
     showToast(`📚 "${title}" GitHub par save ho gayi!`);
   } catch (err) {
     hideUploadProgress(1500);
+    showToast(err.message, 4500);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+
+// ==================== 8. HADITH-E-NABAWI (100 SAHIH BUKHARI HADITHS) ====================
+async function loadHadith() {
+  const listEl = document.getElementById('hadith-admin-list');
+  if (listEl) listEl.innerHTML = '<p class="muted">GitHub se Sahih Bukhari Hadiths load ho rahi hain...</p>';
+  try {
+    docs.hadith = await ghGetJson('data/hadith.json');
+  } catch {
+    try {
+      const localRes = await fetch('./data/hadith.json?t=' + Date.now());
+      docs.hadith = { data: await localRes.json(), sha: null };
+    } catch {
+      docs.hadith = { data: { title: 'Sahih al-Bukhari', titleUrdu: 'صحیح بخاری', items: [] }, sha: null };
+    }
+  }
+  renderHadithAdmin();
+}
+
+function renderHadithAdmin() {
+  const listEl = document.getElementById('hadith-admin-list');
+  const cntEl = document.getElementById('hadith-admin-count');
+  if (!listEl) return;
+  const list = docs.hadith.data?.items || [];
+  if (cntEl) cntEl.textContent = String(list.length);
+
+  listEl.innerHTML = list.map((h, i) => `
+    <div class="item-box">
+      <div class="item-head">
+        <div class="item-title">#${escapeHtml(h.num)} — <span class="rtl-urdu">${escapeHtml(h.ref || `صحیح بخاری: ${h.num}`)}</span></div>
+        <button class="btn btn-danger btn-sm" data-del-hadith="${i}">Delete</button>
+      </div>
+      <div class="rtl-arabic" style="font-size:1.05rem;line-height:1.9;color:#064E3B;margin-top:4px;">${escapeHtml(h.arabic)}</div>
+      <div class="rtl-urdu" style="font-size:0.88rem;color:#3B4F47;margin-top:4px;">${escapeHtml(h.urdu)}</div>
+    </div>
+  `).join('') || '<p class="muted">Abhi koi Hadith nahi hai — upar "✨ Push 100 Sahih Bukhari Hadiths to GitHub" dabayein!</p>';
+
+  listEl.querySelectorAll('[data-del-hadith]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('Is Hadith ko delete karein?')) return;
+      docs.hadith.data.items.splice(Number(btn.dataset.delHadith), 1);
+      try {
+        docs.hadith.sha = await ghPutJson('data/hadith.json', docs.hadith.data, docs.hadith.sha, 'Delete Hadith');
+        renderHadithAdmin();
+        showToast('Hadith delete ho gayi!');
+      } catch (err) {
+        showToast(err.message, 4500);
+      }
+    });
+  });
+}
+
+document.getElementById('btn-reload-hadith')?.addEventListener('click', loadHadith);
+
+document.getElementById('btn-sync-default-hadith')?.addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    if (!docs.hadith.data) await loadHadith();
+    const localRes = await fetch('./data/hadith.json?t=' + Date.now());
+    if (!localRes.ok) throw new Error('Local hadith.json load nahi ho saki.');
+    const localData = await localRes.json();
+    const existing = docs.hadith.data?.items || [];
+    const existingNums = new Set(existing.map((h) => Number(h.num)));
+    const missing = (localData.items || []).filter((h) => !existingNums.has(Number(h.num)));
+    if (!missing.length) {
+      showToast('Tamam 100 Sahih Bukhari Hadiths pehle se GitHub par maujood hain!');
+      return;
+    }
+    docs.hadith.data.items = [...existing, ...missing].sort((a, b) => Number(a.num || 0) - Number(b.num || 0));
+    docs.hadith.sha = await ghPutJson(
+      'data/hadith.json',
+      docs.hadith.data,
+      docs.hadith.sha,
+      `Push ${missing.length} Sahih Bukhari Hadiths`
+    );
+    renderHadithAdmin();
+    showToast(`✓ ${missing.length} Sahih Bukhari Hadiths (total ${docs.hadith.data.items.length}) GitHub par save ho gayin!`);
+  } catch (err) {
+    showToast(err.message, 4500);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('btn-add-hadith')?.addEventListener('click', async () => {
+  if (!docs.hadith.data) await loadHadith();
+  const num = Number(document.getElementById('had-num')?.value || 0) || (docs.hadith.data.items.length + 1);
+  const ref = document.getElementById('had-ref')?.value.trim() || `صحیح بخاری: ${num}`;
+  const arabic = document.getElementById('had-arabic')?.value.trim();
+  const urdu = document.getElementById('had-urdu')?.value.trim();
+  if (!arabic || !urdu) return showToast('Arabic text aur Urdu tarjuma dono zaroori hain!');
+
+  const btn = document.getElementById('btn-add-hadith');
+  btn.disabled = true;
+  try {
+    docs.hadith.data.items = docs.hadith.data.items || [];
+    docs.hadith.data.items.unshift({
+      id: `bukhari-${Date.now()}`,
+      num,
+      book: 'Sahih al-Bukhari',
+      bookUrdu: 'صحیح بخاری',
+      ref,
+      arabic,
+      urdu
+    });
+    docs.hadith.sha = await ghPutJson('data/hadith.json', docs.hadith.data, docs.hadith.sha, `Add Hadith #${num}`);
+    ['had-num', 'had-ref', 'had-arabic', 'had-urdu'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    renderHadithAdmin();
+    showToast(`✓ Hadith #${num} GitHub par save ho gayi!`);
+  } catch (err) {
     showToast(err.message, 4500);
   } finally {
     btn.disabled = false;
