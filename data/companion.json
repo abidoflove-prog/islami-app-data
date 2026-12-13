@@ -211,5 +211,17 @@
   "heroPhotoUrl": "",
   "notifBeforeMin": 5,
   "notifAtTime": true,
-  "homeFeatureLimit": 0
+  "homeFeatureLimit": 0,
+  "homeFeaturesV2": true,
+  "sidebarItems": [
+    "home",
+    "quran",
+    "masajid",
+    "allah-names",
+    "tool:refresh",
+    "tool:night",
+    "tool:share",
+    "tool:settings",
+    "tool:admin"
+  ]
 }
