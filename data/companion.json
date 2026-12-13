@@ -222,5 +222,11 @@
     "tool:share",
     "tool:settings",
     "tool:admin"
-  ]
+  ],
+  "latestAnnouncement": {
+    "id": "1797186023396",
+    "title": "hi",
+    "body": "hu",
+    "sentAt": "12/13/2026, 11:20:23 PM"
+  }
 }
