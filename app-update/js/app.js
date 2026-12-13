@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=94';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=95';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=94';
+} from './dataService.js?v=95';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=94';
+} from './islamicExtras.js?v=95';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=94';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=94';
+} from './namesData.js?v=95';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=95';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -4908,6 +4908,9 @@ const AZAN_FALLBACK_URL = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
 let azanAudioEl = null;
 
 function stopAzanAudio() {
+  if (window.AndroidBridge?.stopNativeAzan) {
+    try { window.AndroidBridge.stopNativeAzan(); } catch {}
+  }
   if (azanAudioEl) {
     try { azanAudioEl.pause(); azanAudioEl.currentTime = 0; } catch {}
   }
@@ -4922,22 +4925,35 @@ function triggerPrayerNotificationWithAzan(title, body, playAzan = true) {
     try { new Notification(title, { body, icon: './assets/icon.svg' }); } catch {}
   }
 
-  // 2. Play Azan Audio (instant local offline MP3 with online fallback!)
+  // 2. Play Azan Audio (Native Android Alarm stream on APK; local offline MP3 on Browser!)
+  let browserAutoplayBlocked = false;
   if (playAzan) {
-    try {
-      stopAzanAudio();
-      azanAudioEl = new Audio(AZAN_LOCAL_URL);
-      azanAudioEl.onerror = () => {
-        if (azanAudioEl && azanAudioEl.src !== AZAN_FALLBACK_URL) {
-          azanAudioEl.src = AZAN_FALLBACK_URL;
-          azanAudioEl.play().catch(() => {});
+    if (window.AndroidBridge?.playNativeAzan) {
+      try { window.AndroidBridge.playNativeAzan(); } catch {}
+    } else {
+      try {
+        stopAzanAudio();
+        azanAudioEl = new Audio(AZAN_LOCAL_URL);
+        azanAudioEl.volume = 1.0;
+        azanAudioEl.onerror = () => {
+          if (azanAudioEl && azanAudioEl.src !== AZAN_FALLBACK_URL) {
+            azanAudioEl.src = AZAN_FALLBACK_URL;
+            azanAudioEl.play().catch(() => {});
+          }
+        };
+        const p = azanAudioEl.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            browserAutoplayBlocked = true;
+            const playBtn = document.getElementById('btn-play-azan-banner');
+            if (playBtn) playBtn.style.display = 'inline-block';
+          });
         }
-      };
-      azanAudioEl.play().catch(() => {});
-    } catch {}
+      } catch {}
+    }
   }
 
-  // 3. Crisp In-App Live Alert Banner with Stop Azan button
+  // 3. Crisp In-App Live Alert Banner with Play/Stop Azan button
   document.getElementById('azan-live-banner')?.remove();
   const banner = document.createElement('div');
   banner.id = 'azan-live-banner';
@@ -4947,11 +4963,18 @@ function triggerPrayerNotificationWithAzan(title, body, playAzan = true) {
       <div style="font-weight:700;font-size:0.86rem;color:#FFE999;">${escapeHtml(title)}</div>
       <div style="font-size:0.76rem;opacity:0.95;margin-top:2px;">${escapeHtml(body)}</div>
     </div>
-    <button id="btn-stop-azan-banner" style="border:none;background:#DC2626;color:#FFF;font-weight:700;font-size:0.74rem;padding:0.4rem 0.65rem;border-radius:9px;cursor:pointer;white-space:nowrap;">${playAzan ? '🔇 Stop Azan' : '✕ Close'}</button>
+    <div style="display:flex;gap:0.35rem;align-items:center;">
+      ${playAzan ? `<button id="btn-play-azan-banner" style="display:${browserAutoplayBlocked ? 'inline-block' : 'none'};border:none;background:#D4AF37;color:#052E16;font-weight:800;font-size:0.74rem;padding:0.4rem 0.65rem;border-radius:9px;cursor:pointer;white-space:nowrap;">🔊 Play</button>` : ''}
+      <button id="btn-stop-azan-banner" style="border:none;background:#DC2626;color:#FFF;font-weight:700;font-size:0.74rem;padding:0.4rem 0.65rem;border-radius:9px;cursor:pointer;white-space:nowrap;">${playAzan ? '🔇 Stop' : '✕ Close'}</button>
+    </div>
   `;
   document.body.appendChild(banner);
+  banner.querySelector('#btn-play-azan-banner')?.addEventListener('click', (e) => {
+    e.currentTarget.style.display = 'none';
+    if (azanAudioEl) azanAudioEl.play().catch(() => {});
+  });
   banner.querySelector('#btn-stop-azan-banner')?.addEventListener('click', stopAzanAudio);
-  setTimeout(() => { if (!azanAudioEl || azanAudioEl.paused) banner.remove(); }, 25000);
+  setTimeout(() => { if (!azanAudioEl || azanAudioEl.paused) banner.remove(); }, 35000);
 }
 
 function startLivePrayerWatcher() {
