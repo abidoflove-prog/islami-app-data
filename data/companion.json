@@ -1,0 +1,184 @@
+{
+  "greeting": "Assalamu Alaikum 👋",
+  "defaultCity": "Karachi",
+  "defaultCountry": "Pakistan",
+  "visibleFeatures": [
+    "quran",
+    "quran-audio",
+    "naats",
+    "selected-surahs",
+    "tasbeeh",
+    "qibla",
+    "allah-names",
+    "kalimat",
+    "durood",
+    "duas"
+  ],
+  "inspirations": [
+    {
+      "id": "insp-1",
+      "arabic": "وَاذْكُرْ رَّبَّكَ إِذَا نَسِيتَ",
+      "english": "And remember your Lord when you forget.",
+      "urdu": "اور جب بھول جاؤ تو اپنے رب کو یاد کرو۔",
+      "ref": "Quran 18:24"
+    },
+    {
+      "id": "insp-2",
+      "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+      "english": "For indeed, with hardship comes ease.",
+      "urdu": "بے شک مشکل کے ساتھ آسانی ہے۔",
+      "ref": "Quran 94:5"
+    },
+    {
+      "id": "insp-3",
+      "arabic": "أَلَا بِذِكْرِ اللّٰهِ تَطْمَئِنُّ الْقُلُوبُ",
+      "english": "Verily, in the remembrance of Allah do hearts find rest.",
+      "urdu": "خبردار! اللہ کے ذکر ہی سے دلوں کو اطمینان ملتا ہے۔",
+      "ref": "Quran 13:28"
+    },
+    {
+      "id": "insp-4",
+      "arabic": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنْتُمْ",
+      "english": "And He is with you wherever you are.",
+      "urdu": "اور تم جہاں کہیں بھی ہو وہ تمہارے ساتھ ہے۔",
+      "ref": "Quran 57:4"
+    },
+    {
+      "id": "insp-5",
+      "arabic": "لَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا",
+      "english": "Allah does not burden a soul beyond that it can bear.",
+      "urdu": "اللہ کسی جان پر اس کی طاقت سے بڑھ کر بوجھ نہیں ڈالتا۔",
+      "ref": "Quran 2:286"
+    },
+    {
+      "id": "insp-6",
+      "arabic": "إِنَّ اللّٰهَ مَعَ الصَّابِرِينَ",
+      "english": "Indeed, Allah is with the patient.",
+      "urdu": "بے شک اللہ صبر کرنے والوں کے ساتھ ہے۔",
+      "ref": "Quran 2:153"
+    },
+    {
+      "id": "insp-7",
+      "arabic": "رَبِّ زِدْنِي عِلْمًا",
+      "english": "My Lord, increase me in knowledge.",
+      "urdu": "اے میرے رب! میرے علم میں اضافہ فرما۔",
+      "ref": "Quran 20:114"
+    }
+  ],
+  "tasbeehAzkar": [
+    {
+      "id": "subhanallah_bihamdihi",
+      "arabic": "سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ سُبْحَانَ اللّٰهِ الْعَظِيمِ",
+      "english": "Glory be to Allah and praise Him, Glory be to Allah the Supreme",
+      "urdu": "پاک ہے اللہ اپنی تعریف کے ساتھ، پاک ہے اللہ عظمت والا",
+      "target": 100
+    },
+    {
+      "id": "subhanallah",
+      "arabic": "سُبْحَانَ اللّٰهِ",
+      "english": "Glory be to Allah",
+      "urdu": "اللہ پاک ہے",
+      "target": 33
+    },
+    {
+      "id": "alhamdulillah",
+      "arabic": "اَلْحَمْدُ لِلّٰهِ",
+      "english": "All praise is for Allah",
+      "urdu": "تمام تعریفیں اللہ کے لیے ہیں",
+      "target": 33
+    },
+    {
+      "id": "allahuakbar",
+      "arabic": "اَللّٰهُ أَكْبَرُ",
+      "english": "Allah is the Greatest",
+      "urdu": "اللہ سب سے بڑا ہے",
+      "target": 34
+    },
+    {
+      "id": "istighfar",
+      "arabic": "أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ وَأَتُوبُ إِلَيْهِ",
+      "english": "I seek forgiveness from Allah the Almighty",
+      "urdu": "میں اللہ عظیم سے بخشش مانگتا ہوں",
+      "target": 100
+    },
+    {
+      "id": "durood_short",
+      "arabic": "اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَّعَلٰى آلِ مُحَمَّدٍ",
+      "english": "O Allah, send blessings upon Muhammad ﷺ and his family",
+      "urdu": "اے اللہ! حضرت محمد ﷺ اور آپ کی آل پر رحمت نازل فرما",
+      "target": 100
+    }
+  ],
+  "duas": [
+    {
+      "id": "dua-1",
+      "title": "Subah o Sham ki Hifazat",
+      "titleUrdu": "صبح و شام کی حفاظت کی دعا",
+      "arabic": "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "urdu": "اللہ کے نام کے ساتھ جس کے نام کی برکت سے زمین و آسمان کی کوئی چیز نقصان نہیں پہنچا سکتی اور وہ سب کچھ سننے اور جاننے والا ہے۔"
+    },
+    {
+      "id": "dua-2",
+      "title": "Sone se Pehle ki Dua",
+      "titleUrdu": "سونے سے پہلے کی دعا",
+      "arabic": "اَللّٰهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا",
+      "urdu": "اے اللہ! میں تیرے ہی نام کے ساتھ مرتا (سوتا) ہوں اور تیرے ہی نام کے ساتھ زندہ ہوتا (جاگتا) ہوں۔"
+    },
+    {
+      "id": "dua-3",
+      "title": "Neend se Jaagne ki Dua",
+      "titleUrdu": "نیند سے جاگنے کی دعا",
+      "arabic": "اَلْحَمْدُ لِلّٰهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+      "urdu": "تمام تعریفیں اس اللہ کے لیے ہیں جس نے ہمیں موت (نیند) کے بعد زندگی عطا فرمائی اور اسی کی طرف لوٹ کر جانا ہے۔"
+    },
+    {
+      "id": "dua-4",
+      "title": "Ghar se Nikalne ki Dua",
+      "titleUrdu": "گھر سے نکلنے کی دعا",
+      "arabic": "بِسْمِ اللّٰهِ تَوَكَّلْتُ عَلَى اللّٰهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ",
+      "urdu": "اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا، گناہوں سے بچنے اور نیکی کرنے کی طاقت صرف اللہ ہی کی طرف سے ہے۔"
+    },
+    {
+      "id": "dua-5",
+      "title": "Safar ki Dua",
+      "titleUrdu": "سفر کی دعا",
+      "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلٰى رَبِّنَا لَمُنْقَلِبُونَ",
+      "urdu": "پاک ہے وہ ذات جس نے اس سواری کو ہمارے تابع کر دیا حالانکہ ہم اسے قابو میں لانے والے نہ تھے، اور بے شک ہمیں اپنے رب کی طرف لوٹنا ہے۔"
+    },
+    {
+      "id": "dua-6",
+      "title": "Khana Khane se Pehle",
+      "titleUrdu": "کھانا کھانے سے پہلے کی دعا",
+      "arabic": "بِسْمِ اللّٰهِ وَعَلٰى بَرَكَةِ اللّٰهِ",
+      "urdu": "اللہ کے نام سے اور اللہ کی برکت کے ساتھ۔"
+    },
+    {
+      "id": "dua-7",
+      "title": "Khana Khane ke Baad",
+      "titleUrdu": "کھانا کھانے کے بعد کی دعا",
+      "arabic": "اَلْحَمْدُ لِلّٰهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مِنَ الْمُسْلِمِينَ",
+      "urdu": "تمام تعریفیں اللہ کے لیے ہیں جس نے ہمیں کھلایا اور پلایا اور ہمیں مسلمانوں میں سے بنایا۔"
+    },
+    {
+      "id": "dua-8",
+      "title": "Masjid mein Dakhil Hone ki Dua",
+      "titleUrdu": "مسجد میں داخل ہونے کی دعا",
+      "arabic": "اَللّٰهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+      "urdu": "اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے۔"
+    },
+    {
+      "id": "dua-9",
+      "title": "Dunya o Akhirat ki Bhalai",
+      "titleUrdu": "دنیا و آخرت کی بھلائی کی دعا",
+      "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَّفِي الْآخِرَةِ حَسَنَةً وَّقِنَا عَذَابَ النَّارِ",
+      "urdu": "اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما اور ہمیں آگ کے عذاب سے بچا۔"
+    },
+    {
+      "id": "dua-10",
+      "title": "Waldain ke liye Dua",
+      "titleUrdu": "والدین کے لیے دعا",
+      "arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+      "urdu": "اے میرے رب! ان دونوں پر رحم فرما جیسا کہ انہوں نے بچپن میں میری پرورش کی۔"
+    }
+  ]
+}
