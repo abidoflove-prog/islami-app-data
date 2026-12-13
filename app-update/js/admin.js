@@ -2260,6 +2260,7 @@ document.getElementById('btn-save-home-cfg')?.addEventListener('click', async ()
     d.homeFeatureLimit = Number(document.getElementById('comp-feat-limit')?.value ?? 0);
     d.featureOrder = Array.from(document.querySelectorAll('[data-feat-key]')).map((c) => c.dataset.featKey);
     d.visibleFeatures = Array.from(document.querySelectorAll('[data-feat-key]:checked')).map((c) => c.dataset.featKey);
+    d.homeFeaturesV2 = true;
 
     docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, `Update Home Settings (City: ${d.defaultCity})`);
     renderCompanionAdmin();
