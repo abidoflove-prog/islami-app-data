@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=78';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=79';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=78';
+} from './dataService.js?v=79';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=78';
+} from './islamicExtras.js?v=79';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=78';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=78';
+} from './namesData.js?v=79';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=79';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -252,13 +252,28 @@ function setupBottomNav() {
     });
   });
 
-  // Slide-Out Sidebar Drawer (3-dot menu button)
+  // Slide-Out Sidebar Drawer (Left 3-line menu button) — respects Admin's sidebarItems config!
   const sidebarOverlay = document.getElementById('app-sidebar-overlay');
   const openSidebar = () => {
     const vBadge = document.getElementById('sidebar-ver-badge');
     if (vBadge) vBadge.textContent = `v${getInstalledAppVersion()}`;
     const nLbl = document.getElementById('drawer-night-lbl');
     if (nLbl) nLbl.textContent = `Quran Night Mode: ${state.nightMode ? 'ON' : 'OFF'}`;
+
+    // Apply Admin Panel sidebar visibility filter (if configured)
+    const allowedSidebar = Array.isArray(liveCompanionDoc?.sidebarItems) && liveCompanionDoc.sidebarItems.length
+      ? new Set(liveCompanionDoc.sidebarItems)
+      : null;
+    sidebarOverlay?.querySelectorAll('[data-drawer-route]').forEach((btn) => {
+      const k = btn.dataset.drawerRoute;
+      btn.style.display = (!allowedSidebar || allowedSidebar.has(k)) ? '' : 'none';
+    });
+    sidebarOverlay?.querySelectorAll('[data-drawer-tool]').forEach((btn) => {
+      const k = btn.dataset.drawerTool;
+      // Always keep settings/admin accessible if admin didn't hide them
+      btn.style.display = (!allowedSidebar || allowedSidebar.has(`tool:${k}`)) ? '' : 'none';
+    });
+
     sidebarOverlay?.classList.remove('hidden');
   };
   const closeSidebar = () => sidebarOverlay?.classList.add('hidden');
@@ -3837,7 +3852,18 @@ async function renderHadith() {
     if (doc && Array.isArray(doc.items) && doc.items.length) {
       items = doc.items;
     }
-  } catch {}
+  } catch {
+    // Fallback directly to bundled local 100 Sahih Bukhari Hadiths if GitHub hasn't been synced yet!
+    try {
+      const locRes = await fetch('./data/hadith.json');
+      if (locRes.ok) {
+        const locDoc = await locRes.json();
+        if (locDoc && Array.isArray(locDoc.items) && locDoc.items.length) {
+          items = locDoc.items;
+        }
+      }
+    } catch {}
+  }
 
   let searchQ = '';
   let shownCount = 20;
@@ -4077,21 +4103,24 @@ function syncNativePrayerAlarms() {
   }
   const hm = getHomeMasjid() || adminDefaultMasjidObj;
   const pData = getCachedPrayerData();
-  const timings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
+  const azanTimings = pData.timings;
+  const jamaatTimings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
   const placeName = hm ? hm.name : (pData.city || 'Your City');
+  const azanAlert = liveCompanionDoc?.notifAzan !== false;
   const minBefore = typeof liveCompanionDoc?.notifBeforeMin === 'number' ? liveCompanionDoc.notifBeforeMin : 5;
   const atTimeAlert = liveCompanionDoc?.notifAtTime !== false;
 
   const payload = {
     place: placeName,
+    azanAlert,
     minutesBefore: minBefore,
     atTimeAlert,
     prayers: [
-      { name: 'Fajr', time24: timings.Fajr, time12: hm?.fajr || format12Hour(timings.Fajr) },
-      { name: 'Dhuhr', time24: timings.Dhuhr, time12: hm?.zuhar || format12Hour(timings.Dhuhr) },
-      { name: 'Asr', time24: timings.Asr, time12: hm?.asr || format12Hour(timings.Asr) },
-      { name: 'Maghrib', time24: timings.Maghrib, time12: hm?.maghrib || format12Hour(timings.Maghrib) },
-      { name: 'Isha', time24: timings.Isha, time12: hm?.isha || format12Hour(timings.Isha) }
+      { name: 'Fajr', time24: jamaatTimings.Fajr, time12: hm?.fajr || format12Hour(jamaatTimings.Fajr), azan24: azanTimings.Fajr, azan12: format12Hour(azanTimings.Fajr) },
+      { name: 'Dhuhr', time24: jamaatTimings.Dhuhr, time12: hm?.zuhar || format12Hour(jamaatTimings.Dhuhr), azan24: azanTimings.Dhuhr, azan12: format12Hour(azanTimings.Dhuhr) },
+      { name: 'Asr', time24: jamaatTimings.Asr, time12: hm?.asr || format12Hour(jamaatTimings.Asr), azan24: azanTimings.Asr, azan12: format12Hour(azanTimings.Asr) },
+      { name: 'Maghrib', time24: jamaatTimings.Maghrib, time12: hm?.maghrib || format12Hour(jamaatTimings.Maghrib), azan24: azanTimings.Maghrib, azan12: format12Hour(azanTimings.Maghrib) },
+      { name: 'Isha', time24: jamaatTimings.Isha, time12: hm?.isha || format12Hour(jamaatTimings.Isha), azan24: azanTimings.Isha, azan12: format12Hour(azanTimings.Isha) }
     ]
   };
   try {
@@ -4283,8 +4312,8 @@ async function renderSettings() {
     <section class="settings-card">
       <div class="settings-card-title">
         <span>ℹ️ App Details &amp; Features</span>
-        <span class="offline-pill" style="${hasUpdate ? 'background:#FEF3C7;color:#92400E;border-color:#F59E0B;' : ''}">
-          ${hasUpdate ? `🆕 v${escapeHtml(latestVer)} Available` : `✓ v${escapeHtml(currentVer)}`}
+        <span class="offline-pill" style="${hasUpdate ? 'background:#FEE2E2;color:#B91C1C;border-color:#EF4444;' : 'background:#D1FAE5;color:#065F46;border-color:#10B981;'}">
+          ${hasUpdate ? `🔴 Update v${escapeHtml(latestVer)}` : `✓ Latest Version`}
         </span>
       </div>
       <div class="settings-stat-row">
@@ -4296,26 +4325,28 @@ async function renderSettings() {
         <span class="settings-stat-val">
           v${escapeHtml(currentVer)}
           ${hasUpdate
-            ? `<span style="color:#B45309;font-size:0.74rem;margin-left:5px;">(New: v${escapeHtml(latestVer)})</span>`
-            : `<span style="color:#059669;font-size:0.74rem;margin-left:5px;">• Up to Date</span>`
+            ? `<span style="color:#DC2626;font-size:0.74rem;font-weight:700;margin-left:5px;">• Update Available (v${escapeHtml(latestVer)})</span>`
+            : `<span style="color:#059669;font-size:0.74rem;font-weight:700;margin-left:5px;">• Latest Version ✓</span>`
           }
         </span>
       </div>
       <div class="settings-stat-row">
         <span class="settings-stat-label">Includes</span>
-        <span class="settings-stat-val" style="text-align:right;font-size:0.78rem;">30 Paras • 114 Surahs • Audio MP3<br/>Masajid Times • Tasbeeh • Qibla • Naats</span>
+        <span class="settings-stat-val" style="text-align:right;font-size:0.78rem;">30 Paras • 114 Surahs • Audio MP3<br/>Masajid Times • Books • 100 Hadiths • Naats</span>
       </div>
       ${hasUpdate ? `
-        <div style="margin:0.7rem 0 0.5rem;padding:0.7rem 0.8rem;border-radius:12px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #D4AF37;">
-          <div style="font-weight:700;font-size:0.84rem;color:#78350F;">🎉 Naya Update Available hai (v${escapeHtml(latestVer)})</div>
-          ${updateNotes ? `<div style="font-size:0.76rem;color:#92400E;margin-top:0.25rem;line-height:1.45;">${escapeHtml(updateNotes)}</div>` : ''}
-          <button id="btn-set-update-now" class="pin-submit-btn" style="margin-top:0.6rem;background:linear-gradient(135deg,#064E3B,#047857);">
+        <div style="margin:0.7rem 0 0.5rem;padding:0.75rem 0.85rem;border-radius:12px;background:#FEF2F2;border:1.5px solid #EF4444;">
+          <div style="font-weight:700;font-size:0.86rem;color:#991B1B;">🔴 Naya Update Available Hai (v${escapeHtml(latestVer)})</div>
+          ${updateNotes ? `<div style="font-size:0.76rem;color:#7F1D1D;margin-top:0.25rem;line-height:1.45;">${escapeHtml(updateNotes)}</div>` : ''}
+          <button id="btn-set-update-now" class="pin-submit-btn" style="margin-top:0.6rem;background:linear-gradient(135deg,#DC2626,#B91C1C);color:#FFFFFF;">
             ⬇ Update Now (v${escapeHtml(latestVer)})
           </button>
         </div>
       ` : ''}
       <div class="settings-btn-group">
-        <button id="btn-set-check-update" class="tool-btn" style="padding:0.58rem;width:100%;">↻ Check for App Update</button>
+        <button id="btn-set-check-update" class="tool-btn" style="padding:0.58rem;width:100%;">
+          ${hasUpdate ? '↻ Re-Check Update' : '✓ Latest Version — Check Again'}
+        </button>
         <button id="btn-set-admin" class="tool-btn" style="padding:0.65rem;width:100%;">🔒 Open Admin Panel (PIN Required)</button>
       </div>
     </section>
