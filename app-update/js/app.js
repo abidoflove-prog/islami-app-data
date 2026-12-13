@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=91';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=92';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=91';
+} from './dataService.js?v=92';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=91';
+} from './islamicExtras.js?v=92';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=91';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=91';
+} from './namesData.js?v=92';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=92';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -1592,12 +1592,12 @@ async function renderPrayerTimes() {
 
     const rows = myMasjid
       ? [
-          { key: 'Fajr', ur: 'فجر', mainTime: myMasjid.fajr || format12Hour(data.timings.Fajr), subTime: `Azan: ${format12Hour(data.timings.Fajr)}` },
+          { key: 'Fajr', ur: 'فجر', mainTime: myMasjid.fajr || format12Hour(data.timings.Fajr), subTime: `Azan: ${myMasjid.azanFajr || format12Hour(data.timings.Fajr)}` },
           { key: 'Sunrise', ur: 'طلوعِ آفتاب', mainTime: format12Hour(data.timings.Sunrise), subTime: '' },
-          { key: 'Dhuhr', ur: 'ظہر', mainTime: myMasjid.zuhar || format12Hour(data.timings.Dhuhr), subTime: `Azan: ${format12Hour(data.timings.Dhuhr)}` },
-          { key: 'Asr', ur: 'عصر', mainTime: myMasjid.asr || format12Hour(data.timings.Asr), subTime: `Azan: ${format12Hour(data.timings.Asr)}` },
-          { key: 'Maghrib', ur: 'مغرب', mainTime: myMasjid.maghrib || format12Hour(data.timings.Maghrib), subTime: `Azan: ${format12Hour(data.timings.Maghrib)}` },
-          { key: 'Isha', ur: 'عشاء', mainTime: myMasjid.isha || format12Hour(data.timings.Isha), subTime: `Azan: ${format12Hour(data.timings.Isha)}` },
+          { key: 'Dhuhr', ur: 'ظہر', mainTime: myMasjid.zuhar || format12Hour(data.timings.Dhuhr), subTime: `Azan: ${myMasjid.azanZuhar || format12Hour(data.timings.Dhuhr)}` },
+          { key: 'Asr', ur: 'عصر', mainTime: myMasjid.asr || format12Hour(data.timings.Asr), subTime: `Azan: ${myMasjid.azanAsr || format12Hour(data.timings.Asr)}` },
+          { key: 'Maghrib', ur: 'مغرب', mainTime: myMasjid.maghrib || format12Hour(data.timings.Maghrib), subTime: `Azan: ${myMasjid.azanMaghrib || format12Hour(data.timings.Maghrib)}` },
+          { key: 'Isha', ur: 'عشاء', mainTime: myMasjid.isha || format12Hour(data.timings.Isha), subTime: `Azan: ${myMasjid.azanIsha || format12Hour(data.timings.Isha)}` },
           ...(myMasjid.jummah ? [{ key: 'Jummah', ur: 'جمعہ', mainTime: myMasjid.jummah, subTime: "Jama'at Time" }] : [])
         ]
       : [
@@ -4426,6 +4426,21 @@ function setPrayerNotifEnabled(on) {
   try { localStorage.setItem(NOTIF_PREF_KEY, on ? '1' : '0'); } catch {}
 }
 
+function getEffectiveAzanTimings(hm, cityTimings) {
+  const to24 = (s, fb) => {
+    const mins = parse12hToMinutes(s);
+    if (mins < 0) return fb;
+    return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+  };
+  return {
+    Fajr: hm?.azanFajr ? to24(hm.azanFajr, cityTimings.Fajr) : cityTimings.Fajr,
+    Dhuhr: hm?.azanZuhar ? to24(hm.azanZuhar, cityTimings.Dhuhr) : cityTimings.Dhuhr,
+    Asr: hm?.azanAsr ? to24(hm.azanAsr, cityTimings.Asr) : cityTimings.Asr,
+    Maghrib: hm?.azanMaghrib ? to24(hm.azanMaghrib, cityTimings.Maghrib) : cityTimings.Maghrib,
+    Isha: hm?.azanIsha ? to24(hm.azanIsha, cityTimings.Isha) : cityTimings.Isha
+  };
+}
+
 function syncNativePrayerAlarms() {
   if (!window.AndroidBridge) return;
   if (!isPrayerNotifEnabled()) {
@@ -4434,7 +4449,7 @@ function syncNativePrayerAlarms() {
   }
   const hm = getHomeMasjid() || adminDefaultMasjidObj;
   const pData = getCachedPrayerData();
-  const azanTimings = pData.timings;
+  const azanTimings = getEffectiveAzanTimings(hm, pData.timings);
   const jamaatTimings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
   const placeName = hm ? hm.name : (pData.city || 'Your City');
   const azanAlert = liveCompanionDoc?.notifAzan !== false;
@@ -4447,11 +4462,11 @@ function syncNativePrayerAlarms() {
     minutesBefore: minBefore,
     atTimeAlert,
     prayers: [
-      { name: 'Fajr', time24: jamaatTimings.Fajr, time12: hm?.fajr || format12Hour(jamaatTimings.Fajr), azan24: azanTimings.Fajr, azan12: format12Hour(azanTimings.Fajr) },
-      { name: 'Dhuhr', time24: jamaatTimings.Dhuhr, time12: hm?.zuhar || format12Hour(jamaatTimings.Dhuhr), azan24: azanTimings.Dhuhr, azan12: format12Hour(azanTimings.Dhuhr) },
-      { name: 'Asr', time24: jamaatTimings.Asr, time12: hm?.asr || format12Hour(jamaatTimings.Asr), azan24: azanTimings.Asr, azan12: format12Hour(azanTimings.Asr) },
-      { name: 'Maghrib', time24: jamaatTimings.Maghrib, time12: hm?.maghrib || format12Hour(jamaatTimings.Maghrib), azan24: azanTimings.Maghrib, azan12: format12Hour(azanTimings.Maghrib) },
-      { name: 'Isha', time24: jamaatTimings.Isha, time12: hm?.isha || format12Hour(jamaatTimings.Isha), azan24: azanTimings.Isha, azan12: format12Hour(azanTimings.Isha) }
+      { name: 'Fajr', time24: jamaatTimings.Fajr, time12: hm?.fajr || format12Hour(jamaatTimings.Fajr), azan24: azanTimings.Fajr, azan12: hm?.azanFajr || format12Hour(azanTimings.Fajr) },
+      { name: 'Dhuhr', time24: jamaatTimings.Dhuhr, time12: hm?.zuhar || format12Hour(jamaatTimings.Dhuhr), azan24: azanTimings.Dhuhr, azan12: hm?.azanZuhar || format12Hour(azanTimings.Dhuhr) },
+      { name: 'Asr', time24: jamaatTimings.Asr, time12: hm?.asr || format12Hour(jamaatTimings.Asr), azan24: azanTimings.Asr, azan12: hm?.azanAsr || format12Hour(azanTimings.Asr) },
+      { name: 'Maghrib', time24: jamaatTimings.Maghrib, time12: hm?.maghrib || format12Hour(jamaatTimings.Maghrib), azan24: azanTimings.Maghrib, azan12: hm?.azanMaghrib || format12Hour(azanTimings.Maghrib) },
+      { name: 'Isha', time24: jamaatTimings.Isha, time12: hm?.isha || format12Hour(jamaatTimings.Isha), azan24: azanTimings.Isha, azan12: hm?.azanIsha || format12Hour(azanTimings.Isha) }
     ]
   };
   try {
@@ -4946,7 +4961,7 @@ function startLivePrayerWatcher() {
 
     const hm = getHomeMasjid() || adminDefaultMasjidObj;
     const pData = getCachedPrayerData();
-    const azanTimings = pData.timings;
+    const azanTimings = getEffectiveAzanTimings(hm, pData.timings);
     const jamaatTimings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
     const place = hm ? hm.name : (pData.city || 'Your City');
     const azanOn = liveCompanionDoc?.notifAzan !== false;
