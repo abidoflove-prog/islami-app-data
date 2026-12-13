@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=77" />
+  <link rel="stylesheet" href="./css/style.css?v=78" />
 </head>
 <body>
 
@@ -64,16 +64,11 @@
             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
         </button>
-        <button id="btn-admin-lock" class="icon-btn" aria-label="Admin Panel" title="Admin Panel (PIN Required)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-          </svg>
-        </button>
-        <button id="btn-settings" class="icon-btn" aria-label="Settings" title="Settings & App Info">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        <button id="btn-menu-drawer" class="icon-btn" aria-label="Open Menu" title="Menu">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="5" r="2"/>
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="19" r="2"/>
           </svg>
         </button>
       </div>
@@ -172,9 +167,50 @@
     </div>
   </div>
 
+  <!-- ==================== SLIDE-OUT SIDEBAR MENU DRAWER ==================== -->
+  <div id="app-sidebar-overlay" class="sidebar-overlay hidden" role="dialog" aria-modal="true" aria-label="App Menu">
+    <aside id="app-sidebar" class="app-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">
+          <img src="./assets/icon.svg" alt="Noor-e-Islam" class="sidebar-logo" />
+          <div>
+            <div class="sidebar-title-ur urdu-text">نورِ اسلام</div>
+            <div class="sidebar-title-en">NOOR-E-ISLAM • <span id="sidebar-ver-badge">v1.0.6</span></div>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn-dark" aria-label="Close Menu">✕</button>
+      </div>
+      <div class="sidebar-salawat arabic-text">اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ</div>
+
+      <div class="sidebar-body">
+        <div class="sidebar-section-lbl">Islamic Sections</div>
+        <button class="sidebar-item" data-drawer-route="home"><span>🏠</span><span>Home Dashboard</span></button>
+        <button class="sidebar-item" data-drawer-route="quran"><span>📖</span><span>Quran Sharif (30 Paras / 114 Surahs)</span></button>
+        <button class="sidebar-item" data-drawer-route="quran-audio"><span>🎧</span><span>Quran MP3 Audio</span></button>
+        <button class="sidebar-item" data-drawer-route="masajid"><span>🕌</span><span>Masajid Jama'at Times</span></button>
+        <button class="sidebar-item" data-drawer-route="books"><span>📚</span><span>Islamic Books</span></button>
+        <button class="sidebar-item" data-drawer-route="hadith"><span>📜</span><span>Sahih Bukhari (100 Hadiths)</span></button>
+        <button class="sidebar-item" data-drawer-route="naats"><span>🎵</span><span>Naat Sharif</span></button>
+        <button class="sidebar-item" data-drawer-route="allah-names"><span>✨</span><span>99 Names (Allah &amp; Nabi ﷺ)</span></button>
+        <button class="sidebar-item" data-drawer-route="durood"><span>💚</span><span>Durood-e-Pak &amp; Fazilat</span></button>
+        <button class="sidebar-item" data-drawer-route="duas"><span>🤲</span><span>Masnoon Duas</span></button>
+        <button class="sidebar-item" data-drawer-route="calendar"><span>🌙</span><span>Islamic Hijri Calendar</span></button>
+        <button class="sidebar-item" data-drawer-route="qibla"><span>🧭</span><span>Qibla Finder</span></button>
+        <button class="sidebar-item" data-drawer-route="tasbeeh"><span>📿</span><span>Digital Tasbeeh Counter</span></button>
+
+        <div class="sidebar-section-lbl" style="margin-top:0.75rem;">Settings &amp; Tools</div>
+        <button class="sidebar-item" id="drawer-btn-refresh"><span>↻</span><span>Refresh Latest Data</span></button>
+        <button class="sidebar-item" id="drawer-btn-night"><span>🌙</span><span id="drawer-night-lbl">Quran Night Mode: OFF</span></button>
+        <button class="sidebar-item" id="drawer-btn-share"><span>📤</span><span>Share Noor-e-Islam App</span></button>
+        <button class="sidebar-item" id="drawer-btn-settings"><span>⚙️</span><span>Settings, Updates &amp; Storage</span></button>
+        <button class="sidebar-item sidebar-item-gold" id="drawer-btn-admin"><span>🔒</span><span>Admin Panel (PIN Required)</span></button>
+      </div>
+    </aside>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=77"></script>
+  <script type="module" src="./js/app.js?v=78"></script>
 </body>
 </html>
