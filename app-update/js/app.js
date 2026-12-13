@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=77';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=78';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=77';
+} from './dataService.js?v=78';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=77';
+} from './islamicExtras.js?v=78';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=77';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=77';
+} from './namesData.js?v=78';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=78';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -250,6 +250,78 @@ function setupBottomNav() {
       state.history = [];
       navigate(route, {}, false);
     });
+  });
+
+  // Slide-Out Sidebar Drawer (3-dot menu button)
+  const sidebarOverlay = document.getElementById('app-sidebar-overlay');
+  const openSidebar = () => {
+    const vBadge = document.getElementById('sidebar-ver-badge');
+    if (vBadge) vBadge.textContent = `v${getInstalledAppVersion()}`;
+    const nLbl = document.getElementById('drawer-night-lbl');
+    if (nLbl) nLbl.textContent = `Quran Night Mode: ${state.nightMode ? 'ON' : 'OFF'}`;
+    sidebarOverlay?.classList.remove('hidden');
+  };
+  const closeSidebar = () => sidebarOverlay?.classList.add('hidden');
+
+  document.getElementById('btn-menu-drawer')?.addEventListener('click', openSidebar);
+  document.getElementById('btn-close-sidebar')?.addEventListener('click', closeSidebar);
+  sidebarOverlay?.addEventListener('click', (e) => {
+    if (e.target === sidebarOverlay) closeSidebar();
+  });
+
+  sidebarOverlay?.querySelectorAll('[data-drawer-route]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      closeSidebar();
+      const route = btn.dataset.drawerRoute;
+      if (route === 'home') {
+        state.history = [];
+        navigate('home', {}, false);
+      } else {
+        navigate(route);
+      }
+    });
+  });
+
+  document.getElementById('drawer-btn-refresh')?.addEventListener('click', () => {
+    closeSidebar();
+    document.getElementById('btn-refresh-app')?.click();
+  });
+
+  document.getElementById('drawer-btn-night')?.addEventListener('click', () => {
+    state.nightMode = !state.nightMode;
+    const nLbl = document.getElementById('drawer-night-lbl');
+    if (nLbl) nLbl.textContent = `Quran Night Mode: ${state.nightMode ? 'ON' : 'OFF'}`;
+    showToast(`🌙 Quran Night Mode ${state.nightMode ? 'ON' : 'OFF'}`);
+    if (state.currentView.name === 'quran-reader' || state.currentView.name === 'settings') {
+      renderCurrentView();
+    }
+  });
+
+  document.getElementById('drawer-btn-share')?.addEventListener('click', async () => {
+    closeSidebar();
+    const shareText = `🌙 Noor-e-Islam (نورِ اسلام) — Quran Sharif, Quran MP3, Naat Sharif, 100 Sahih Bukhari Hadiths, Islamic Books, Masajid Jama'at Times & Qibla Finder!`;
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Noor-e-Islam', text: shareText }); return; } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(shareText);
+      showToast('✓ App details copy ho gayin — ab WhatsApp par share karein!');
+    } catch {
+      showToast(shareText, 4000);
+    }
+  });
+
+  document.getElementById('drawer-btn-settings')?.addEventListener('click', () => {
+    closeSidebar();
+    navigate('settings');
+  });
+
+  document.getElementById('drawer-btn-admin')?.addEventListener('click', () => {
+    closeSidebar();
+    adminPinInput.value = '';
+    pinError.classList.add('hidden');
+    adminPinModal.classList.remove('hidden');
+    setTimeout(() => adminPinInput.focus(), 100);
   });
 
   // Header Refresh button (force-refreshes live data & current view)
@@ -4357,7 +4429,10 @@ async function renderSettings() {
   });
 
   document.getElementById('btn-set-admin')?.addEventListener('click', () => {
-    btnAdminLock?.click();
+    adminPinInput.value = '';
+    pinError.classList.add('hidden');
+    adminPinModal.classList.remove('hidden');
+    setTimeout(() => adminPinInput.focus(), 100);
   });
 
   // Silently check for latest version once when opening Settings
