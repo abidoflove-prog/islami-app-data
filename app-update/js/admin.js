@@ -2274,15 +2274,33 @@ document.getElementById('btn-reload-companion')?.addEventListener('click', loadC
 document.getElementById('btn-reload-duas')?.addEventListener('click', loadCompanion);
 document.getElementById('btn-reload-layout')?.addEventListener('click', loadCompanion);
 
+const NTFY_TOPIC_URL = 'https://ntfy.sh/noor_e_islam_abidoflove_2026';
+
+async function sendInstantNtfyPush(title, message) {
+  try {
+    await fetch(NTFY_TOPIC_URL, {
+      method: 'POST',
+      headers: {
+        Title: String(title || 'Noor-e-Islam').replace(/[^\x20-\x7E]/g, '').trim() || 'Noor-e-Islam Alert'
+      },
+      body: String(message || '')
+    });
+  } catch {}
+}
+
 document.getElementById('btn-send-admin-notif')?.addEventListener('click', async (e) => {
   if (!docs.companion.data) await loadCompanion();
-  const title = (document.getElementById('ann-title')?.value || '').trim() || '🕌 Noor-e-Islam Alert';
+  const title = (document.getElementById('ann-title')?.value || '').trim() || 'Noor-e-Islam Alert';
   const body = (document.getElementById('ann-body')?.value || '').trim();
   if (!body) return showToast('Notification ka message likhein!');
 
   const btn = e.currentTarget;
   btn.disabled = true;
   try {
+    // 1. Fire 1-second instant real-time push to ALL mobiles (even when app is closed!)
+    await sendInstantNtfyPush(title, body);
+
+    // 2. Also save in GitHub companion.json for Bell Center & Web
     docs.companion.data.latestAnnouncement = {
       id: String(Date.now()),
       title,
@@ -2293,7 +2311,7 @@ document.getElementById('btn-send-admin-notif')?.addEventListener('click', async
     document.getElementById('ann-title').value = '';
     document.getElementById('ann-body').value = '';
     renderCompanionAdmin();
-    showToast('📢 Notification send ho gayi! Sab mobiles par foran aa jayegi!', 4500);
+    showToast('📢 Instant Push Notification bhej di gayi! 1 second mein mobile par aa jayegi!', 4500);
   } catch (err) {
     showToast(err.message, 4500);
   } finally {
@@ -2457,6 +2475,7 @@ document.getElementById('btn-push-ota-live')?.addEventListener('click', async ()
     d.otaBaseUrl = `https://raw.githubusercontent.com/${ghState.owner}/${ghState.repo}/${ghState.branch}/app-update`;
     d.updateNotes = notes;
     docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, `Publish Live OTA Update v${ver}`);
+    await sendInstantNtfyPush(`Noor-e-Islam Update v${ver}`, notes || `Naya update v${ver} available hai — app khol kar Update Now dabayein!`);
 
     hideUploadProgress(1200);
     renderCompanionAdmin();
