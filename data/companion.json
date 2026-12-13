@@ -14,7 +14,9 @@
     "durood",
     "duas",
     "calendar",
-    "prayer-times"
+    "prayer-times",
+    "hadith",
+    "books"
   ],
   "inspirations": [
     {
@@ -202,7 +204,12 @@
     "duas",
     "calendar",
     "prayer-times",
-    "books",
-    "hadith"
-  ]
+    "hadith",
+    "books"
+  ],
+  "hijriOffset": 0,
+  "heroPhotoUrl": "",
+  "notifBeforeMin": 5,
+  "notifAtTime": true,
+  "homeFeatureLimit": 0
 }
