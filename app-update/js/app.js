@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=81';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=82';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=81';
+} from './dataService.js?v=82';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=81';
+} from './islamicExtras.js?v=82';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=81';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=81';
+} from './namesData.js?v=82';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=82';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -451,24 +451,28 @@ function setupBottomNav() {
   setTimeout(updateBellBadge, 1800);
   setInterval(updateBellBadge, 60000);
 
-  // Header Refresh button (force-refreshes live data & current view)
+  // Header Refresh button (force-refreshes live data, updates Home Masjid times & current view)
   document.getElementById('btn-refresh-app')?.addEventListener('click', async (e) => {
     const btn = e.currentTarget;
     btn.style.opacity = '0.5';
     showToast('↻ Latest data refresh ho raha hai...');
     try {
-      const freshComp = await fetchAppData('companion', { forceRefresh: true }).catch(() => null);
+      const [freshComp, freshMas] = await Promise.all([
+        fetchAppData('companion', { forceRefresh: true }).catch(() => null),
+        fetchAppData('masajid', { forceRefresh: true }).catch(() => null)
+      ]);
       if (freshComp) liveCompanionDoc = freshComp;
+      if (freshMas) syncHomeMasjidFromDoc(freshMas);
       await Promise.allSettled([
-        fetchAppData('masajid', { forceRefresh: true }),
         fetchAppData('books', { forceRefresh: true }),
         fetchAppData('hadith', { forceRefresh: true }),
         fetchAppData('naats', { forceRefresh: true }),
         fetchAppData('quranAudio', { forceRefresh: true })
       ]);
       syncNativePrayerAlarms();
+      if (window.__updateBellBadge) window.__updateBellBadge();
       await renderCurrentView();
-      showToast('✓ App aur latest data refresh ho gaya!');
+      showToast('✓ App aur latest Masjid timings refresh ho gayin!');
     } catch {
       showToast('Internet check karein.');
     } finally {
@@ -1607,13 +1611,33 @@ function togglePinnedMasjid(id) {
   return set.has(id);
 }
 
+function syncHomeMasjidFromDoc(mDoc) {
+  if (!mDoc || !Array.isArray(mDoc.masajid)) return;
+  const saved = getHomeMasjid();
+  if (saved) {
+    const fresh = mDoc.masajid.find((x) => x.id === saved.id || (saved.name && x.name === saved.name));
+    if (fresh) {
+      try { localStorage.setItem(HOME_MASJID_KEY, JSON.stringify(fresh)); } catch {}
+    }
+  }
+  if (liveCompanionDoc?.defaultMasjidId) {
+    adminDefaultMasjidObj = mDoc.masajid.find((x) => x.id === liveCompanionDoc.defaultMasjidId) || adminDefaultMasjidObj;
+  }
+}
+
 async function getMasajidDoc() {
   try {
-    return await fetchAppData('masajid');
+    const doc = await fetchAppData('masajid');
+    syncHomeMasjidFromDoc(doc);
+    return doc;
   } catch {
     try {
       const r = await fetch('./data/masajid.json');
-      if (r.ok) return await r.json();
+      if (r.ok) {
+        const doc = await r.json();
+        syncHomeMasjidFromDoc(doc);
+        return doc;
+      }
     } catch {}
     return { city: 'Sukkur', masajid: [] };
   }
@@ -4509,20 +4533,11 @@ async function renderSettings() {
 
   document.getElementById('btn-set-test-notif')?.addEventListener('click', async () => {
     const place = activeMas ? activeMas.name : curPrefs.city;
-    const msg = `${place} mein Namaz ka waqt 5 minute mein hone wala hai.`;
-    if (window.AndroidBridge?.sendTestNotification) {
-      window.AndroidBridge.sendTestNotification('🕌 Namaz Reminder (5 Min Left)', msg);
-      showToast('✓ Mobile notification bhej di gayi!');
-      return;
+    const msg = `${place} mein Namaz / Azan ka waqt ho gaya hai.`;
+    if ('Notification' in window && Notification.permission !== 'granted') {
+      try { await Notification.requestPermission(); } catch {}
     }
-    if ('Notification' in window) {
-      const perm = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
-      if (perm === 'granted') {
-        new Notification('🕌 Namaz Reminder (5 Min Left)', { body: msg, icon: './assets/icon.svg' });
-        return;
-      }
-    }
-    showToast(`🕌 ${msg}`, 4500);
+    triggerPrayerNotificationWithAzan('🕌 Azan & Namaz Alert Test', msg, true);
   });
 
   document.getElementById('btn-set-location')?.addEventListener('click', () => {
@@ -4663,6 +4678,124 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 }
+
+// ==================== LIVE AZAN & FOREGROUND PRAYER ALERT WATCHER ====================
+const AZAN_AUDIO_URL = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
+let azanAudioEl = null;
+
+function stopAzanAudio() {
+  if (azanAudioEl) {
+    try { azanAudioEl.pause(); azanAudioEl.currentTime = 0; } catch {}
+  }
+  document.getElementById('azan-live-banner')?.remove();
+}
+
+function triggerPrayerNotificationWithAzan(title, body, playAzan = true) {
+  // 1. Native Android notification or Browser System Notification
+  if (window.AndroidBridge?.sendTestNotification) {
+    try { window.AndroidBridge.sendTestNotification(title, body); } catch {}
+  } else if ('Notification' in window && Notification.permission === 'granted') {
+    try { new Notification(title, { body, icon: './assets/icon.svg' }); } catch {}
+  }
+
+  // 2. Play Azan Audio (when Azan / Exact Namaz time hits)
+  if (playAzan) {
+    try {
+      stopAzanAudio();
+      azanAudioEl = new Audio(AZAN_AUDIO_URL);
+      azanAudioEl.play().catch(() => {});
+    } catch {}
+  }
+
+  // 3. Crisp In-App Live Alert Banner with Stop Azan button
+  document.getElementById('azan-live-banner')?.remove();
+  const banner = document.createElement('div');
+  banner.id = 'azan-live-banner';
+  banner.style.cssText = 'position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(94vw,430px);z-index:350;background:linear-gradient(135deg,#064E3B,#047857);color:#FFF;border:1.5px solid #D4AF37;border-radius:14px;padding:0.8rem 0.95rem;box-shadow:0 12px 30px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:space-between;gap:0.6rem;';
+  banner.innerHTML = `
+    <div style="min-width:0;">
+      <div style="font-weight:700;font-size:0.86rem;color:#FFE999;">${escapeHtml(title)}</div>
+      <div style="font-size:0.76rem;opacity:0.95;margin-top:2px;">${escapeHtml(body)}</div>
+    </div>
+    <button id="btn-stop-azan-banner" style="border:none;background:#DC2626;color:#FFF;font-weight:700;font-size:0.74rem;padding:0.4rem 0.65rem;border-radius:9px;cursor:pointer;white-space:nowrap;">${playAzan ? '🔇 Stop Azan' : '✕ Close'}</button>
+  `;
+  document.body.appendChild(banner);
+  banner.querySelector('#btn-stop-azan-banner')?.addEventListener('click', stopAzanAudio);
+  setTimeout(() => { if (!azanAudioEl || azanAudioEl.paused) banner.remove(); }, 25000);
+}
+
+function startLivePrayerWatcher() {
+  if (startLivePrayerWatcher._started) return;
+  startLivePrayerWatcher._started = true;
+
+  const checkNow = () => {
+    if (!isPrayerNotifEnabled()) return;
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+    const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    let firedMap = {};
+    try { firedMap = JSON.parse(localStorage.getItem('noor_fired_alerts_v1') || '{}'); } catch {}
+
+    const hm = getHomeMasjid() || adminDefaultMasjidObj;
+    const pData = getCachedPrayerData();
+    const azanTimings = pData.timings;
+    const jamaatTimings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
+    const place = hm ? hm.name : (pData.city || 'Your City');
+    const azanOn = liveCompanionDoc?.notifAzan !== false;
+    const minPre = typeof liveCompanionDoc?.notifBeforeMin === 'number' ? liveCompanionDoc.notifBeforeMin : 5;
+    const atTimeOn = liveCompanionDoc?.notifAtTime !== false;
+
+    const toMin = (t24) => {
+      const m = String(t24 || '').match(/(\d{1,2}):(\d{2})/);
+      return m ? (Number(m[1]) * 60 + Number(m[2])) : -1;
+    };
+
+    const prayers = [
+      { name: 'Fajr', j24: jamaatTimings.Fajr, j12: hm?.fajr || format12Hour(jamaatTimings.Fajr), a24: azanTimings.Fajr, a12: format12Hour(azanTimings.Fajr) },
+      { name: 'Dhuhr', j24: jamaatTimings.Dhuhr, j12: hm?.zuhar || format12Hour(jamaatTimings.Dhuhr), a24: azanTimings.Dhuhr, a12: format12Hour(azanTimings.Dhuhr) },
+      { name: 'Asr', j24: jamaatTimings.Asr, j12: hm?.asr || format12Hour(jamaatTimings.Asr), a24: azanTimings.Asr, a12: format12Hour(azanTimings.Asr) },
+      { name: 'Maghrib', j24: jamaatTimings.Maghrib, j12: hm?.maghrib || format12Hour(jamaatTimings.Maghrib), a24: azanTimings.Maghrib, a12: format12Hour(azanTimings.Maghrib) },
+      { name: 'Isha', j24: jamaatTimings.Isha, j12: hm?.isha || format12Hour(jamaatTimings.Isha), a24: azanTimings.Isha, a12: format12Hour(azanTimings.Isha) }
+    ];
+
+    let changed = false;
+    for (const p of prayers) {
+      const aMin = toMin(p.a24);
+      const jMin = toMin(p.j24);
+
+      if (azanOn && aMin >= 0 && curMin === aMin) {
+        const k = `${todayKey}-azan-${p.name}-${aMin}`;
+        if (!firedMap[k]) {
+          firedMap[k] = 1; changed = true;
+          triggerPrayerNotificationWithAzan(`🕌 ${place} — ${p.name} Azan`, `${p.name} ki Azan ho gayi hai (${p.a12}).`, true);
+        }
+      }
+      if (minPre > 0 && jMin >= 0 && curMin === (jMin - minPre)) {
+        const k = `${todayKey}-pre-${p.name}-${jMin}`;
+        if (!firedMap[k]) {
+          firedMap[k] = 1; changed = true;
+          triggerPrayerNotificationWithAzan(`🕌 ${place} — ${p.name} (${minPre} min baqi)`, `${p.name} Jama'at mein ${minPre} minute baqi hain (${p.j12}).`, false);
+        }
+      }
+      if (atTimeOn && jMin >= 0 && curMin === jMin) {
+        const k = `${todayKey}-start-${p.name}-${jMin}`;
+        if (!firedMap[k]) {
+          firedMap[k] = 1; changed = true;
+          triggerPrayerNotificationWithAzan(`🕌 ${place} — ${p.name} Jama'at Start!`, `${p.name} ka waqt shuru ho gaya hai (${p.j12}).`, true);
+        }
+      }
+    }
+    if (changed) {
+      try { localStorage.setItem('noor_fired_alerts_v1', JSON.stringify(firedMap)); } catch {}
+    }
+  };
+
+  setTimeout(checkNow, 2000);
+  setInterval(checkNow, 15000);
+}
+
+// Start live watcher immediately
+startLivePrayerWatcher();
 
 // Start App
 init();
