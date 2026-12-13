@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./css/style.css?v=78" />
+  <link rel="stylesheet" href="./css/style.css?v=79" />
 </head>
 <body>
 
@@ -46,11 +46,20 @@
 
     <!-- Top Header -->
     <header class="app-header">
-      <button id="btn-back" class="icon-btn hidden" aria-label="Go Back">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M15 18l-6-6 6-6"/>
-        </svg>
-      </button>
+      <div class="header-actions">
+        <button id="btn-menu-drawer" class="icon-btn" aria-label="Open Menu" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <button id="btn-back" class="icon-btn hidden" aria-label="Go Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
 
       <div class="header-title-wrap">
         <h2 id="header-title-urdu" class="header-title-urdu arabic-text" style="font-size:1rem;">اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ</h2>
@@ -62,13 +71,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="23 4 23 10 17 10"/>
             <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-          </svg>
-        </button>
-        <button id="btn-menu-drawer" class="icon-btn" aria-label="Open Menu" title="Menu">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="12" cy="5" r="2"/>
-            <circle cx="12" cy="12" r="2"/>
-            <circle cx="12" cy="19" r="2"/>
           </svg>
         </button>
       </div>
@@ -199,11 +201,11 @@
         <button class="sidebar-item" data-drawer-route="tasbeeh"><span>📿</span><span>Digital Tasbeeh Counter</span></button>
 
         <div class="sidebar-section-lbl" style="margin-top:0.75rem;">Settings &amp; Tools</div>
-        <button class="sidebar-item" id="drawer-btn-refresh"><span>↻</span><span>Refresh Latest Data</span></button>
-        <button class="sidebar-item" id="drawer-btn-night"><span>🌙</span><span id="drawer-night-lbl">Quran Night Mode: OFF</span></button>
-        <button class="sidebar-item" id="drawer-btn-share"><span>📤</span><span>Share Noor-e-Islam App</span></button>
-        <button class="sidebar-item" id="drawer-btn-settings"><span>⚙️</span><span>Settings, Updates &amp; Storage</span></button>
-        <button class="sidebar-item sidebar-item-gold" id="drawer-btn-admin"><span>🔒</span><span>Admin Panel (PIN Required)</span></button>
+        <button class="sidebar-item" data-drawer-tool="refresh" id="drawer-btn-refresh"><span>↻</span><span>Refresh Latest Data</span></button>
+        <button class="sidebar-item" data-drawer-tool="night" id="drawer-btn-night"><span>🌙</span><span id="drawer-night-lbl">Quran Night Mode: OFF</span></button>
+        <button class="sidebar-item" data-drawer-tool="share" id="drawer-btn-share"><span>📤</span><span>Share Noor-e-Islam App</span></button>
+        <button class="sidebar-item" data-drawer-tool="settings" id="drawer-btn-settings"><span>⚙️</span><span>Settings, Updates &amp; Storage</span></button>
+        <button class="sidebar-item sidebar-item-gold" data-drawer-tool="admin" id="drawer-btn-admin"><span>🔒</span><span>Admin Panel (PIN Required)</span></button>
       </div>
     </aside>
   </div>
@@ -211,6 +213,6 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
-  <script type="module" src="./js/app.js?v=78"></script>
+  <script type="module" src="./js/app.js?v=79"></script>
 </body>
 </html>
