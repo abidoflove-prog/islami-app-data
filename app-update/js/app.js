@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=88';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=90';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=88';
+} from './dataService.js?v=90';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=88';
+} from './islamicExtras.js?v=90';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=88';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=88';
+} from './namesData.js?v=90';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=90';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -339,10 +339,56 @@ function setupBottomNav() {
     setTimeout(() => adminPinInput.focus(), 100);
   });
 
-  // Notification Bell Icon & Alert Center (App Updates + Next Namaz / Masjid Alerts)
+  // Notification Bell Icon & Alert Center (Live ntfy Stream + App Updates + Next Namaz / Masjid Alerts)
   const notifModal = document.getElementById('notif-center-modal');
   const notifBody = document.getElementById('notif-center-body');
   const bellBadge = document.getElementById('notif-bell-badge');
+  const NTFY_SSE_URL = 'https://ntfy.sh/noor_e_islam_abidoflove_2026/sse?since=24h';
+  const NTFY_POLL_URL = 'https://ntfy.sh/noor_e_islam_abidoflove_2026/json?poll=1&since=24h';
+  let liveNtfyMessages = [];
+
+  const getSeenNtfyId = () => {
+    try { return localStorage.getItem('noor_seen_ntfy_id_v1') || ''; } catch { return ''; }
+  };
+
+  const ingestNtfyMessage = (msg, isRealtime = false) => {
+    if (!msg || msg.event !== 'message' || !msg.message) return;
+    if (liveNtfyMessages.some((m) => m.id === msg.id)) return;
+    const item = {
+      id: msg.id,
+      title: msg.title || '📢 Noor-e-Islam Alert',
+      body: msg.message,
+      time: msg.time ? new Date(msg.time * 1000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : ''
+    };
+    liveNtfyMessages.unshift(item);
+    if (liveNtfyMessages.length > 10) liveNtfyMessages = liveNtfyMessages.slice(0, 10);
+    updateBellBadge();
+    if (isRealtime) {
+      showToast(`🔔 ${item.title}: ${item.body}`, 4000);
+    }
+  };
+
+  // Initial fast poll + real-time EventSource so Bell Icon ALWAYS shows live messages instantly!
+  const pollNtfyOnce = async () => {
+    if (!navigator.onLine) return;
+    try {
+      const r = await fetch(NTFY_POLL_URL, { cache: 'no-store' });
+      if (!r.ok) return;
+      const txt = await r.text();
+      txt.trim().split('\n').forEach((line) => {
+        if (!line.trim()) return;
+        try { ingestNtfyMessage(JSON.parse(line), false); } catch {}
+      });
+    } catch {}
+  };
+
+  try {
+    const es = new EventSource(NTFY_SSE_URL);
+    es.onmessage = (ev) => {
+      try { ingestNtfyMessage(JSON.parse(ev.data), true); } catch {}
+    };
+  } catch {}
+  setTimeout(pollNtfyOnce, 600);
 
   const updateBellBadge = () => {
     if (!bellBadge) return;
@@ -356,7 +402,11 @@ function setupBottomNav() {
     const ann = liveCompanionDoc?.latestAnnouncement;
     const seenAnnId = (() => { try { return localStorage.getItem('noor_seen_bell_ann_v1') || ''; } catch { return ''; } })();
     const hasUnreadAnn = Boolean(ann?.id && ann?.body && ann.id !== seenAnnId);
-    const count = (hasUpd ? 1 : 0) + (soonNamaz ? 1 : 0) + (hasUnreadAnn ? 1 : 0);
+    const seenNtfy = getSeenNtfyId();
+    const unreadNtfyCount = liveNtfyMessages.length
+      ? (seenNtfy ? Math.max(0, liveNtfyMessages.findIndex((m) => m.id === seenNtfy)) : liveNtfyMessages.length)
+      : 0;
+    const count = (hasUpd ? 1 : 0) + (soonNamaz ? 1 : 0) + (unreadNtfyCount > 0 ? unreadNtfyCount : (hasUnreadAnn ? 1 : 0));
     if (count > 0) {
       bellBadge.textContent = String(count);
       bellBadge.classList.remove('hidden');
@@ -368,8 +418,12 @@ function setupBottomNav() {
 
   const openNotifCenter = async () => {
     if (!notifModal || !notifBody) return;
+    await pollNtfyOnce();
     if (!liveCompanionDoc && navigator.onLine) {
       await ensureCompanionDoc();
+    }
+    if (liveNtfyMessages.length) {
+      try { localStorage.setItem('noor_seen_ntfy_id_v1', liveNtfyMessages[0].id); } catch {}
     }
     updateBellBadge();
     const curVer = getInstalledAppVersion();
@@ -394,16 +448,28 @@ function setupBottomNav() {
       updateBellBadge();
     }
 
-    notifBody.innerHTML = `
-      ${ann?.body ? `
-        <div class="notif-item-card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #D4AF37;">
-          <div class="notif-item-title" style="color:#78350F;">
-            <span>📢 ${escapeHtml(ann.title || 'Admin Message')}</span>
-            <span style="font-size:0.68rem;font-weight:600;">${escapeHtml(ann.sentAt || '')}</span>
+    const ntfyHtml = liveNtfyMessages.length
+      ? liveNtfyMessages.slice(0, 5).map((m) => `
+          <div class="notif-item-card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #D4AF37;">
+            <div class="notif-item-title" style="color:#78350F;">
+              <span>📢 ${escapeHtml(m.title)}</span>
+              <span style="font-size:0.68rem;font-weight:600;">${escapeHtml(m.time)}</span>
+            </div>
+            <div class="notif-item-desc" style="color:#451A03;font-size:0.82rem;margin-top:0.3rem;">${escapeHtml(m.body)}</div>
           </div>
-          <div class="notif-item-desc" style="color:#451A03;font-size:0.82rem;margin-top:0.35rem;">${escapeHtml(ann.body)}</div>
-        </div>
-      ` : ''}
+        `).join('')
+      : (ann?.body ? `
+          <div class="notif-item-card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #D4AF37;">
+            <div class="notif-item-title" style="color:#78350F;">
+              <span>📢 ${escapeHtml(ann.title || 'Admin Message')}</span>
+              <span style="font-size:0.68rem;font-weight:600;">${escapeHtml(ann.sentAt || '')}</span>
+            </div>
+            <div class="notif-item-desc" style="color:#451A03;font-size:0.82rem;margin-top:0.35rem;">${escapeHtml(ann.body)}</div>
+          </div>
+        ` : '');
+
+    notifBody.innerHTML = `
+      ${ntfyHtml}
       ${hasUpd ? `
         <div class="notif-item-card urgent">
           <div class="notif-item-title">
@@ -4513,6 +4579,12 @@ async function renderSettings() {
         <span class="settings-stat-label">Active Alert Source</span>
         <span class="settings-stat-val">${escapeHtml(activeMas ? activeMas.name : curPrefs.city)}</span>
       </div>
+      ${window.AndroidBridge?.getServiceStatus ? `
+        <div class="settings-stat-row">
+          <span class="settings-stat-label">Background Monitor</span>
+          <span class="settings-stat-val" style="font-size:0.74rem;color:#047857;">${escapeHtml(window.AndroidBridge.getServiceStatus())}</span>
+        </div>
+      ` : ''}
       <div class="settings-btn-group">
         <button id="btn-set-test-notif" class="tool-btn" style="padding:0.55rem;width:100%;">🕌 Test Azan &amp; Notification (Now)</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
