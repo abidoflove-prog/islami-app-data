@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=85';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=86';
 
 const memoryCache = new Map();
 const revalidatingKeys = new Set();
@@ -16,6 +16,15 @@ function buildZeroDelayGitHubApiUrl(fileName) {
 }
 
 function getOptionalAdminToken() {
+  try {
+    if (window.AndroidBridge?.loadAdminConfig) {
+      const nat = window.AndroidBridge.loadAdminConfig();
+      if (nat) {
+        const tok = String(JSON.parse(nat).token || '').replace(/\s+/g, '');
+        if (tok) return tok;
+      }
+    }
+  } catch {}
   try {
     const raw = localStorage.getItem('noor_admin_gh_config');
     if (!raw) return '';
@@ -56,7 +65,8 @@ async function fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic) {
   }
 
   if (!response) {
-    response = await fetch(cleanUrl, { cache: 'no-cache' });
+    const bustUrl = cleanUrl + (cleanUrl.includes('?') ? '&' : '?') + 't=' + Date.now();
+    response = await fetch(bustUrl, { cache: 'no-store' });
   }
   if (!response.ok) {
     throw new Error(`HTTP ${response.status}`);
