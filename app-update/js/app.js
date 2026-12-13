@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=83';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=84';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=83';
+} from './dataService.js?v=84';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=83';
+} from './islamicExtras.js?v=84';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=83';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=83';
+} from './namesData.js?v=84';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=84';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -4442,7 +4442,8 @@ async function renderSettings() {
         <span class="settings-stat-val">${escapeHtml(activeMas ? activeMas.name : curPrefs.city)}</span>
       </div>
       <div class="settings-btn-group">
-        <button id="btn-set-test-notif" class="tool-btn" style="padding:0.55rem;width:100%;">🔔 Test 5-Min Prayer Notification</button>
+        <button id="btn-set-test-notif" class="tool-btn" style="padding:0.55rem;width:100%;">🕌 Test Azan &amp; Notification (Now)</button>
+        <button id="btn-set-test-bg-azan" class="tool-btn active" style="padding:0.55rem;width:100%;">⏰ Test Background Azan (Close App — 10s)</button>
         <button id="btn-set-location" class="pin-submit-btn">📍 Allow Location &amp; Detect My City</button>
       </div>
     </section>
@@ -4554,6 +4555,15 @@ async function renderSettings() {
       try { await Notification.requestPermission(); } catch {}
     }
     triggerPrayerNotificationWithAzan('🕌 Azan & Namaz Alert Test', msg, true);
+  });
+
+  document.getElementById('btn-set-test-bg-azan')?.addEventListener('click', () => {
+    if (window.AndroidBridge?.scheduleTestBackgroundAlarm) {
+      window.AndroidBridge.scheduleTestBackgroundAlarm(10, true);
+      showToast('⏰ 10-second Background Azan set ho gayi! Ab app close kar dein — 10 sec mein Azan bajegi!', 5000);
+    } else {
+      showToast('Yeh Background Alarm test Android APK par chalta hai.');
+    }
   });
 
   document.getElementById('btn-set-location')?.addEventListener('click', () => {
