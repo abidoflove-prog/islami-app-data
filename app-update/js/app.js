@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=82';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=83';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=82';
+} from './dataService.js?v=83';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=82';
+} from './islamicExtras.js?v=83';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=82';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=82';
+} from './namesData.js?v=83';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=83';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -447,9 +447,25 @@ function setupBottomNav() {
     if (e.target === notifModal) notifModal.classList.add('hidden');
   });
 
-  // Check bell badge on startup and every minute
-  setTimeout(updateBellBadge, 1800);
-  setInterval(updateBellBadge, 60000);
+  // Auto-check GitHub live on startup (and every 2 min) so Bell Red Badge lights up IMMEDIATELY when a new update is published!
+  const checkLiveUpdateForBell = async () => {
+    if (navigator.onLine) {
+      try {
+        const freshComp = await fetchAppData('companion', { forceRefresh: true });
+        if (freshComp && typeof freshComp === 'object') {
+          liveCompanionDoc = freshComp;
+        }
+        const freshMas = await fetchAppData('masajid', { forceRefresh: true }).catch(() => null);
+        if (freshMas) syncHomeMasjidFromDoc(freshMas);
+        syncNativePrayerAlarms();
+      } catch {}
+    }
+    updateBellBadge();
+  };
+
+  setTimeout(checkLiveUpdateForBell, 1400);
+  setInterval(updateBellBadge, 30000);
+  setInterval(checkLiveUpdateForBell, 180000);
 
   // Header Refresh button (force-refreshes live data, updates Home Masjid times & current view)
   document.getElementById('btn-refresh-app')?.addEventListener('click', async (e) => {
