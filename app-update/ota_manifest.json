@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "files": [
+    "index.html",
+    "admin.html",
+    "manifest.json",
+    "sw.js",
+    "css/style.css",
+    "css/admin.css",
+    "js/config.js",
+    "js/dataService.js",
+    "js/islamicExtras.js",
+    "js/namesData.js",
+    "js/app.js",
+    "js/admin.js",
+    "extra/hadith.js"
+  ],
+  "updatedAt": "2026-12-13T15:24:01.063Z"
+}
