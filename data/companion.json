@@ -223,10 +223,5 @@
     "tool:settings",
     "tool:admin"
   ],
-  "latestAnnouncement": {
-    "id": "1797192749660",
-    "title": "gg",
-    "body": "gg",
-    "sentAt": "12/14/2026, 1:12:29 AM"
-  }
+  "latestAnnouncement": null
 }
