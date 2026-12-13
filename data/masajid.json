@@ -17,19 +17,6 @@
       "updatedAt": "13 Dec 2026"
     },
     {
-      "id": "masjid-2",
-      "name": "Masjid Molana Muhammad Ahmed Thanvi",
-      "area": "Queen's Road Sukkur",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Masjid+Queen+Road+Sukkur",
-      "fajr": "06:30 AM",
-      "zuhar": "01:30 PM",
-      "asr": "04:30 PM",
-      "maghrib": "05:34 PM",
-      "isha": "07:30 PM",
-      "jummah": "01:30 PM",
-      "updatedAt": "13 Dec 2026"
-    },
-    {
       "id": "masjid-1797142929153",
       "name": "Muhammadi Masjid",
       "area": "Dastgir Colony",
