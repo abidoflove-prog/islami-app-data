@@ -250,23 +250,18 @@ export function getNextPrayerInfo(timings) {
   const now = new Date();
   const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
 
+  let best = null;
   for (const name of order) {
     const raw = (timings[name] || '00:00').split(' ')[0];
     const [h, m] = raw.split(':').map(Number);
+    if (!Number.isFinite(h) || !Number.isFinite(m)) continue;
     const pSec = h * 3600 + m * 60;
-    if (pSec > nowSec) {
-      return { name, time12: format12Hour(raw), remainingSec: pSec - nowSec };
+    const diff = pSec > nowSec ? (pSec - nowSec) : (24 * 3600 - nowSec + pSec);
+    if (!best || diff < best.remainingSec) {
+      best = { name, time12: format12Hour(raw), remainingSec: diff };
     }
   }
-  // Tomorrow's Fajr
-  const rawFajr = (timings.Fajr || '05:15').split(' ')[0];
-  const [fh, fm] = rawFajr.split(':').map(Number);
-  const fajrSec = fh * 3600 + fm * 60;
-  return {
-    name: 'Fajr',
-    time12: format12Hour(rawFajr),
-    remainingSec: (24 * 3600 - nowSec) + fajrSec
-  };
+  return best || { name: 'Fajr', time12: format12Hour(timings.Fajr || '05:15'), remainingSec: 3600 };
 }
 
 export function formatCountdownHMS(totalSec) {
