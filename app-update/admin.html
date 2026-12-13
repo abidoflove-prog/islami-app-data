@@ -35,6 +35,7 @@
       <button class="side-tab" data-tab="durood">💚 Durood & Fazilat</button>
       <button class="side-tab" data-tab="kalimat">⭐ 6 Kalimat</button>
       <button class="side-tab" data-tab="companion">🏠 Home & Companion</button>
+      <button class="side-tab" data-tab="layout">📱 Menu &amp; Layout</button>
       <button class="side-tab" data-tab="duas">🤲 Masnoon Duas</button>
       <button class="side-tab" data-tab="masajid">🕌 Masajid Jama'at</button>
       <button class="side-tab" data-tab="books">📚 Islamic Books</button>
@@ -450,41 +451,6 @@
             <div class="field full">
               <img id="comp-hero-preview" src="./assets/hero-madinah.jpg" alt="Dashboard Photo Preview" style="width:100%;max-height:140px;object-fit:cover;border-radius:12px;border:1.5px solid #D4AF37;" />
             </div>
-            <div class="field">
-              <label>🔔 Namaz se Kitne Minute Pehle Notification Aaye</label>
-              <select id="comp-notif-before">
-                <option value="0">OFF (Pehle alert band)</option>
-                <option value="5" selected>5 Minutes Pehle</option>
-                <option value="10">10 Minutes Pehle</option>
-                <option value="15">15 Minutes Pehle</option>
-                <option value="20">20 Minutes Pehle</option>
-                <option value="30">30 Minutes Pehle</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>🕌 Exact Namaz ke Waqt Alag Notification Aaye?</label>
-              <select id="comp-notif-attime">
-                <option value="1" selected>ON — Haan (Waqt par alag notification aaye)</option>
-                <option value="0">OFF — Nahi</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label>📱 Home Screen par Pehle Kitne Features Show Hon (Baaki "More" button mein chalein jayein ge)</label>
-              <select id="comp-feat-limit">
-                <option value="0">Sab Show Karein (All)</option>
-                <option value="3">3 Features + More Button</option>
-                <option value="4">4 Features + More Button</option>
-                <option value="6">6 Features + More Button</option>
-                <option value="7">7 Features + More Button (2 Rows)</option>
-                <option value="8">8 Features + More Button</option>
-                <option value="11">11 Features + More Button (3 Rows)</option>
-                <option value="12">12 Features + More Button</option>
-              </select>
-            </div>
-            <div class="field full">
-              <label>Home Screen Features — Show/Hide aur Tarteeb (↑ ↓ se jo chahein pehle rakhein!)</label>
-              <div id="comp-features-checks" style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.35rem;"></div>
-            </div>
           </div>
           <button id="btn-save-home-cfg" class="btn btn-primary">☁ Save Home Settings to GitHub</button>
         </div>
@@ -679,8 +645,82 @@
         </div>
 
         <div class="card">
+          <h3>🔔 Namaz &amp; Masjid Notification Timings (3 Alerts Control)</h3>
+          <p class="muted" style="margin-bottom:0.75rem;">Yahan se set karein ke mobile par <strong>Azan</strong> ke waqt, <strong>Jama'at se pehle</strong>, aur <strong>Jama'at shuru hone</strong> par alag-alag notification aaye:</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>1️⃣ Azan ke Waqt Notification</label>
+              <select id="comp-notif-azan">
+                <option value="1" selected>ON — Azan ke waqt alert aaye</option>
+                <option value="0">OFF — Band</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>2️⃣ Namaz / Jama'at se Kitne Min Pehle</label>
+              <select id="comp-notif-before">
+                <option value="0">OFF (Band)</option>
+                <option value="5" selected>5 Minutes Pehle</option>
+                <option value="10">10 Minutes Pehle</option>
+                <option value="15">15 Minutes Pehle</option>
+                <option value="20">20 Minutes Pehle</option>
+                <option value="30">30 Minutes Pehle</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>3️⃣ Exact Namaz / Jama'at Start Hone par Alag Notification</label>
+              <select id="comp-notif-attime">
+                <option value="1" selected>ON — Jama'at start par alag notification aaye</option>
+                <option value="0">OFF — Band</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-save-mas-notifs" class="btn btn-primary">🔔 Save Notification Timings to GitHub</button>
+        </div>
+
+        <div class="card">
           <h3>Maujooda Masajid</h3>
           <div id="masajid-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6B: MENU & LAYOUT (HOME GRID + LEFT SIDEBAR) ==================== -->
+      <section id="tab-layout" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>📱 Menu &amp; Layout Control (Home Screen + Sidebar Menu)</h2>
+            <p>Home screen par features ki tarteeb (↑ ↓), tadaad (3/6/8/More) aur Left Sidebar Menu (☰) mein konse options nazar aayein sab yahan se control karein!</p>
+          </div>
+          <button id="btn-reload-layout" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>🏠 Home Screen Features — Order (↑ ↓) &amp; Limit (+More)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Home Screen par Pehle Kitne Features Show Hon (Baaki "More" button mein chalein jayein ge)</label>
+              <select id="comp-feat-limit">
+                <option value="0">Sab Show Karein (All)</option>
+                <option value="3">3 Features + More Button</option>
+                <option value="4">4 Features + More Button</option>
+                <option value="6">6 Features + More Button</option>
+                <option value="7">7 Features + More Button (2 Rows)</option>
+                <option value="8">8 Features + More Button</option>
+                <option value="11">11 Features + More Button (3 Rows)</option>
+                <option value="12">12 Features + More Button</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Home Screen Features — Tick/Untick aur Tarteeb (↑ ↓ se jo chahein #1 par rakhein!)</label>
+              <div id="comp-features-checks" style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.35rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>☰ Left Sidebar Menu Bar — Konse Options Show Hon</h3>
+          <p class="muted" style="margin-bottom:0.65rem;">Jis option par tick hoga woh mobile app ke left side wale <strong>☰ Menu Sidebar</strong> mein nazar aayega:</p>
+          <div id="comp-sidebar-checks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0.45rem;margin-bottom:0.85rem;"></div>
+          <button id="btn-save-layout-cfg" class="btn btn-primary">☁ Save Menu &amp; Layout to GitHub</button>
         </div>
       </section>
 
@@ -890,6 +930,6 @@
 
   <div id="admin-toast" class="admin-toast hidden"></div>
 
-  <script type="module" src="./js/admin.js?v=38"></script>
+  <script type="module" src="./js/admin.js?v=39"></script>
 </body>
 </html>
