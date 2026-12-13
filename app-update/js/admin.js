@@ -2581,7 +2581,7 @@ async function loadMasajid() {
 }
 
 function resetMasjidForm() {
-  ['mas-edit-id', 'mas-name', 'mas-area', 'mas-map', 'mas-photo-file', 'mas-photo-url', 'mas-fajr', 'mas-zuhar', 'mas-asr', 'mas-maghrib', 'mas-isha', 'mas-jummah'].forEach((id) => {
+  ['mas-edit-id', 'mas-name', 'mas-area', 'mas-map', 'mas-photo-file', 'mas-photo-url', 'mas-fajr', 'mas-zuhar', 'mas-asr', 'mas-maghrib', 'mas-isha', 'mas-jummah', 'mas-azan-fajr', 'mas-azan-zuhar', 'mas-azan-asr', 'mas-azan-maghrib', 'mas-azan-isha'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -2646,6 +2646,11 @@ function renderMasajidAdmin() {
       document.getElementById('mas-maghrib').value = m.maghrib || '';
       document.getElementById('mas-isha').value = m.isha || '';
       document.getElementById('mas-jummah').value = m.jummah || '';
+      document.getElementById('mas-azan-fajr').value = m.azanFajr || '';
+      document.getElementById('mas-azan-zuhar').value = m.azanZuhar || '';
+      document.getElementById('mas-azan-asr').value = m.azanAsr || '';
+      document.getElementById('mas-azan-maghrib').value = m.azanMaghrib || '';
+      document.getElementById('mas-azan-isha').value = m.azanIsha || '';
       document.getElementById('mas-form-heading').textContent = `✏️ Edit Masjid — ${m.name}`;
       document.getElementById('btn-save-masjid').textContent = '✓ Update Masjid on GitHub';
       document.getElementById('btn-cancel-masjid').classList.remove('hidden');
@@ -2692,6 +2697,11 @@ document.getElementById('btn-save-masjid')?.addEventListener('click', async () =
   const maghrib = document.getElementById('mas-maghrib').value.trim();
   const isha = document.getElementById('mas-isha').value.trim();
   const jummah = document.getElementById('mas-jummah').value.trim();
+  const azanFajr = document.getElementById('mas-azan-fajr')?.value.trim() || '';
+  const azanZuhar = document.getElementById('mas-azan-zuhar')?.value.trim() || '';
+  const azanAsr = document.getElementById('mas-azan-asr')?.value.trim() || '';
+  const azanMaghrib = document.getElementById('mas-azan-maghrib')?.value.trim() || '';
+  const azanIsha = document.getElementById('mas-azan-isha')?.value.trim() || '';
 
   if (!name) return showToast('Masjid ka naam likhna zaroori hai!');
 
@@ -2717,6 +2727,7 @@ document.getElementById('btn-save-masjid')?.addEventListener('click', async () =
       mapUrl: mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${area} ${docs.masajid.data.city || ''}`)}`,
       photoUrl,
       fajr, zuhar, asr, maghrib, isha, jummah,
+      azanFajr, azanZuhar, azanAsr, azanMaghrib, azanIsha,
       updatedAt: nowStr
     };
 
