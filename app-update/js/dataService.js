@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=92';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=93';
 
 const memoryCache = new Map();
 const revalidatingKeys = new Set();
