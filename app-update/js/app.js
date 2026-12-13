@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=87';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=88';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=87';
+} from './dataService.js?v=88';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=87';
+} from './islamicExtras.js?v=88';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=87';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=87';
+} from './namesData.js?v=88';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=88';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -353,7 +353,10 @@ function setupBottomNav() {
     const pData = getCachedPrayerData();
     const nextInfo = getNextPrayerInfo(hm ? getMasjidTimingsAs24h(hm) : pData.timings);
     const soonNamaz = nextInfo && nextInfo.remainingSec <= 1800; // within 30 min
-    const count = (hasUpd ? 1 : 0) + (soonNamaz ? 1 : 0);
+    const ann = liveCompanionDoc?.latestAnnouncement;
+    const seenAnnId = (() => { try { return localStorage.getItem('noor_seen_bell_ann_v1') || ''; } catch { return ''; } })();
+    const hasUnreadAnn = Boolean(ann?.id && ann?.body && ann.id !== seenAnnId);
+    const count = (hasUpd ? 1 : 0) + (soonNamaz ? 1 : 0) + (hasUnreadAnn ? 1 : 0);
     if (count > 0) {
       bellBadge.textContent = String(count);
       bellBadge.classList.remove('hidden');
@@ -385,7 +388,22 @@ function setupBottomNav() {
     const minPre = typeof liveCompanionDoc?.notifBeforeMin === 'number' ? liveCompanionDoc.notifBeforeMin : 5;
     const atTimeOn = liveCompanionDoc?.notifAtTime !== false;
 
+    const ann = liveCompanionDoc?.latestAnnouncement;
+    if (ann?.id) {
+      try { localStorage.setItem('noor_seen_bell_ann_v1', ann.id); } catch {}
+      updateBellBadge();
+    }
+
     notifBody.innerHTML = `
+      ${ann?.body ? `
+        <div class="notif-item-card" style="background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px solid #D4AF37;">
+          <div class="notif-item-title" style="color:#78350F;">
+            <span>📢 ${escapeHtml(ann.title || 'Admin Message')}</span>
+            <span style="font-size:0.68rem;font-weight:600;">${escapeHtml(ann.sentAt || '')}</span>
+          </div>
+          <div class="notif-item-desc" style="color:#451A03;font-size:0.82rem;margin-top:0.35rem;">${escapeHtml(ann.body)}</div>
+        </div>
+      ` : ''}
       ${hasUpd ? `
         <div class="notif-item-card urgent">
           <div class="notif-item-title">
@@ -492,6 +510,16 @@ function setupBottomNav() {
           if (compareAppVersions(latVer, curVer) > 0) {
             showInstantUpdateBanner(latVer, (freshComp.apkDownloadUrl || '').trim(), (freshComp.updateNotes || '').trim());
           }
+          // Check for new Admin Broadcast Announcement!
+          const ann = freshComp.latestAnnouncement;
+          if (ann?.id && ann?.body) {
+            let lastPushedAnn = '';
+            try { lastPushedAnn = localStorage.getItem('noor_last_ann_id_v1') || ''; } catch {}
+            if (lastPushedAnn !== String(ann.id)) {
+              try { localStorage.setItem('noor_last_ann_id_v1', String(ann.id)); } catch {}
+              triggerPrayerNotificationWithAzan(ann.title || '📢 Noor-e-Islam Message', ann.body, false);
+            }
+          }
         }
         const freshMas = await fetchAppData('masajid', { forceRefresh: true }).catch(() => null);
         if (freshMas) {
@@ -505,7 +533,7 @@ function setupBottomNav() {
   };
 
   setTimeout(checkLiveUpdateForBell, 900);
-  setInterval(checkLiveUpdateForBell, 30000);
+  setInterval(checkLiveUpdateForBell, 15000);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') checkLiveUpdateForBell();
   });
