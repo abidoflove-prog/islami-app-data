@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "id": "barkat-ul-salat",
+      "title": "Barkat-ul-Salat",
+      "titleUrdu": "برکاتُ الصَّلٰوۃ",
+      "subtitle": "Durood Pak jo Kamil ain Mukammal Majmuo (365 Pages)",
+      "subtitleUrdu": "درودِ پاک جو کامل ۽ مکمل مجموعو",
+      "author": "Faqir Muhammad Ismail Naqshbandi (Rahmatullah Alaih)",
+      "language": "Sindhi / Arabic",
+      "pages": 365,
+      "archiveId": "barkat-ul-salat",
+      "coverUrl": "https://archive.org/services/img/barkat-ul-salat",
+      "pdfUrl": "https://archive.org/download/barkat-ul-salat/Barkat%20ul%20Salat_text.pdf",
+      "pdfHdUrl": "https://archive.org/download/barkat-ul-salat/Barkat%20ul%20Salat.pdf",
+      "description": "Durood-e-Pak ka nihayat mashhoor, mustanad aur mukammal majmua (365 safhaat) — rozana wird aur wazaif ke liye."
+    },
+    {
+      "id": "qisas-ul-anbiya",
+      "title": "Qisas-ul-Anbiya",
+      "titleUrdu": "قصص الانبیاء",
+      "subtitle": "Hazrat Adam (AS) se Hazrat Muhammad ﷺ tak Ambiya-e-Kiram ki Mustanad Tareekh",
+      "subtitleUrdu": "حضرت آدم کان وٺي حضرت محمد ﷺ تائين نبين سڳورن جي حياتي",
+      "author": "Maulana Abdul Karim Azad Samejo",
+      "language": "Sindhi",
+      "pages": 0,
+      "archiveId": "",
+      "coverUrl": "https://s3.g.s4.mega.io/iilmi5iksupt5qpgq4r5473e76ktn3jwadhws/library-sindhi-sp-2020/covers/69b25f8dc9283.png",
+      "pdfUrl": "https://kitaab.sindh.org/%D9%82%D8%B5%D8%B5_%D8%A7%D9%84%D8%A7%D9%86%D8%A8%D9%8A%D8%A7%D8%A1-%D9%85%D9%88%D9%84%D8%A7%D9%86%D8%A7_%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%DA%AA%D8%B1%D9%8A%D9%85_%D8%A2%D8%B2%D8%A7%D8%AF_%D8%B3%D9%85%D9%8A%D8%AC%D9%88-2015-%D8%B5%D8%A7%D9%81.pdf",
+      "githubPdfUrl": "",
+      "description": "Hazrat Adam (AS) se lekar Hazrat Muhammad Mustafa ﷺ tak tamam Ambiya-e-Kiram ki zindagi aur daawat-e-haq ki mustanad tareekh (Sindhi, 2015)."
+    }
+  ]
+}
