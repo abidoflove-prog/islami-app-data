@@ -211,7 +211,7 @@
   "heroPhotoUrl": "",
   "notifBeforeMin": 5,
   "notifAtTime": true,
-  "homeFeatureLimit": 0,
+  "homeFeatureLimit": 4,
   "homeFeaturesV2": true,
   "sidebarItems": [
     "home",
