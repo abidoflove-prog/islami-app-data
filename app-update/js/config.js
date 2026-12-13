@@ -22,7 +22,7 @@
 export const APP_CONFIG = {
   appName: 'Noor-e-Islam',
   appNameUrdu: 'نورِ اسلام',
-  appVersion: '1.0.3',
+  appVersion: '1.0.4',
 
   // 'local'  => testing ke liye local ./data/ folder use karega
   // 'github' => aapke GitHub repository se live JSON load karega
@@ -49,7 +49,8 @@ export const APP_CONFIG = {
     naats: 'naats.json',
     companion: 'companion.json',
     masajid: 'masajid.json',
-    books: 'books.json'
+    books: 'books.json',
+    hadith: 'hadith.json'
   },
 
   // Splash screen kitni dair nazar aaye (milliseconds: 1500 = 1.5 seconds)
