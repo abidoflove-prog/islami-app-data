@@ -38,6 +38,7 @@
       <button class="side-tab" data-tab="duas">🤲 Masnoon Duas</button>
       <button class="side-tab" data-tab="masajid">🕌 Masajid Jama'at</button>
       <button class="side-tab" data-tab="books">📚 Islamic Books</button>
+      <button class="side-tab" data-tab="hadith">📜 Hadith-e-Nabawi</button>
     </aside>
 
     <!-- Main Workspace -->
@@ -449,9 +450,40 @@
             <div class="field full">
               <img id="comp-hero-preview" src="./assets/hero-madinah.jpg" alt="Dashboard Photo Preview" style="width:100%;max-height:140px;object-fit:cover;border-radius:12px;border:1.5px solid #D4AF37;" />
             </div>
+            <div class="field">
+              <label>🔔 Namaz se Kitne Minute Pehle Notification Aaye</label>
+              <select id="comp-notif-before">
+                <option value="0">OFF (Pehle alert band)</option>
+                <option value="5" selected>5 Minutes Pehle</option>
+                <option value="10">10 Minutes Pehle</option>
+                <option value="15">15 Minutes Pehle</option>
+                <option value="20">20 Minutes Pehle</option>
+                <option value="30">30 Minutes Pehle</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>🕌 Exact Namaz ke Waqt Alag Notification Aaye?</label>
+              <select id="comp-notif-attime">
+                <option value="1" selected>ON — Haan (Waqt par alag notification aaye)</option>
+                <option value="0">OFF — Nahi</option>
+              </select>
+            </div>
             <div class="field full">
-              <label>Home Screen par Konse Features Nazar Aayein (Tick/Untick Karein)</label>
-              <div id="comp-features-checks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0.45rem;margin-top:0.35rem;"></div>
+              <label>📱 Home Screen par Pehle Kitne Features Show Hon (Baaki "More" button mein chalein jayein ge)</label>
+              <select id="comp-feat-limit">
+                <option value="0">Sab Show Karein (All)</option>
+                <option value="3">3 Features + More Button</option>
+                <option value="4">4 Features + More Button</option>
+                <option value="6">6 Features + More Button</option>
+                <option value="7">7 Features + More Button (2 Rows)</option>
+                <option value="8">8 Features + More Button</option>
+                <option value="11">11 Features + More Button (3 Rows)</option>
+                <option value="12">12 Features + More Button</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Home Screen Features — Show/Hide aur Tarteeb (↑ ↓ se jo chahein pehle rakhein!)</label>
+              <div id="comp-features-checks" style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.35rem;"></div>
             </div>
           </div>
           <button id="btn-save-home-cfg" class="btn btn-primary">☁ Save Home Settings to GitHub</button>
@@ -721,6 +753,48 @@
         </div>
       </section>
 
+      <!-- ==================== TAB 10: HADITH-E-NABAWI (SAHIH BUKHARI) ==================== -->
+      <section id="tab-hadith" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Sahih al-Bukhari — Hadith-e-Nabawi ﷺ</h2>
+            <p>100 Sahih Bukhari Hadiths GitHub par push karein, ya apni nayi Hadith add/delete karein.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-default-hadith" class="btn btn-gold">✨ Push 100 Sahih Bukhari Hadiths to GitHub</button>
+            <button id="btn-reload-hadith" class="btn btn-outline">↻ Load from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Hadith Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Hadith Number</label>
+              <input id="had-num" type="number" min="1" placeholder="e.g. 101" />
+            </div>
+            <div class="field">
+              <label>Reference (Hawala)</label>
+              <input id="had-ref" class="rtl-urdu" type="text" placeholder="صحیح بخاری: 101" />
+            </div>
+            <div class="field full">
+              <label>Arabic Text</label>
+              <textarea id="had-arabic" class="rtl-arabic" rows="3" placeholder="حَدَّثَنَا..."></textarea>
+            </div>
+            <div class="field full">
+              <label>Urdu Translation (اردو ترجمہ)</label>
+              <textarea id="had-urdu" class="rtl-urdu" rows="3" placeholder="حدیث شریف کا اردو ترجمہ لکھیں..."></textarea>
+            </div>
+          </div>
+          <button id="btn-add-hadith" class="btn btn-primary">+ Save Hadith to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Hadiths (<span id="hadith-admin-count">0</span>)</h3>
+          <div id="hadith-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -816,6 +890,6 @@
 
   <div id="admin-toast" class="admin-toast hidden"></div>
 
-  <script type="module" src="./js/admin.js?v=36"></script>
+  <script type="module" src="./js/admin.js?v=37"></script>
 </body>
 </html>
