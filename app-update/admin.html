@@ -402,6 +402,26 @@
           <button id="btn-reload-companion" class="btn btn-outline">↻ Load from GitHub</button>
         </div>
 
+        <div class="card" style="border:1.5px solid #D4AF37;background:linear-gradient(135deg,#FFFDF7,#FFF9E6);">
+          <h3>📢 Send Instant Notification / Message to All Mobile Users</h3>
+          <p class="muted" style="margin-bottom:0.7rem;">Yahan se koi bhi Islamic message, Jummah/Eid ailan ya Masjid alert likh kar <strong>Send</strong> karein — sab users ke mobile par foran Notification aur 🔔 Bell mein aa jayega!</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Notification Title</label>
+              <input id="ann-title" type="text" placeholder="e.g. 🕌 Jummah Mubarak / Masjid Ailan" />
+            </div>
+            <div class="field full">
+              <label>Message (Urdu / Roman Urdu / English)</label>
+              <textarea id="ann-body" rows="2" placeholder="e.g. Aaj Muhammadi Masjid mein Jummah ki Jama'at 02:45 PM par hogi."></textarea>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-send-admin-notif" class="btn btn-primary">📢 Send Notification Now</button>
+            <button id="btn-clear-admin-notif" class="btn btn-outline btn-sm">Clear Active Message</button>
+          </div>
+          <div id="ann-active-preview" class="muted" style="margin-top:0.6rem;font-size:0.82rem;"></div>
+        </div>
+
         <div class="card">
           <h3>Home Screen Settings &amp; Features Show/Hide</h3>
           <div class="form-grid">
@@ -930,6 +950,6 @@
 
   <div id="admin-toast" class="admin-toast hidden"></div>
 
-  <script type="module" src="./js/admin.js?v=40"></script>
+  <script type="module" src="./js/admin.js?v=41"></script>
 </body>
 </html>
