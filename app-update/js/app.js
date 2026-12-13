@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=75';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=76';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=75';
+} from './dataService.js?v=76';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=75';
+} from './islamicExtras.js?v=76';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=75';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=75';
+} from './namesData.js?v=76';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=76';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -520,7 +520,7 @@ async function renderCurrentView() {
       break;
     case 'hadith':
       updateBottomNavActive('home');
-      renderHadith();
+      await renderHadith();
       break;
     case 'settings':
       updateBottomNavActive('home');
@@ -596,9 +596,37 @@ function renderHome() {
     { route: 'books', label: 'Islamic Books', icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>` },
     { route: 'hadith', label: 'Hadith ﷺ', icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>` }
   ];
-  const features = visibleSet
-    ? allFeatures.filter((f) => (f.route === 'books' || f.route === 'hadith' ? comp.hideBooks !== true : visibleSet.has(f.route)))
-    : allFeatures;
+
+  // Apply Admin's custom feature order (if set)
+  let orderedFeatures = allFeatures;
+  if (Array.isArray(comp.featureOrder) && comp.featureOrder.length) {
+    const orderIdx = new Map(comp.featureOrder.map((k, idx) => [k, idx]));
+    orderedFeatures = [...allFeatures].sort((a, b) => {
+      const ia = orderIdx.has(a.route) ? orderIdx.get(a.route) : 999;
+      const ib = orderIdx.has(b.route) ? orderIdx.get(b.route) : 999;
+      return ia - ib;
+    });
+  }
+
+  // Apply Admin's show/hide filter (keep newly added books/hadith visible unless explicitly configured)
+  const hasNewKeysInVis = visibleSet && (visibleSet.has('books') || visibleSet.has('hadith') || Array.isArray(comp.featureOrder));
+  const enabledFeatures = visibleSet
+    ? orderedFeatures.filter((f) => (hasNewKeysInVis ? visibleSet.has(f.route) : (f.route === 'books' || f.route === 'hadith' ? true : visibleSet.has(f.route))))
+    : orderedFeatures;
+
+  // Apply Admin's display limit (e.g. 3, 6, 8, 12, or 0 = All) + More/Less tile
+  const featLimit = Number(comp.homeFeatureLimit || 0);
+  const needsMoreToggle = featLimit > 0 && enabledFeatures.length > featLimit;
+  const shownFeatures = (needsMoreToggle && !state.homeFeaturesExpanded)
+    ? enabledFeatures.slice(0, featLimit)
+    : enabledFeatures;
+
+  const moreTileHtml = needsMoreToggle ? (
+    state.homeFeaturesExpanded
+      ? `<button class="feature-tile" id="btn-home-toggle-more"><div class="feature-tile-box" style="background:#EEF5F1;color:#064E3B;font-weight:700;font-size:1.1rem;">▲</div><span class="feature-tile-label">Less</span></button>`
+      : `<button class="feature-tile" id="btn-home-toggle-more"><div class="feature-tile-box" style="background:linear-gradient(135deg,#064E3B,#047857);color:#FFE999;font-weight:700;font-size:1.15rem;">+${enabledFeatures.length - featLimit}</div><span class="feature-tile-label">More</span></button>`
+  ) : '';
+  const features = shownFeatures;
 
   mainEl.innerHTML = `
     <div class="modern-home-wrap">
@@ -634,6 +662,7 @@ function renderHome() {
             <span class="feature-tile-label">${escapeHtml(f.label)}</span>
           </button>
         `).join('')}
+        ${moreTileHtml}
       </section>
 
       <!-- Daily Inspiration Card -->
@@ -664,6 +693,10 @@ function renderHome() {
 
   mainEl.querySelectorAll('[data-open]').forEach((card) => {
     card.addEventListener('click', () => navigate(card.dataset.open));
+  });
+  document.getElementById('btn-home-toggle-more')?.addEventListener('click', () => {
+    state.homeFeaturesExpanded = !state.homeFeaturesExpanded;
+    renderHome();
   });
   document.getElementById('home-prayer-card')?.addEventListener('click', () => navigate('prayer-times'));
   document.getElementById('btn-home-masajid')?.addEventListener('click', () => navigate('masajid'));
@@ -3696,25 +3729,86 @@ async function renderBookReader(bookId) {
   renderPageShell();
 }
 
-// ==================== 5C. HADITH-E-NABAWI ﷺ (FROM NEW `extra/` FOLDER) ====================
-function renderHadith() {
-  setHeader('احادیثِ نبوی ﷺ', 'Hadith-e-Nabawi ﷺ', true);
-  mainEl.innerHTML = SELECTED_HADITHS.map((h) => `
-    <article class="content-card">
-      <div class="content-card-head">
-        <div>
-          <span class="tag-pill">Hadith #${h.num}</span>
-          <div class="content-card-title-en" style="margin-top:4px;">${escapeHtml(h.title)}</div>
-        </div>
-        <div class="content-card-title-ur urdu-text">${escapeHtml(h.titleUrdu)}</div>
+// ==================== 5C. SAHIH AL-BUKHARI (100 HADITHS — SEARCHABLE + GITHUB LIVE) ====================
+async function renderHadith() {
+  setHeader('صحیح بخاری', 'Sahih al-Bukhari (100 Hadiths)', true);
+  showLoading();
+
+  let items = SELECTED_HADITHS;
+  try {
+    const doc = await fetchAppData('hadith');
+    if (doc && Array.isArray(doc.items) && doc.items.length) {
+      items = doc.items;
+    }
+  } catch {}
+
+  let searchQ = '';
+  let shownCount = 20;
+
+  const draw = () => {
+    const lq = searchQ.trim().toLowerCase();
+    const filtered = items.filter((h) =>
+      !lq ||
+      String(h.num || '').includes(lq) ||
+      (h.ref || '').toLowerCase().includes(lq) ||
+      (h.title || '').toLowerCase().includes(lq) ||
+      (h.titleUrdu || '').includes(searchQ.trim()) ||
+      (h.arabic || '').includes(searchQ.trim()) ||
+      (h.urdu || '').includes(searchQ.trim())
+    );
+    const slice = filtered.slice(0, shownCount);
+
+    mainEl.innerHTML = `
+      <div class="search-box" style="margin-bottom:0.65rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="hadith-search" value="${escapeHtml(searchQ)}" placeholder="Search Sahih Bukhari (e.g. 1, 25, یا اردو لفظ)..." />
       </div>
-      <div class="arabic-block arabic-text">${escapeHtml(h.arabic)}</div>
-      <div class="urdu-block">
-        <span class="urdu-block-label urdu-text">اردو ترجمہ (${escapeHtml(h.ref)}):</span>
-        <div class="urdu-block-text urdu-text">${escapeHtml(h.urdu)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:#5E736A;margin-bottom:0.65rem;padding:0 0.2rem;">
+        <span>Total: <strong>${filtered.length}</strong> Sahih Bukhari Hadiths</span>
+        <span class="urdu-text" style="color:#064E3B;font-weight:700;">صحیح بخاری شریف</span>
       </div>
-    </article>
-  `).join('');
+      <div id="hadith-list-wrap">
+        ${slice.map((h) => `
+          <article class="content-card">
+            <div class="content-card-head">
+              <div>
+                <span class="tag-pill">${escapeHtml(h.book || 'Sahih al-Bukhari')} #${escapeHtml(h.num)}</span>
+                ${h.title ? `<div class="content-card-title-en" style="margin-top:4px;">${escapeHtml(h.title)}</div>` : ''}
+              </div>
+              <div class="content-card-title-ur urdu-text">${escapeHtml(h.ref || `صحیح بخاری: ${h.num}`)}</div>
+            </div>
+            <div class="arabic-block arabic-text">${escapeHtml(h.arabic)}</div>
+            <div class="urdu-block">
+              <span class="urdu-block-label urdu-text">اردو ترجمہ:</span>
+              <div class="urdu-block-text urdu-text">${escapeHtml(h.urdu)}</div>
+            </div>
+          </article>
+        `).join('') || `<div class="info-notice">Koi Hadith nahi mili.</div>`}
+      </div>
+      ${filtered.length > shownCount ? `
+        <button id="btn-hadith-more" class="pin-submit-btn" style="margin-top:0.5rem;">
+          ↓ Load More Hadiths (${filtered.length - shownCount} baqi)
+        </button>
+      ` : ''}
+    `;
+
+    const sInput = document.getElementById('hadith-search');
+    if (sInput) {
+      sInput.focus();
+      sInput.setSelectionRange(sInput.value.length, sInput.value.length);
+      sInput.addEventListener('input', (e) => {
+        searchQ = e.target.value;
+        shownCount = 20;
+        draw();
+      });
+    }
+    document.getElementById('btn-hadith-more')?.addEventListener('click', () => {
+      shownCount += 25;
+      draw();
+    });
+  };
+
+  draw();
 }
 
 // ==================== 6. NAAT SHARIF (RECITERS -> NAATS -> PLAYER + LYRICS) ====================
@@ -3888,9 +3982,13 @@ function syncNativePrayerAlarms() {
   const pData = getCachedPrayerData();
   const timings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
   const placeName = hm ? hm.name : (pData.city || 'Your City');
+  const minBefore = typeof liveCompanionDoc?.notifBeforeMin === 'number' ? liveCompanionDoc.notifBeforeMin : 5;
+  const atTimeAlert = liveCompanionDoc?.notifAtTime !== false;
+
   const payload = {
     place: placeName,
-    minutesBefore: 5,
+    minutesBefore: minBefore,
+    atTimeAlert,
     prayers: [
       { name: 'Fajr', time24: timings.Fajr, time12: hm?.fajr || format12Hour(timings.Fajr) },
       { name: 'Dhuhr', time24: timings.Dhuhr, time12: hm?.zuhar || format12Hour(timings.Dhuhr) },
