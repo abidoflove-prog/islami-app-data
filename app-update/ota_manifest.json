@@ -1,5 +1,5 @@
 {
-  "version": "1.0.14",
+  "version": "1.0.15",
   "files": [
     "index.html",
     "admin.html",
@@ -15,5 +15,5 @@
     "js/admin.js",
     "extra/hadith.js"
   ],
-  "updatedAt": "2026-12-13T18:03:24.510Z"
+  "updatedAt": "2026-12-13T18:12:21.259Z"
 }
