@@ -357,8 +357,11 @@ function switchTab(tabName) {
     if (tabName === 'selected' && !docs.selected.data) loadSelected();
     if (tabName === 'durood' && !docs.durood.data) loadDurood();
     if (tabName === 'kalimat' && !docs.kalimat.data) loadKalimat();
-    if ((tabName === 'companion' || tabName === 'duas') && !docs.companion.data) loadCompanion();
-    if (tabName === 'masajid' && !docs.masajid.data) loadMasajid();
+    if ((tabName === 'companion' || tabName === 'duas' || tabName === 'layout') && !docs.companion.data) loadCompanion();
+    if (tabName === 'masajid') {
+      if (!docs.masajid.data) loadMasajid();
+      if (!docs.companion.data) loadCompanion();
+    }
     if (tabName === 'books' && !docs.books.data) loadBooks();
     if (tabName === 'hadith' && !docs.hadith.data) loadHadith();
   }
@@ -1993,6 +1996,27 @@ const ALL_HOME_FEATURES_META = [
   { key: 'hadith', label: 'Hadith ﷺ (Sahih Bukhari)' }
 ];
 
+const ALL_SIDEBAR_ITEMS_META = [
+  { key: 'home', label: '🏠 Home Dashboard' },
+  { key: 'quran', label: '📖 Quran Sharif' },
+  { key: 'quran-audio', label: '🎧 Quran MP3 Audio' },
+  { key: 'masajid', label: '🕌 Masajid Jama\'at Times' },
+  { key: 'books', label: '📚 Islamic Books' },
+  { key: 'hadith', label: '📜 Sahih Bukhari (100 Hadiths)' },
+  { key: 'naats', label: '🎵 Naat Sharif' },
+  { key: 'allah-names', label: '✨ 99 Names (Allah & Nabi ﷺ)' },
+  { key: 'durood', label: '💚 Durood-e-Pak & Fazilat' },
+  { key: 'duas', label: '🤲 Masnoon Duas' },
+  { key: 'calendar', label: '🌙 Islamic Hijri Calendar' },
+  { key: 'qibla', label: '🧭 Qibla Finder' },
+  { key: 'tasbeeh', label: '📿 Digital Tasbeeh Counter' },
+  { key: 'tool:refresh', label: '↻ Refresh Latest Data' },
+  { key: 'tool:night', label: '🌙 Quran Night Mode' },
+  { key: 'tool:share', label: '📤 Share App' },
+  { key: 'tool:settings', label: '⚙️ Settings & Updates' },
+  { key: 'tool:admin', label: '🔒 Admin Panel (PIN)' }
+];
+
 const ADMIN_PAKISTAN_CITIES = [
   'Shikarpur', 'Sukkur', 'Larkana', 'Jacobabad', 'Khairpur', 'Ghotki', 'Kandhkot',
   'Karachi', 'Hyderabad', 'Nawabshah', 'Mirpur Khas', 'Dadu', 'Thatta',
@@ -2071,12 +2095,27 @@ function renderCompanionAdmin() {
       masList.map((m) => `<option value="${escapeHtml(m.id)}" ${m.id === curMas ? 'selected' : ''}>🕌 ${escapeHtml(m.name)} (${escapeHtml(m.area || '')})</option>`).join('');
   }
 
+  const notifAzanEl = document.getElementById('comp-notif-azan');
   const notifBeforeEl = document.getElementById('comp-notif-before');
   const notifAtTimeEl = document.getElementById('comp-notif-attime');
   const featLimitEl = document.getElementById('comp-feat-limit');
+  if (notifAzanEl) notifAzanEl.value = d.notifAzan === false ? '0' : '1';
   if (notifBeforeEl) notifBeforeEl.value = String(typeof d.notifBeforeMin === 'number' ? d.notifBeforeMin : 5);
   if (notifAtTimeEl) notifAtTimeEl.value = d.notifAtTime === false ? '0' : '1';
   if (featLimitEl) featLimitEl.value = String(Number(d.homeFeatureLimit || 0));
+
+  // Left Sidebar Menu Items checkboxes
+  const defaultSbKeys = ALL_SIDEBAR_ITEMS_META.map((x) => x.key);
+  const sbSet = new Set(Array.isArray(d.sidebarItems) && d.sidebarItems.length ? d.sidebarItems : defaultSbKeys);
+  const sbChecksEl = document.getElementById('comp-sidebar-checks');
+  if (sbChecksEl) {
+    sbChecksEl.innerHTML = ALL_SIDEBAR_ITEMS_META.map((item) => `
+      <label class="check-inline" style="background:#FFFEFB;border:1px solid #E3DCCD;padding:0.45rem 0.65rem;border-radius:9px;">
+        <input type="checkbox" data-sidebar-key="${item.key}" ${sbSet.has(item.key) ? 'checked' : ''} />
+        <span>${escapeHtml(item.label)}</span>
+      </label>
+    `).join('');
+  }
 
   // Build ordered feature list
   const defaultKeys = ALL_HOME_FEATURES_META.map((f) => f.key);
@@ -2226,6 +2265,49 @@ function renderCompanionAdmin() {
 
 document.getElementById('btn-reload-companion')?.addEventListener('click', loadCompanion);
 document.getElementById('btn-reload-duas')?.addEventListener('click', loadCompanion);
+document.getElementById('btn-reload-layout')?.addEventListener('click', loadCompanion);
+
+document.getElementById('btn-save-layout-cfg')?.addEventListener('click', async (e) => {
+  if (!docs.companion.data) await loadCompanion();
+  const d = docs.companion.data;
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    d.homeFeatureLimit = Number(document.getElementById('comp-feat-limit')?.value ?? 0);
+    d.featureOrder = Array.from(document.querySelectorAll('[data-feat-key]')).map((c) => c.dataset.featKey);
+    d.visibleFeatures = Array.from(document.querySelectorAll('[data-feat-key]:checked')).map((c) => c.dataset.featKey);
+    d.homeFeaturesV2 = true;
+    d.sidebarItems = Array.from(document.querySelectorAll('[data-sidebar-key]:checked')).map((c) => c.dataset.sidebarKey);
+
+    docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, 'Update Home & Sidebar Menu Layout');
+    renderCompanionAdmin();
+    showToast('✓ Home Screen aur Sidebar Menu settings GitHub par save ho gayin!');
+  } catch (err) {
+    showToast(err.message, 4500);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('btn-save-mas-notifs')?.addEventListener('click', async (e) => {
+  if (!docs.companion.data) await loadCompanion();
+  const d = docs.companion.data;
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    d.notifAzan = document.getElementById('comp-notif-azan')?.value !== '0';
+    d.notifBeforeMin = Number(document.getElementById('comp-notif-before')?.value ?? 5);
+    d.notifAtTime = document.getElementById('comp-notif-attime')?.value !== '0';
+
+    docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, 'Update 3-Stage Namaz Notification Timings');
+    renderCompanionAdmin();
+    showToast('🔔 Azan, Pre-Jama\'at aur Exact Namaz notifications GitHub par save ho gayin!');
+  } catch (err) {
+    showToast(err.message, 4500);
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 document.getElementById('btn-save-home-cfg')?.addEventListener('click', async () => {
   if (!docs.companion.data) await loadCompanion();
