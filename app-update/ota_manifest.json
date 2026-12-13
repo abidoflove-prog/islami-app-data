@@ -1,5 +1,5 @@
 {
-  "version": "1.0.28",
+  "version": "1.0.29",
   "files": [
     "index.html",
     "admin.html",
@@ -17,5 +17,5 @@
     "data/hadith.json",
     "data/books.json"
   ],
-  "updatedAt": "2026-12-13T19:53:14.000Z"
+  "updatedAt": "2026-12-13T20:01:20.799Z"
 }
