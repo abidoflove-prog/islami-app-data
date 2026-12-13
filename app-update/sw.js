@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noor-e-islam-v87';
+const CACHE_NAME = 'noor-e-islam-v88';
 const PROTECTED_CACHES = [
   CACHE_NAME,
   'noor-offline-data-v1',
@@ -13,13 +13,13 @@ const STATIC_ASSETS = [
   './assets/icon.svg',
   './assets/hero-madinah.jpg',
   './assets/fonts/DigitalKhattIndoPak.otf',
-  './css/style.css?v=87',
-  './js/config.js?v=87',
-  './js/dataService.js?v=87',
-  './js/islamicExtras.js?v=87',
-  './js/namesData.js?v=87',
-  './js/app.js?v=87',
-  './extra/hadith.js?v=87'
+  './css/style.css?v=88',
+  './js/config.js?v=88',
+  './js/dataService.js?v=88',
+  './js/islamicExtras.js?v=88',
+  './js/namesData.js?v=88',
+  './js/app.js?v=88',
+  './extra/hadith.js?v=88'
 ];
 
 self.addEventListener('install', (event) => {
