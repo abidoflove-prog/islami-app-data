@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=76';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=77';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=76';
+} from './dataService.js?v=77';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=76';
+} from './islamicExtras.js?v=77';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=76';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=76';
+} from './namesData.js?v=77';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=77';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -250,6 +250,31 @@ function setupBottomNav() {
       state.history = [];
       navigate(route, {}, false);
     });
+  });
+
+  // Header Refresh button (force-refreshes live data & current view)
+  document.getElementById('btn-refresh-app')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.style.opacity = '0.5';
+    showToast('↻ Latest data refresh ho raha hai...');
+    try {
+      const freshComp = await fetchAppData('companion', { forceRefresh: true }).catch(() => null);
+      if (freshComp) liveCompanionDoc = freshComp;
+      await Promise.allSettled([
+        fetchAppData('masajid', { forceRefresh: true }),
+        fetchAppData('books', { forceRefresh: true }),
+        fetchAppData('hadith', { forceRefresh: true }),
+        fetchAppData('naats', { forceRefresh: true }),
+        fetchAppData('quranAudio', { forceRefresh: true })
+      ]);
+      syncNativePrayerAlarms();
+      await renderCurrentView();
+      showToast('✓ App aur latest data refresh ho gaya!');
+    } catch {
+      showToast('Internet check karein.');
+    } finally {
+      btn.style.opacity = '1';
+    }
   });
 
   // Mini-Player controls (background playback across screens)
@@ -608,10 +633,10 @@ function renderHome() {
     });
   }
 
-  // Apply Admin's show/hide filter (keep newly added books/hadith visible unless explicitly configured)
-  const hasNewKeysInVis = visibleSet && (visibleSet.has('books') || visibleSet.has('hadith') || Array.isArray(comp.featureOrder));
+  // Apply Admin's show/hide filter (keep newly added books/hadith visible unless explicitly configured via homeFeaturesV2)
+  const isV2Vis = Boolean(comp.homeFeaturesV2) || (visibleSet && (visibleSet.has('books') || visibleSet.has('hadith')));
   const enabledFeatures = visibleSet
-    ? orderedFeatures.filter((f) => (hasNewKeysInVis ? visibleSet.has(f.route) : (f.route === 'books' || f.route === 'hadith' ? true : visibleSet.has(f.route))))
+    ? orderedFeatures.filter((f) => (isV2Vis ? visibleSet.has(f.route) : (f.route === 'books' || f.route === 'hadith' ? true : visibleSet.has(f.route))))
     : orderedFeatures;
 
   // Apply Admin's display limit (e.g. 3, 6, 8, 12, or 0 = All) + More/Less tile
@@ -4040,11 +4065,26 @@ async function performAppUpdate(apkUrl, latestVer, btnEl = null) {
     window.__onOtaProgress = (pct) => {
       if (btnEl) btnEl.textContent = `⬇ Updating App... ${pct}%`;
     };
-    window.__onOtaUpdateResult = (ok, info) => {
+    window.__onOtaUpdateResult = async (ok, info) => {
       if (ok) {
         if (btnEl) btnEl.textContent = `✓ Updated to v${info || latestVer}! Reloading...`;
-        showToast(`🎉 App v${info || latestVer} par update ho gayi!`, 3500);
-        setTimeout(() => window.location.reload(), 650);
+        showToast(`🎉 App v${info || latestVer} par update ho gayi! Reload ho rahi hai...`, 3500);
+        // Clear stale Service Worker shell caches (keep offline audio & books 100% safe!) so new OTA files load immediately!
+        try {
+          if ('serviceWorker' in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.unregister().catch(() => {})));
+          }
+          if ('caches' in window) {
+            const keys = await caches.keys();
+            await Promise.all(
+              keys
+                .filter((k) => k !== 'noor-offline-audio-v1' && k !== 'noor-offline-books-v1' && k !== 'noor-offline-data-v1')
+                .map((k) => caches.delete(k))
+            );
+          }
+        } catch {}
+        setTimeout(() => window.location.reload(true), 450);
       } else {
         if (btnEl) {
           btnEl.disabled = false;
