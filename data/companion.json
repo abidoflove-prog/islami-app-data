@@ -185,8 +185,24 @@
   ],
   "defaultSchool": 1,
   "defaultMasjidId": "masjid-1797142929153",
-  "latestVersion": "1.0.3",
+  "latestVersion": "1.0.4",
   "apkDownloadUrl": "",
   "otaBaseUrl": "https://raw.githubusercontent.com/abidoflove-prog/islami-app-data/main/app-update",
-  "updateNotes": ""
+  "updateNotes": "",
+  "featureOrder": [
+    "quran",
+    "quran-audio",
+    "naats",
+    "selected-surahs",
+    "tasbeeh",
+    "qibla",
+    "allah-names",
+    "kalimat",
+    "durood",
+    "duas",
+    "calendar",
+    "prayer-times",
+    "books",
+    "hadith"
+  ]
 }
