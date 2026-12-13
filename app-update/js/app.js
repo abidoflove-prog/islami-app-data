@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=93';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=94';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=93';
+} from './dataService.js?v=94';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=93';
+} from './islamicExtras.js?v=94';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=93';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=93';
+} from './namesData.js?v=94';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=94';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -4903,7 +4903,8 @@ function escapeHtml(str) {
 }
 
 // ==================== LIVE AZAN & FOREGROUND PRAYER ALERT WATCHER ====================
-const AZAN_AUDIO_URL = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
+const AZAN_LOCAL_URL = './assets/azan.mp3';
+const AZAN_FALLBACK_URL = 'https://www.islamcan.com/audio/adhan/azan1.mp3';
 let azanAudioEl = null;
 
 function stopAzanAudio() {
@@ -4921,11 +4922,17 @@ function triggerPrayerNotificationWithAzan(title, body, playAzan = true) {
     try { new Notification(title, { body, icon: './assets/icon.svg' }); } catch {}
   }
 
-  // 2. Play Azan Audio (when Azan / Exact Namaz time hits)
+  // 2. Play Azan Audio (instant local offline MP3 with online fallback!)
   if (playAzan) {
     try {
       stopAzanAudio();
-      azanAudioEl = new Audio(AZAN_AUDIO_URL);
+      azanAudioEl = new Audio(AZAN_LOCAL_URL);
+      azanAudioEl.onerror = () => {
+        if (azanAudioEl && azanAudioEl.src !== AZAN_FALLBACK_URL) {
+          azanAudioEl.src = AZAN_FALLBACK_URL;
+          azanAudioEl.play().catch(() => {});
+        }
+      };
       azanAudioEl.play().catch(() => {});
     } catch {}
   }
