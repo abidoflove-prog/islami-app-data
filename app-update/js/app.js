@@ -1,4 +1,4 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=80';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=81';
 import {
   fetchAppData,
   prefetchAllCoreDataOffline,
@@ -8,7 +8,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=80';
+} from './dataService.js?v=81';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +29,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=80';
+} from './islamicExtras.js?v=81';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=80';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=80';
+} from './namesData.js?v=81';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=81';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -338,6 +338,118 @@ function setupBottomNav() {
     adminPinModal.classList.remove('hidden');
     setTimeout(() => adminPinInput.focus(), 100);
   });
+
+  // Notification Bell Icon & Alert Center (App Updates + Next Namaz / Masjid Alerts)
+  const notifModal = document.getElementById('notif-center-modal');
+  const notifBody = document.getElementById('notif-center-body');
+  const bellBadge = document.getElementById('notif-bell-badge');
+
+  const updateBellBadge = () => {
+    if (!bellBadge) return;
+    const curVer = getInstalledAppVersion();
+    const latVer = String(liveCompanionDoc?.latestVersion || curVer).replace(/^v/i, '');
+    const hasUpd = compareAppVersions(latVer, curVer) > 0;
+    const hm = getHomeMasjid() || adminDefaultMasjidObj;
+    const pData = getCachedPrayerData();
+    const nextInfo = getNextPrayerInfo(hm ? getMasjidTimingsAs24h(hm) : pData.timings);
+    const soonNamaz = nextInfo && nextInfo.remainingSec <= 1800; // within 30 min
+    const count = (hasUpd ? 1 : 0) + (soonNamaz ? 1 : 0);
+    if (count > 0) {
+      bellBadge.textContent = String(count);
+      bellBadge.classList.remove('hidden');
+    } else {
+      bellBadge.classList.add('hidden');
+    }
+  };
+  window.__updateBellBadge = updateBellBadge;
+
+  const openNotifCenter = async () => {
+    if (!notifModal || !notifBody) return;
+    if (!liveCompanionDoc && navigator.onLine) {
+      await ensureCompanionDoc();
+    }
+    updateBellBadge();
+    const curVer = getInstalledAppVersion();
+    const latVer = String(liveCompanionDoc?.latestVersion || curVer).replace(/^v/i, '');
+    const hasUpd = compareAppVersions(latVer, curVer) > 0;
+    const apkUrl = (liveCompanionDoc?.apkDownloadUrl || '').trim();
+    const notes = (liveCompanionDoc?.updateNotes || '').trim();
+
+    const hm = getHomeMasjid() || adminDefaultMasjidObj;
+    const pData = getCachedPrayerData();
+    const activeTimings = hm ? getMasjidTimingsAs24h(hm) : pData.timings;
+    const nextInfo = getNextPrayerInfo(activeTimings);
+    const placeName = hm ? hm.name : (pData.city || 'Your City');
+    const notifOn = isPrayerNotifEnabled();
+    const azanOn = liveCompanionDoc?.notifAzan !== false;
+    const minPre = typeof liveCompanionDoc?.notifBeforeMin === 'number' ? liveCompanionDoc.notifBeforeMin : 5;
+    const atTimeOn = liveCompanionDoc?.notifAtTime !== false;
+
+    notifBody.innerHTML = `
+      ${hasUpd ? `
+        <div class="notif-item-card urgent">
+          <div class="notif-item-title">
+            <span>🔴 New App Update Available</span>
+            <span>v${escapeHtml(latVer)}</span>
+          </div>
+          <div class="notif-item-desc">${escapeHtml(notes || 'Naye features aur improvements ke liye abhi update karein.')}</div>
+          <button id="bell-btn-update-now" class="pin-submit-btn" style="margin-top:0.55rem;background:linear-gradient(135deg,#DC2626,#B91C1C);color:#FFF;">
+            ⬇ Update Now (v${escapeHtml(latVer)})
+          </button>
+        </div>
+      ` : `
+        <div class="notif-item-card" style="background:#ECFDF5;border-color:#10B981;">
+          <div class="notif-item-title" style="color:#065F46;">
+            <span>✓ App Latest Version par hai</span>
+            <span>v${escapeHtml(curVer)}</span>
+          </div>
+          <div class="notif-item-desc" style="color:#047857;">Koi pending update nahi hai.</div>
+        </div>
+      `}
+
+      <div class="notif-item-card">
+        <div class="notif-item-title">
+          <span>🕌 Next Namaz Alert — ${escapeHtml(nextInfo.name)}</span>
+          <span class="tag-pill">${escapeHtml(nextInfo.time12)}</span>
+        </div>
+        <div class="notif-item-desc">
+          <strong>${escapeHtml(placeName)}</strong> • Baqi waqt: <strong>${formatCountdownHMS(nextInfo.remainingSec)}</strong><br/>
+          Alerts (${notifOn ? 'ON ✓' : 'OFF'}):
+          ${azanOn ? 'Azan ✓' : 'Azan ✕'} •
+          ${minPre > 0 ? `${minPre}m Pehle ✓` : 'Pre-Alert ✕'} •
+          ${atTimeOn ? 'Start Time ✓' : 'Start ✕'}
+        </div>
+        <div style="display:flex;gap:0.45rem;margin-top:0.55rem;">
+          <button id="bell-btn-prayer" class="tool-btn active" style="flex:1;padding:0.45rem;">🕌 Prayer Times</button>
+          <button id="bell-btn-settings" class="tool-btn" style="flex:1;padding:0.45rem;">⚙️ Settings</button>
+        </div>
+      </div>
+    `;
+
+    notifModal.classList.remove('hidden');
+
+    document.getElementById('bell-btn-update-now')?.addEventListener('click', (e) => {
+      performAppUpdate(apkUrl, latVer, e.currentTarget);
+    });
+    document.getElementById('bell-btn-prayer')?.addEventListener('click', () => {
+      notifModal.classList.add('hidden');
+      navigate('prayer-times');
+    });
+    document.getElementById('bell-btn-settings')?.addEventListener('click', () => {
+      notifModal.classList.add('hidden');
+      navigate('settings');
+    });
+  };
+
+  document.getElementById('btn-notif-bell')?.addEventListener('click', openNotifCenter);
+  document.getElementById('btn-close-notif-center')?.addEventListener('click', () => notifModal?.classList.add('hidden'));
+  notifModal?.addEventListener('click', (e) => {
+    if (e.target === notifModal) notifModal.classList.add('hidden');
+  });
+
+  // Check bell badge on startup and every minute
+  setTimeout(updateBellBadge, 1800);
+  setInterval(updateBellBadge, 60000);
 
   // Header Refresh button (force-refreshes live data & current view)
   document.getElementById('btn-refresh-app')?.addEventListener('click', async (e) => {
@@ -3884,18 +3996,18 @@ async function renderHadith() {
     const slice = filtered.slice(0, shownCount);
 
     mainEl.innerHTML = `
-      <div class="segmented-tabs" style="margin-bottom:0.65rem;">
-        <button class="tab-btn ${langMode === 'both' ? 'active' : ''}" data-had-lang="both">
-          <span>Arabic + Urdu</span>
-          <span class="urdu-sub">عربی + اردو</span>
+      <div class="segmented-tabs" style="grid-template-columns:repeat(3,1fr);margin-bottom:0.65rem;gap:0.3rem;">
+        <button class="tab-btn ${langMode === 'both' ? 'active' : ''}" data-had-lang="both" style="padding:0.45rem 0.25rem;">
+          <span style="font-size:0.75rem;">Arabic + Urdu</span>
+          <span class="urdu-sub" style="font-size:0.74rem;">عربی + اردو</span>
         </button>
-        <button class="tab-btn ${langMode === 'arabic' ? 'active' : ''}" data-had-lang="arabic">
-          <span>Arabic Only</span>
-          <span class="urdu-sub">صرف عربی</span>
+        <button class="tab-btn ${langMode === 'arabic' ? 'active' : ''}" data-had-lang="arabic" style="padding:0.45rem 0.25rem;">
+          <span style="font-size:0.75rem;">Arabic Only</span>
+          <span class="urdu-sub" style="font-size:0.74rem;">صرف عربی</span>
         </button>
-        <button class="tab-btn ${langMode === 'urdu' ? 'active' : ''}" data-had-lang="urdu">
-          <span>Urdu Only</span>
-          <span class="urdu-sub">صرف اردو</span>
+        <button class="tab-btn ${langMode === 'urdu' ? 'active' : ''}" data-had-lang="urdu" style="padding:0.45rem 0.25rem;">
+          <span style="font-size:0.75rem;">Urdu Only</span>
+          <span class="urdu-sub" style="font-size:0.74rem;">صرف اردو</span>
         </button>
       </div>
 
@@ -3910,12 +4022,9 @@ async function renderHadith() {
       <div id="hadith-list-wrap">
         ${slice.map((h) => `
           <article class="content-card">
-            <div class="content-card-head">
-              <div>
-                <span class="tag-pill">${escapeHtml(h.book || 'Sahih al-Bukhari')} #${escapeHtml(h.num)}</span>
-                ${h.title ? `<div class="content-card-title-en" style="margin-top:4px;">${escapeHtml(h.title)}</div>` : ''}
-              </div>
-              <div class="content-card-title-ur urdu-text">${escapeHtml(h.ref || `صحیح بخاری: ${h.num}`)}</div>
+            <div class="content-card-head" style="align-items:center;">
+              <span class="tag-pill" style="white-space:nowrap;">Sahih Bukhari #${escapeHtml(h.num)}</span>
+              <div class="content-card-title-ur urdu-text" style="white-space:nowrap;font-size:0.95rem;">${escapeHtml(h.ref || `صحیح بخاری: ${h.num}`)}</div>
             </div>
             ${langMode !== 'urdu' ? `<div class="arabic-block arabic-text">${escapeHtml(h.arabic)}</div>` : ''}
             ${langMode !== 'arabic' ? `
