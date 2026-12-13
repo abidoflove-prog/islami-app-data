@@ -2082,6 +2082,13 @@ function renderCompanionAdmin() {
   if (heroUrlInput) heroUrlInput.value = d.heroPhotoUrl || '';
   if (heroPrev) heroPrev.src = d.heroPhotoUrl || './assets/hero-madinah.jpg';
 
+  const annPrev = document.getElementById('ann-active-preview');
+  if (annPrev) {
+    annPrev.innerHTML = d.latestAnnouncement?.body
+      ? `<strong>Active Message:</strong> ${escapeHtml(d.latestAnnouncement.title || '')} — ${escapeHtml(d.latestAnnouncement.body)}`
+      : 'Abhi koi broadcast message active nahi hai.';
+  }
+
   const latestVerEl = document.getElementById('comp-latest-ver');
   const apkUrlEl = document.getElementById('comp-apk-url');
   const notesEl = document.getElementById('comp-update-notes');
@@ -2266,6 +2273,45 @@ function renderCompanionAdmin() {
 document.getElementById('btn-reload-companion')?.addEventListener('click', loadCompanion);
 document.getElementById('btn-reload-duas')?.addEventListener('click', loadCompanion);
 document.getElementById('btn-reload-layout')?.addEventListener('click', loadCompanion);
+
+document.getElementById('btn-send-admin-notif')?.addEventListener('click', async (e) => {
+  if (!docs.companion.data) await loadCompanion();
+  const title = (document.getElementById('ann-title')?.value || '').trim() || '🕌 Noor-e-Islam Alert';
+  const body = (document.getElementById('ann-body')?.value || '').trim();
+  if (!body) return showToast('Notification ka message likhein!');
+
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  try {
+    docs.companion.data.latestAnnouncement = {
+      id: String(Date.now()),
+      title,
+      body,
+      sentAt: new Date().toLocaleString()
+    };
+    docs.companion.sha = await ghPutJson('data/companion.json', docs.companion.data, docs.companion.sha, `Send Notification: ${title}`);
+    document.getElementById('ann-title').value = '';
+    document.getElementById('ann-body').value = '';
+    renderCompanionAdmin();
+    showToast('📢 Notification send ho gayi! Sab mobiles par foran aa jayegi!', 4500);
+  } catch (err) {
+    showToast(err.message, 4500);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('btn-clear-admin-notif')?.addEventListener('click', async () => {
+  if (!docs.companion.data) await loadCompanion();
+  docs.companion.data.latestAnnouncement = null;
+  try {
+    docs.companion.sha = await ghPutJson('data/companion.json', docs.companion.data, docs.companion.sha, 'Clear Notification');
+    renderCompanionAdmin();
+    showToast('Active notification clear ho gayi.');
+  } catch (err) {
+    showToast(err.message, 4500);
+  }
+});
 
 document.getElementById('btn-save-layout-cfg')?.addEventListener('click', async (e) => {
   if (!docs.companion.data) await loadCompanion();
