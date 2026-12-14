@@ -22,7 +22,7 @@
 export const APP_CONFIG = {
   appName: 'Noor-e-Islam',
   appNameUrdu: 'نورِ اسلام',
-  appVersion: '1.0.37',
+  appVersion: '1.0.38',
 
   // 'local'  => testing ke liye local ./data/ folder use karega
   // 'github' => aapke GitHub repository se live JSON load karega
