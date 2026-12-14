@@ -1,6 +1,7 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=95';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=99';
 import {
   fetchAppData,
+  patchMasajidMemoryDoc,
   prefetchAllCoreDataOffline,
   isAudioSavedOffline,
   getSavedAudioUrlSet,
@@ -8,7 +9,7 @@ import {
   saveAudioOffline,
   getOfflineSummary,
   clearOfflineAudioCache
-} from './dataService.js?v=95';
+} from './dataService.js?v=99';
 import {
   TASBEEH_AZKAR,
   DAILY_INSPIRATIONS,
@@ -29,15 +30,15 @@ import {
   getEffectiveHijriOffset,
   setUserHijriOffset,
   getTodayHijriDate
-} from './islamicExtras.js?v=95';
+} from './islamicExtras.js?v=99';
 import {
   getAllahNameFawaid,
   PROPHET_NAMES_99,
   formatYaAllahName,
   formatYaProphetName,
   buildProphetNameFazilat
-} from './namesData.js?v=95';
-import { SELECTED_HADITHS } from '../extra/hadith.js?v=95';
+} from './namesData.js?v=99';
+import { SELECTED_HADITHS } from '../extra/hadith.js?v=99';
 
 const QURAN_FONTS = [
   { id: 'DigitalKhatt', label: 'Digital Khatt', css: "'DigitalKhattIndoPak', 'Scheherazade New', serif" },
@@ -351,21 +352,83 @@ function setupBottomNav() {
     try { return localStorage.getItem('noor_seen_ntfy_id_v1') || ''; } catch { return ''; }
   };
 
+  const applyRealtimeMasajidSync = (rawPayload, msgTimeSec, isRealtime) => {
+    let payload = null;
+    try { payload = JSON.parse(rawPayload); } catch {}
+    const payloadTs = Number(payload?.ts || (msgTimeSec ? msgTimeSec * 1000 : 0) || 0);
+    let lastTs = 0;
+    try { lastTs = Number(localStorage.getItem('noor_last_masjid_sync_ts') || 0); } catch {}
+    if (!isRealtime && (!payloadTs || payloadTs <= lastTs)) return;
+    if (payloadTs > lastTs) {
+      try { localStorage.setItem('noor_last_masjid_sync_ts', String(payloadTs)); } catch {}
+    }
+
+    if (payload?.type === 'masajid_entry' && payload.entry) {
+      const entry = payload.entry;
+      patchMasajidMemoryDoc(entry, payloadTs || Date.now(), false);
+      const saved = getHomeMasjid();
+      if (saved && (saved.id === entry.id || (saved.name && entry.name && saved.name === entry.name))) {
+        try { localStorage.setItem(HOME_MASJID_KEY, JSON.stringify(entry)); } catch {}
+      }
+      if (adminDefaultMasjidObj && (adminDefaultMasjidObj.id === entry.id || (adminDefaultMasjidObj.name && adminDefaultMasjidObj.name === entry.name))) {
+        adminDefaultMasjidObj = entry;
+      } else if (liveCompanionDoc?.defaultMasjidId === entry.id) {
+        adminDefaultMasjidObj = entry;
+      }
+      syncNativePrayerAlarms();
+      if (state.currentView.name === 'home' || state.currentView.name === 'prayer-times' || state.currentView.name === 'masajid') {
+        renderCurrentView();
+      }
+      return;
+    }
+
+    if (payload?.type === 'masajid_delete' && payload.id) {
+      patchMasajidMemoryDoc(payload.id, payloadTs || Date.now(), true);
+      syncNativePrayerAlarms();
+      if (state.currentView.name === 'home' || state.currentView.name === 'prayer-times' || state.currentView.name === 'masajid') {
+        renderCurrentView();
+      }
+      return;
+    }
+
+    if (payload?.type === 'companion_sync') {
+      if (!liveCompanionDoc) liveCompanionDoc = {};
+      if (typeof payload.notifAzan === 'boolean') liveCompanionDoc.notifAzan = payload.notifAzan;
+      if (typeof payload.notifBeforeMin === 'number') liveCompanionDoc.notifBeforeMin = payload.notifBeforeMin;
+      if (typeof payload.notifAtTime === 'boolean') liveCompanionDoc.notifAtTime = payload.notifAtTime;
+      if (typeof payload.defaultMasjidId === 'string') {
+        liveCompanionDoc.defaultMasjidId = payload.defaultMasjidId;
+        fetchAppData('masajid').then((mDoc) => {
+          syncHomeMasjidFromDoc(mDoc);
+          syncNativePrayerAlarms();
+          if (state.currentView.name === 'home' || state.currentView.name === 'prayer-times' || state.currentView.name === 'masajid') {
+            renderCurrentView();
+          }
+        }).catch(() => {});
+      } else {
+        syncNativePrayerAlarms();
+      }
+      return;
+    }
+
+    if (isRealtime) {
+      fetchAppData('masajid', { forceRefresh: true, bypassThrottle: true }).then((freshMas) => {
+        if (freshMas) {
+          syncHomeMasjidFromDoc(freshMas);
+          syncNativePrayerAlarms();
+          if (state.currentView.name === 'home' || state.currentView.name === 'prayer-times' || state.currentView.name === 'masajid') {
+            renderCurrentView();
+          }
+        }
+      }).catch(() => {});
+    }
+  };
+
   const ingestNtfyMessage = (msg, isRealtime = false) => {
     if (!msg || msg.event !== 'message' || !msg.message) return;
     // Silent 1-second Masjid/Azan time sync signal (never clutters user's bell inbox!)
     if (Array.isArray(msg.tags) && msg.tags.includes('sync_masajid')) {
-      if (isRealtime) {
-        fetchAppData('masajid', { forceRefresh: true }).then((freshMas) => {
-          if (freshMas) {
-            syncHomeMasjidFromDoc(freshMas);
-            syncNativePrayerAlarms();
-            if (currentView === 'home' || currentView === 'prayers' || currentView === 'masajid') {
-              renderCurrentView();
-            }
-          }
-        }).catch(() => {});
-      }
+      applyRealtimeMasajidSync(msg.message, msg.time, isRealtime);
       return;
     }
     if (liveNtfyMessages.some((m) => m.id === msg.id)) return;
@@ -599,6 +662,7 @@ function setupBottomNav() {
   const checkLiveUpdateForBell = async () => {
     if (navigator.onLine) {
       try {
+        await pollNtfyOnce();
         const freshComp = await fetchAppData('companion', { forceRefresh: true });
         if (freshComp && typeof freshComp === 'object') {
           liveCompanionDoc = freshComp;
@@ -621,7 +685,9 @@ function setupBottomNav() {
         const freshMas = await fetchAppData('masajid', { forceRefresh: true }).catch(() => null);
         if (freshMas) {
           syncHomeMasjidFromDoc(freshMas);
-          if (state.currentView.name === 'home') renderHome();
+          if (state.currentView.name === 'home' || state.currentView.name === 'prayer-times' || state.currentView.name === 'masajid') {
+            renderCurrentView();
+          }
         }
         syncNativePrayerAlarms();
       } catch {}
@@ -642,9 +708,10 @@ function setupBottomNav() {
     btn.style.opacity = '0.5';
     showToast('↻ Latest data refresh ho raha hai...');
     try {
+      await pollNtfyOnce();
       const [freshComp, freshMas] = await Promise.all([
-        fetchAppData('companion', { forceRefresh: true }).catch(() => null),
-        fetchAppData('masajid', { forceRefresh: true }).catch(() => null)
+        fetchAppData('companion', { forceRefresh: true, bypassThrottle: true }).catch(() => null),
+        fetchAppData('masajid', { forceRefresh: true, bypassThrottle: true }).catch(() => null)
       ]);
       if (freshComp) liveCompanionDoc = freshComp;
       if (freshMas) syncHomeMasjidFromDoc(freshMas);
