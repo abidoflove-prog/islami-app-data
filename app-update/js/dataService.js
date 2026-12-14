@@ -1,10 +1,56 @@
-import { APP_CONFIG, getDataBaseUrl } from './config.js?v=95';
+import { APP_CONFIG, getDataBaseUrl } from './config.js?v=99';
 
 const memoryCache = new Map();
 const revalidatingKeys = new Set();
+const lastUnauthApiFetchMs = new Map();
+const UNAUTH_API_COOLDOWN_MS = 240000; // 4 min cooldown when no token so mobile NEVER hits GitHub 60/hr IP rate limit!
 export const DATA_CACHE_NAME = 'noor-offline-data-v1';
 export const AUDIO_CACHE_NAME = 'noor-offline-audio-v1';
 const AUDIO_SIZES_KEY = 'noor_audio_sizes_v1';
+
+export function getMasajidOverlayMap() {
+  try {
+    return JSON.parse(localStorage.getItem('noor_masajid_sync_overlay_v1') || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export function saveMasajidOverlayEntry(entry, ts = Date.now(), deleted = false) {
+  if (!entry && !deleted) return;
+  try {
+    const map = getMasajidOverlayMap();
+    const id = String(typeof entry === 'string' ? entry : (entry?.id || '')).trim();
+    if (!id) return;
+    const prevTs = Number(map[id]?.ts || 0);
+    if (ts >= prevTs) {
+      map[id] = deleted ? { deleted: true, ts } : { entry, ts };
+      localStorage.setItem('noor_masajid_sync_overlay_v1', JSON.stringify(map));
+    }
+  } catch {}
+}
+
+function applyMasajidOverlay(doc) {
+  if (!doc || typeof doc !== 'object') return doc;
+  const map = getMasajidOverlayMap();
+  const keys = Object.keys(map);
+  if (!keys.length) return doc;
+  const list = Array.isArray(doc.masajid) ? [...doc.masajid] : [];
+  for (const id of keys) {
+    const ov = map[id];
+    if (!ov || !ov.ts) continue;
+    // Expire overlay after 30 minutes (by then GitHub raw CDN cache has updated!)
+    if (Date.now() - Number(ov.ts) > 1800000) continue;
+    const idx = list.findIndex((x) => x.id === id || (ov.entry?.name && x.name === ov.entry.name));
+    if (ov.deleted) {
+      if (idx >= 0) list.splice(idx, 1);
+    } else if (ov.entry) {
+      if (idx >= 0) list[idx] = { ...list[idx], ...ov.entry };
+      else list.push(ov.entry);
+    }
+  }
+  return { ...doc, masajid: list };
+}
 
 function buildZeroDelayGitHubApiUrl(fileName) {
   const m = APP_CONFIG.GITHUB_RAW_BASE_URL.match(
@@ -51,16 +97,22 @@ function recordAudioSize(url, bytes) {
   } catch {}
 }
 
-async function fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic) {
+async function fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic, bypassApiThrottle = false) {
   let response = null;
   if (APP_CONFIG.DATA_SOURCE === 'github' && !isLargeStatic) {
     const apiUrl = buildZeroDelayGitHubApiUrl(fileName);
     if (apiUrl) {
-      const headers = { Accept: 'application/vnd.github.v3.raw' };
       const tok = getOptionalAdminToken();
-      if (tok) headers.Authorization = `token ${tok}`;
-      const apiRes = await fetch(apiUrl, { headers, cache: 'no-store' });
-      if (apiRes.ok) response = apiRes;
+      const lastMs = lastUnauthApiFetchMs.get(key) || 0;
+      if (tok || bypassApiThrottle || (Date.now() - lastMs) >= UNAUTH_API_COOLDOWN_MS) {
+        try {
+          if (!tok) lastUnauthApiFetchMs.set(key, Date.now());
+          const headers = { Accept: 'application/vnd.github.v3.raw' };
+          if (tok) headers.Authorization = `token ${tok}`;
+          const apiRes = await fetch(apiUrl, { headers, cache: 'no-store' });
+          if (apiRes.ok) response = apiRes;
+        } catch {}
+      }
     }
   }
 
@@ -73,7 +125,10 @@ async function fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic) {
   }
 
   const cloneForCache = response.clone();
-  const data = await response.json();
+  let data = await response.json();
+  if (key === 'masajid') {
+    data = applyMasajidOverlay(data);
+  }
   memoryCache.set(key, data);
 
   if ('caches' in window) {
@@ -99,7 +154,7 @@ function silentBackgroundRevalidate(key, fileName, cleanUrl, isLargeStatic) {
  * 2. If in persistent Cache Storage -> returns in ~5ms! (Silently updates from GitHub in background)
  * 3. Only hits network synchronously on the very first visit when cache is empty!
  */
-export async function fetchAppData(key, { forceRefresh = false } = {}) {
+export async function fetchAppData(key, { forceRefresh = false, bypassThrottle = false } = {}) {
   const fileName = APP_CONFIG.FILES[key];
   if (!fileName) throw new Error(`Unknown data key: ${key}`);
 
@@ -110,16 +165,20 @@ export async function fetchAppData(key, { forceRefresh = false } = {}) {
   // Force network refresh (e.g. Check for Updates)
   if (forceRefresh) {
     try {
-      return await fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic);
+      return await fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic, bypassThrottle);
     } catch {
-      if (memoryCache.has(key)) return memoryCache.get(key);
+      if (memoryCache.has(key)) {
+        const cached = memoryCache.get(key);
+        return key === 'masajid' ? applyMasajidOverlay(cached) : cached;
+      }
     }
   }
 
   // 1. Instant memory hit (0ms)
   if (memoryCache.has(key)) {
     if (!isLargeStatic) silentBackgroundRevalidate(key, fileName, cleanUrl, false);
-    return memoryCache.get(key);
+    const cached = memoryCache.get(key);
+    return key === 'masajid' ? applyMasajidOverlay(cached) : cached;
   }
 
   // 2. Instant persistent offline Cache Storage hit (~5ms even after reopening app!)
@@ -128,7 +187,8 @@ export async function fetchAppData(key, { forceRefresh = false } = {}) {
       const cache = await caches.open(DATA_CACHE_NAME);
       const cachedRes = await cache.match(cleanUrl);
       if (cachedRes) {
-        const data = await cachedRes.json();
+        let data = await cachedRes.json();
+        if (key === 'masajid') data = applyMasajidOverlay(data);
         memoryCache.set(key, data);
         if (!isLargeStatic) silentBackgroundRevalidate(key, fileName, cleanUrl, false);
         return data;
@@ -138,10 +198,23 @@ export async function fetchAppData(key, { forceRefresh = false } = {}) {
 
   // 3. First-time load (not cached yet) -> fetch from network and save permanently
   try {
-    return await fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic);
+    return await fetchFromNetworkAndSave(key, fileName, cleanUrl, isLargeStatic, bypassThrottle);
   } catch {
     throw new Error(`Offline hain aur "${fileName}" abhi save nahi hua. Ek baar internet par khol lein.`);
   }
+}
+
+export function patchMasajidMemoryDoc(entry, ts = Date.now(), deleted = false) {
+  saveMasajidOverlayEntry(entry, ts, deleted);
+  if (memoryCache.has('masajid')) {
+    const doc = memoryCache.get('masajid');
+    if (doc && typeof doc === 'object') {
+      const patched = applyMasajidOverlay(doc);
+      memoryCache.set('masajid', patched);
+      return patched;
+    }
+  }
+  return null;
 }
 
 /**
