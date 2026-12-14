@@ -657,6 +657,188 @@ body {
   color: #022C22;
 }
 
+/* ==================== NAAT KHAWAN TABS (PROFESSIONAL GRID) ==================== */
+.naat-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.28);
+}
+
+.naat-header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.naat-reciter-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.55rem;
+  background: var(--emerald-50);
+  border: 1px solid rgba(6, 78, 59, 0.14);
+  border-radius: 14px;
+  padding: 0.6rem;
+}
+
+.naat-reciter-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.62rem 0.8rem;
+  border-radius: 11px;
+  border: 1.2px solid rgba(6, 78, 59, 0.12);
+  background: #FFFFFF;
+  color: var(--emerald-900);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  box-shadow: 0 2px 5px rgba(4, 58, 44, 0.05);
+}
+
+.naat-reciter-tab:hover {
+  border-color: var(--gold-400);
+  background: #FFFDF7;
+  transform: translateY(-1px);
+}
+
+.naat-reciter-tab.active {
+  background: linear-gradient(135deg, var(--emerald-800), var(--emerald-900));
+  color: #FFFFFF;
+  border-color: var(--gold-400);
+  box-shadow: 0 5px 14px rgba(6, 78, 59, 0.24);
+}
+
+.naat-tab-main {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.naat-tab-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--emerald-50);
+  font-size: 0.88rem;
+}
+
+.naat-reciter-tab.active .naat-tab-icon {
+  background: rgba(212, 175, 55, 0.22);
+}
+
+.naat-tab-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.naat-tab-en {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.naat-tab-ur {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+}
+
+.naat-reciter-tab.active .naat-tab-en {
+  color: var(--gold-200);
+}
+
+.naat-reciter-tab.active .naat-tab-ur {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.naat-reciter-tab .qa-tab-count {
+  flex-shrink: 0;
+  background: rgba(6, 78, 59, 0.1);
+  color: var(--emerald-900);
+  font-weight: 700;
+}
+
+.naat-reciter-tab.active .qa-tab-count {
+  background: rgba(212, 175, 55, 0.3);
+  color: #FFE999;
+}
+
+.naat-all-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 10px;
+  border: 1.4px solid var(--border);
+  background: #FFFFFF;
+  color: var(--emerald-900);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.naat-all-pill.active {
+  background: linear-gradient(135deg, var(--emerald-800), var(--emerald-900));
+  color: var(--gold-200);
+  border-color: var(--gold-400);
+}
+
+.naat-search-input {
+  width: 240px;
+  max-width: 100%;
+  padding: 0.48rem 0.85rem;
+  border-radius: 10px;
+  border: 1.4px solid #D5CEC0;
+  background: #FFFEFC;
+  font-family: inherit;
+  font-size: 0.82rem;
+  color: var(--text);
+  outline: none;
+}
+
+.naat-search-input:focus {
+  border-color: var(--emerald-700);
+  box-shadow: 0 0 0 3px rgba(6, 78, 59, 0.1);
+}
+
+.lang-pill-select {
+  padding: 0.28rem 0.55rem;
+  border-radius: 8px;
+  border: 1.4px solid var(--gold-400);
+  background: #FFFDF7;
+  color: var(--emerald-900);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 @media (max-width: 760px) {
   .admin-layout { grid-template-columns: 1fr; }
   .admin-sidebar {
@@ -695,5 +877,32 @@ body {
   }
   .qa-admin-tabs {
     grid-template-columns: 1fr;
+  }
+  .naat-header-tools {
+    width: 100%;
+  }
+  .naat-search-input {
+    flex: 1;
+    width: auto;
+    min-width: 120px;
+  }
+  .naat-reciter-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    padding: 0.45rem;
+  }
+  .naat-reciter-tab {
+    padding: 0.5rem 0.55rem;
+  }
+  .naat-tab-icon {
+    width: 24px;
+    height: 24px;
+    font-size: 0.78rem;
+  }
+  .naat-tab-en {
+    font-size: 0.72rem;
+  }
+  .naat-tab-ur {
+    font-size: 0.66rem;
   }
 }
