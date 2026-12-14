@@ -2276,13 +2276,15 @@ document.getElementById('btn-reload-layout')?.addEventListener('click', loadComp
 
 const NTFY_TOPIC_URL = 'https://ntfy.sh/noor_e_islam_abidoflove_2026';
 
-async function sendInstantNtfyPush(title, message) {
+async function sendInstantNtfyPush(title, message, tags = '') {
   try {
+    const headers = {
+      Title: String(title || 'Noor-e-Islam').replace(/[^\x20-\x7E]/g, '').trim() || 'Noor-e-Islam Alert'
+    };
+    if (tags) headers.Tags = tags;
     await fetch(NTFY_TOPIC_URL, {
       method: 'POST',
-      headers: {
-        Title: String(title || 'Noor-e-Islam').replace(/[^\x20-\x7E]/g, '').trim() || 'Noor-e-Islam Alert'
-      },
+      headers,
       body: String(message || '')
     });
   } catch {}
@@ -2683,6 +2685,23 @@ document.getElementById('btn-save-mas-city')?.addEventListener('click', async ()
   } catch (err) { showToast(err.message, 4500); }
 });
 
+function normalizeMasjidTimeInput(raw, defaultPeriod = 'PM') {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  const m = s.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+  if (!m) return s;
+  const h = Number(m[1]);
+  const min = m[2];
+  if (h > 23 || Number(min) > 59) return s;
+  if (m[3]) {
+    const hh = String(h === 0 ? 12 : (h > 12 ? h - 12 : h)).padStart(2, '0');
+    return `${hh}:${min} ${m[3].toUpperCase()}`;
+  }
+  if (h >= 13 && h <= 23) return `${String(h - 12).padStart(2, '0')}:${min} PM`;
+  if (h === 0) return `12:${min} AM`;
+  return `${String(h).padStart(2, '0')}:${min} ${defaultPeriod}`;
+}
+
 document.getElementById('btn-save-masjid')?.addEventListener('click', async () => {
   if (!docs.masajid.data) await loadMasajid();
   const editId = document.getElementById('mas-edit-id').value.trim();
@@ -2691,17 +2710,17 @@ document.getElementById('btn-save-masjid')?.addEventListener('click', async () =
   const mapUrl = document.getElementById('mas-map').value.trim();
   const photoFile = document.getElementById('mas-photo-file')?.files?.[0] || null;
   let photoUrl = document.getElementById('mas-photo-url').value.trim();
-  const fajr = document.getElementById('mas-fajr').value.trim();
-  const zuhar = document.getElementById('mas-zuhar').value.trim();
-  const asr = document.getElementById('mas-asr').value.trim();
-  const maghrib = document.getElementById('mas-maghrib').value.trim();
-  const isha = document.getElementById('mas-isha').value.trim();
-  const jummah = document.getElementById('mas-jummah').value.trim();
-  const azanFajr = document.getElementById('mas-azan-fajr')?.value.trim() || '';
-  const azanZuhar = document.getElementById('mas-azan-zuhar')?.value.trim() || '';
-  const azanAsr = document.getElementById('mas-azan-asr')?.value.trim() || '';
-  const azanMaghrib = document.getElementById('mas-azan-maghrib')?.value.trim() || '';
-  const azanIsha = document.getElementById('mas-azan-isha')?.value.trim() || '';
+  const fajr = normalizeMasjidTimeInput(document.getElementById('mas-fajr').value, 'AM');
+  const zuhar = normalizeMasjidTimeInput(document.getElementById('mas-zuhar').value, 'PM');
+  const asr = normalizeMasjidTimeInput(document.getElementById('mas-asr').value, 'PM');
+  const maghrib = normalizeMasjidTimeInput(document.getElementById('mas-maghrib').value, 'PM');
+  const isha = normalizeMasjidTimeInput(document.getElementById('mas-isha').value, 'PM');
+  const jummah = normalizeMasjidTimeInput(document.getElementById('mas-jummah').value, 'PM');
+  const azanFajr = normalizeMasjidTimeInput(document.getElementById('mas-azan-fajr')?.value, 'AM');
+  const azanZuhar = normalizeMasjidTimeInput(document.getElementById('mas-azan-zuhar')?.value, 'PM');
+  const azanAsr = normalizeMasjidTimeInput(document.getElementById('mas-azan-asr')?.value, 'PM');
+  const azanMaghrib = normalizeMasjidTimeInput(document.getElementById('mas-azan-maghrib')?.value, 'PM');
+  const azanIsha = normalizeMasjidTimeInput(document.getElementById('mas-azan-isha')?.value, 'PM');
 
   if (!name) return showToast('Masjid ka naam likhna zaroori hai!');
 
@@ -2741,6 +2760,8 @@ document.getElementById('btn-save-masjid')?.addEventListener('click', async () =
     }
 
     docs.masajid.sha = await ghPutJson('data/masajid.json', docs.masajid.data, docs.masajid.sha, `${editId ? 'Update' : 'Add'} Masjid: ${name}`);
+    // 1-second silent real-time sync signal so all closed mobile apps & browsers update Azan/Jama'at alarms immediately!
+    sendInstantNtfyPush('Sync Masajid', `${name} (${Date.now()})`, 'sync_masajid');
     resetMasjidForm();
     renderMasajidAdmin();
     showToast(`✓ ${name} ke Jama'at timings${photoFile ? ' aur Photo' : ''} GitHub par save ho gaye!`);
