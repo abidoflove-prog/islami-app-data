@@ -4938,6 +4938,7 @@ function stopAzanAudio() {
   }
   document.getElementById('azan-live-banner')?.remove();
 }
+window.stopAzanAudio = stopAzanAudio;
 
 function triggerPrayerNotificationWithAzan(title, body, playAzan = true) {
   // 1. Native Android notification or Browser System Notification
