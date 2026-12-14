@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/admin.css?v=7" />
+  <link rel="stylesheet" href="./css/admin.css?v=10" />
 </head>
 <body>
   <header class="admin-topbar">
@@ -219,7 +219,10 @@
               <input id="naat-title" type="text" placeholder="e.g. Ya Nabi Salam Alaika" />
             </div>
             <div class="field">
-              <label>Naat Title (Urdu)</label>
+              <div class="row-between" style="gap:0.35rem;">
+                <label for="naat-title-urdu" style="margin:0;">Naat Title (Urdu / Sindhi)</label>
+                <button type="button" id="btn-convert-title-urdu" class="btn btn-outline btn-sm" style="padding:0.18rem 0.55rem;font-size:0.7rem;">✨ اردو / سنڌي</button>
+              </div>
               <input id="naat-title-urdu" class="rtl-urdu" type="text" placeholder="یا نبی سلام علیک" />
             </div>
 
@@ -246,9 +249,23 @@
             </div>
 
             <div class="field full">
-              <label>Naat Lyrics (Urdu) — Auto-Highlight &amp; LRC Sync Supported</label>
-              <textarea id="naat-lyrics" class="rtl-urdu" rows="5" placeholder="نعت کے اشعار یہاں لکھیں...&#10;یا exact sync کے لیے وقت لکھیں:&#10;[00:12] بھر دو جھولی میری تاجدارِ مدینہ"></textarea>
-              <p class="muted" style="margin-top:4px;font-size:11.5px;">Tip: Sada lyrics likhne par bhi Naat ke sath automatic line highlight hogi. Bilkul exact second-by-second sync ke liye har line ke shuru mein <code>[00:15]</code> jaisa time likh sakte hain.</p>
+              <div class="row-between" style="gap:0.5rem;margin-bottom:0.25rem;">
+                <label for="naat-lyrics" style="margin:0;">Naat Lyrics (Urdu / Sindhi) — Auto-Highlight &amp; LRC Sync Supported</label>
+                <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                  <select id="naat-script-lang" class="lang-pill-select" title="Convert Language">
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="sd">سنڌي (Sindhi)</option>
+                  </select>
+                  <label class="check-inline" style="margin:0;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                    <input id="naat-auto-urdu" type="checkbox" checked />
+                    <span>✨ Auto Convert</span>
+                  </label>
+                  <button type="button" id="btn-convert-naat-urdu" class="btn btn-gold btn-sm">✨ Roman → Convert</button>
+                  <button type="button" id="btn-undo-naat-urdu" class="btn btn-outline btn-sm hidden">↩ Undo</button>
+                </div>
+              </div>
+              <textarea id="naat-lyrics" class="rtl-urdu" rows="5" placeholder="نعت کے اشعار یہاں لکھیں... (Urdu ya Sindhi chun kar Roman likhein)&#10;[00:12] بھر دو جھولی میری تاجدارِ مدینہ"></textarea>
+              <p class="muted" style="margin-top:4px;font-size:11.5px;">Tip: Upar se <strong>اردو</strong> ya <strong>سنڌي (Sindhi)</strong> select karein aur Roman mein likh kar <strong>✨ Roman → Convert</strong> dabayein (ya Auto Convert ON rakhein)!</p>
             </div>
           </div>
           <div class="btn-row">
@@ -258,8 +275,15 @@
 
         <!-- Existing Reciters & Naats List -->
         <div class="card">
-          <h3>Maujooda Naat Khawan aur Naats</h3>
-          <div id="naats-admin-list" class="admin-list">
+          <div class="naat-header-bar">
+            <h3 style="margin-bottom:0;padding-bottom:0;border-bottom:none;">Maujooda Naat Khawan aur Naats</h3>
+            <div class="naat-header-tools">
+              <button type="button" id="btn-naat-show-all" class="naat-all-pill hidden">📋 Sab (0)</button>
+              <input id="naat-admin-search" class="naat-search-input" type="search" placeholder="🔍 Naat search karein..." />
+            </div>
+          </div>
+          <div id="naat-reciter-tabs" class="naat-reciter-tabs hidden"></div>
+          <div id="naats-admin-list" class="admin-list" style="margin-top:0.9rem;">
             <p class="muted">GitHub connect karke "Load from GitHub" dabayein.</p>
           </div>
         </div>
@@ -911,7 +935,20 @@
             <input id="edit-audio-url" type="url" />
           </div>
           <div class="field full hidden" id="edit-lyrics-wrap">
-            <label>Lyrics (Urdu)</label>
+            <div class="row-between" style="gap:0.5rem;margin-bottom:0.25rem;">
+              <label for="edit-lyrics" style="margin:0;">Lyrics (Urdu / Sindhi)</label>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <select id="edit-script-lang" class="lang-pill-select" title="Convert Language">
+                  <option value="ur">اردو (Urdu)</option>
+                  <option value="sd">سنڌي (Sindhi)</option>
+                </select>
+                <label class="check-inline" style="margin:0;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                  <input id="edit-auto-urdu" type="checkbox" checked />
+                  <span>✨ Auto Convert</span>
+                </label>
+                <button type="button" id="btn-convert-edit-urdu" class="btn btn-gold btn-sm">✨ Roman → Convert</button>
+              </div>
+            </div>
             <textarea id="edit-lyrics" class="rtl-urdu" rows="4"></textarea>
           </div>
         </div>
@@ -973,6 +1010,6 @@
 
   <div id="admin-toast" class="admin-toast hidden"></div>
 
-  <script type="module" src="./js/admin.js?v=46"></script>
+  <script type="module" src="./js/admin.js?v=50"></script>
 </body>
 </html>
