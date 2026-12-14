@@ -26,13 +26,13 @@
       "fajr": "06:45 AM",
       "zuhar": "02:00 PM",
       "asr": "04:30 PM",
-      "maghrib": "05:15",
+      "maghrib": "05:15 AM",
       "isha": "07:15 PM",
       "jummah": "02:45 PM",
-      "azanFajr": "6:00 AM",
+      "azanFajr": "06:00 AM",
       "azanZuhar": "01:30 PM",
       "azanAsr": "04:15 PM",
-      "azanMaghrib": "05:09",
+      "azanMaghrib": "05:09 PM",
       "azanIsha": "07:30 PM",
       "updatedAt": "14 Dec 2026"
     }
