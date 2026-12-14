@@ -223,10 +223,5 @@
     "tool:settings",
     "tool:admin"
   ],
-  "latestAnnouncement": {
-    "id": "1797279628543",
-    "title": "a",
-    "body": "a",
-    "sentAt": "12/15/2026, 1:20:28 AM"
-  }
+  "latestAnnouncement": null
 }
