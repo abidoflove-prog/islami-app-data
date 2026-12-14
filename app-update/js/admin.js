@@ -2366,6 +2366,14 @@ document.getElementById('btn-save-mas-notifs')?.addEventListener('click', async 
     d.notifAtTime = document.getElementById('comp-notif-attime')?.value !== '0';
 
     docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, 'Update 3-Stage Namaz Notification Timings');
+    sendInstantNtfyPush('Sync Companion', JSON.stringify({
+      type: 'companion_sync',
+      notifAzan: d.notifAzan,
+      notifBeforeMin: d.notifBeforeMin,
+      notifAtTime: d.notifAtTime,
+      defaultMasjidId: d.defaultMasjidId || '',
+      ts: Date.now()
+    }), 'sync_masajid');
     renderCompanionAdmin();
     showToast('🔔 Azan, Pre-Jama\'at aur Exact Namaz notifications GitHub par save ho gayin!');
   } catch (err) {
@@ -2411,6 +2419,14 @@ document.getElementById('btn-save-home-cfg')?.addEventListener('click', async ()
     d.homeFeaturesV2 = true;
 
     docs.companion.sha = await ghPutJson('data/companion.json', d, docs.companion.sha, `Update Home Settings (City: ${d.defaultCity})`);
+    sendInstantNtfyPush('Sync Companion', JSON.stringify({
+      type: 'companion_sync',
+      notifAzan: d.notifAzan,
+      notifBeforeMin: d.notifBeforeMin,
+      notifAtTime: d.notifAtTime,
+      defaultMasjidId: d.defaultMasjidId || '',
+      ts: Date.now()
+    }), 'sync_masajid');
     renderCompanionAdmin();
     showToast(`✓ Home Settings${heroFile ? ' aur Dashboard Photo' : ''} GitHub par save ho gayin!`);
   } catch (err) {
@@ -2663,9 +2679,11 @@ function renderMasajidAdmin() {
   listEl.querySelectorAll('[data-del-masjid]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       if (!confirm('Is Masjid ko delete karein?')) return;
-      d.masajid = (d.masajid || []).filter((x) => x.id !== btn.dataset.delMasjid);
+      const delId = btn.dataset.delMasjid;
+      d.masajid = (d.masajid || []).filter((x) => x.id !== delId);
       try {
         docs.masajid.sha = await ghPutJson('data/masajid.json', d, docs.masajid.sha, 'Delete Masjid');
+        sendInstantNtfyPush('Sync Masajid', JSON.stringify({ type: 'masajid_delete', id: delId, ts: Date.now() }), 'sync_masajid');
         renderMasajidAdmin();
         showToast('Masjid delete ho gayi!');
       } catch (err) { showToast(err.message, 4500); }
@@ -2760,8 +2778,15 @@ document.getElementById('btn-save-masjid')?.addEventListener('click', async () =
     }
 
     docs.masajid.sha = await ghPutJson('data/masajid.json', docs.masajid.data, docs.masajid.sha, `${editId ? 'Update' : 'Add'} Masjid: ${name}`);
-    // 1-second silent real-time sync signal so all closed mobile apps & browsers update Azan/Jama'at alarms immediately!
-    sendInstantNtfyPush('Sync Masajid', `${name} (${Date.now()})`, 'sync_masajid');
+    // Send complete Masjid entry directly inside 1-second silent ntfy push (bypasses GitHub CDN & 60/hr API limits!)
+    const lightEntry = { ...entry };
+    if (String(lightEntry.photoUrl || '').startsWith('data:')) lightEntry.photoUrl = '';
+    sendInstantNtfyPush('Sync Masajid', JSON.stringify({
+      type: 'masajid_entry',
+      city: docs.masajid.data.city || '',
+      entry: lightEntry,
+      ts: Date.now()
+    }), 'sync_masajid');
     resetMasjidForm();
     renderMasajidAdmin();
     showToast(`✓ ${name} ke Jama'at timings${photoFile ? ' aur Photo' : ''} GitHub par save ho gaye!`);
