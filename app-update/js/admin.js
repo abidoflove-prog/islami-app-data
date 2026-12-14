@@ -306,26 +306,88 @@ async function mirrorOnlineUrlToGitHub(url, folder, titleHint, onProgress = null
     return { url, mirrored: false, duration: '' };
   }
 
-  if (onProgress) onProgress(6, `Downloading MP3 from online link...`);
-  const res = await fetch(url, { mode: 'cors' });
-  if (!res.ok) {
-    throw new Error(`Online link download failed (HTTP ${res.status})`);
+  const urlPart = url.split('/').pop()?.split('?')[0] || '';
+  const baseName = sanitizeFileName(titleHint || urlPart || 'audio') || 'audio';
+  const fileName = baseName.endsWith('.mp3') ? baseName : `${baseName}.mp3`;
+  const safeName = `${Date.now()}-${fileName}`;
+  const targetPath = `${folder}/${safeName}`;
+
+  // 1. Native Android APK zero-CORS downloader + direct GitHub uploader
+  if (window.AndroidBridge?.mirrorUrlToGitHub) {
+    return await new Promise((resolve, reject) => {
+      window.__onNativeMirrorProgress = (pct, meta) => {
+        if (onProgress) onProgress(pct, meta || 'Downloading & saving...');
+      };
+      window.__onNativeMirrorResult = (ok, info) => {
+        window.__onNativeMirrorProgress = null;
+        window.__onNativeMirrorResult = null;
+        if (ok && info) {
+          resolve({ url: info, mirrored: true, duration: '' });
+        } else {
+          reject(new Error(info || 'Mobile download failed'));
+        }
+      };
+      try {
+        window.AndroidBridge.mirrorUrlToGitHub(
+          url,
+          targetPath,
+          `Backup MP3 to GitHub: ${titleHint || fileName}`,
+          ghState.owner,
+          ghState.repo,
+          ghState.branch,
+          ghState.token
+        );
+      } catch (e) {
+        reject(new Error(e?.message || 'Native mirror bridge error'));
+      }
+    });
   }
 
-  const blob = await res.blob();
+  if (onProgress) onProgress(6, `Downloading MP3 from online link...`);
+  const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const candidates = [];
+  if (isLocalHost) {
+    candidates.push(`/__proxy?url=${encodeURIComponent(url)}`);
+  }
+  candidates.push(url);
+  candidates.push(`https://corsproxy.io/?url=${encodeURIComponent(url)}`);
+  candidates.push(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`);
+
+  let blob = null;
+  let lastErr = '';
+  for (const cand of candidates) {
+    try {
+      const res = await fetch(cand, { mode: 'cors' });
+      if (!res.ok) {
+        lastErr = `HTTP ${res.status}`;
+        continue;
+      }
+      const ct = (res.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/html')) {
+        lastErr = 'HTML page mila, direct MP3 nahi';
+        continue;
+      }
+      const candidateBlob = await res.blob();
+      if (candidateBlob && candidateBlob.size >= 8192) {
+        blob = candidateBlob;
+        break;
+      }
+    } catch (e) {
+      lastErr = e?.message || 'CORS blocked';
+    }
+  }
+  if (!blob) {
+    throw new Error(`Online MP3 download fail hui (${lastErr || 'CORS block'}). Browser se download kar ke "Upload MP3" use karein.`);
+  }
   if (blob.size > 45 * 1024 * 1024) {
     throw new Error(`Online MP3 bohat bari hai (${formatMB(blob.size)}). GitHub max ~45 MB allow karta hai.`);
   }
 
-  const urlPart = url.split('/').pop()?.split('?')[0] || '';
-  const baseName = sanitizeFileName(titleHint || urlPart || 'audio') || 'audio';
-  const fileName = baseName.endsWith('.mp3') ? baseName : `${baseName}.mp3`;
   const file = new File([blob], fileName, { type: blob.type || 'audio/mpeg' });
   const duration = await detectAudioDuration(file);
 
-  const safeName = `${Date.now()}-${fileName}`;
   const ghUrl = await ghUploadBinaryFile(
-    `${folder}/${safeName}`,
+    targetPath,
     file,
     `Backup MP3 to GitHub: ${titleHint || fileName}`,
     onProgress
@@ -871,38 +933,333 @@ async function loadNaats() {
   }
 }
 
+// ==================== ROMAN URDU / SINDHI -> SCRIPT CONVERTER ====================
+const SINDHI_WORD_MAP = {
+  allah: 'الله', allahu: 'اللهُ', ya: 'يا', nabi: 'نبي', rasool: 'رسول', rasul: 'رسول',
+  muhammad: 'محمد', ahmad: 'احمد', salam: 'سلام', salaam: 'سلام', alaika: 'عليڪ',
+  alikum: 'عليڪم', alaikum: 'عليڪم', assalamu: 'السلام', madina: 'مدينو', madinah: 'مدينه',
+  madine: 'مديني', makkah: 'مڪه', khuda: 'خدا', khudaya: 'خدايا', maula: 'مولا',
+  dil: 'دل', badal: 'بدل', de: 'ڏي', duniya: 'دنيا', jahan: 'جهان', sabh: 'سڀ',
+  sab: 'سڀ', jo: 'جو', ji: 'جي', ja: 'جا', je: 'جي', mein: '۾', me: '۾', maan: 'مان',
+  te: 'تي', san: 'سان', khe: 'کي', khay: 'کي', aahe: 'آهي', ahe: 'آهي', aahin: 'آهن',
+  ahin: 'آهن', tho: 'ٿو', thi: 'ٿي', tha: 'ٿا', hundo: 'هوندو', kare: 'ڪري',
+  kar: 'ڪر', karo: 'ڪريو', shukar: 'شڪر', pyaro: 'پيارو', sohno: 'سهڻو',
+  sonho: 'سهڻو', wado: 'وڏو', hik: 'هڪ', chan: 'چنڊ', chann: 'چنڊ', sindh: 'سنڌ',
+  sindhi: 'سنڌي', sain: 'سائين', paigham: 'پيغام', noor: 'نور', islam: 'اسلام',
+  durood: 'درود', pak: 'پاڪ', haq: 'حق', rehmat: 'رحمت', rahmat: 'رحمت', karam: 'ڪرم',
+  fazal: 'فضل', fazl: 'فضل', farma: 'فرما', dua: 'دعا', munhinjo: 'منهنجو',
+  munhinji: 'منهنجي', tunhinjo: 'تنهنجو', tunhinji: 'تنهنجي', panhinjo: 'پنهنجو',
+  ke: 'کي', ki: 'جي', ka: 'جو', ko: 'ڪو', na: 'نه', nahin: 'نه', naa: 'نه',
+  ae: 'اي', ay: 'اي', ho: 'هو', hai: 'آهي', mera: 'منهنجو', meri: 'منهنجي',
+  tera: 'تنهنجو', teri: 'تنهنجي', sada: 'سدا', wafa: 'وفا', ishq: 'عشق',
+  ummat: 'امت', shafaat: 'شفاعت', jannat: 'جنت', roza: 'روضو', gunbad: 'گنبد',
+  sabz: 'سبز', aqa: 'آقا', aaqa: 'آقا', mustafa: 'مصطفيٰ', mujtaba: 'مجتبيٰ'
+};
+
+function romanWordToSindhi(word) {
+  const lower = String(word || '').toLowerCase();
+  if (!lower) return word;
+  if (SINDHI_WORD_MAP[lower]) return SINDHI_WORD_MAP[lower];
+
+  let out = '';
+  let i = 0;
+  const dig = [
+    ['chh', 'ڇ'], ['tth', 'ٺ'], ['ddh', 'ڍ'], ['bhh', 'ڀ'],
+    ['bh', 'ڀ'], ['ph', 'ڦ'], ['th', 'ٿ'], ['dh', 'ڌ'],
+    ['jh', 'جھ'], ['ch', 'چ'], ['kh', 'خ'], ['gh', 'غ'],
+    ['sh', 'ش'], ['ng', 'ڱ'], ['ny', 'ڃ'], ['gn', 'ڱ'],
+    ['dd', 'ڏ'], ['tt', 'ٽ'], ['rr', 'ڙ'], ['ee', 'ي'],
+    ['oo', 'و'], ['aa', 'ا']
+  ];
+  const single = {
+    b: 'ب', p: 'پ', t: 'ت', j: 'ج', d: 'د', r: 'ر', z: 'ز',
+    s: 'س', f: 'ف', q: 'ق', k: 'ڪ', g: 'گ', l: 'ل', m: 'م',
+    n: 'ن', w: 'و', v: 'و', h: 'ه', y: 'ي', c: 'س', x: 'ڪس'
+  };
+
+  while (i < lower.length) {
+    if (i === 0) {
+      if (lower.startsWith('aa')) { out += 'آ'; i += 2; continue; }
+      if ('aeiou'.includes(lower[0])) {
+        if (lower.startsWith('ai') || lower.startsWith('ay')) { out += 'اي'; i += 2; continue; }
+        if (lower.startsWith('au') || lower.startsWith('ou')) { out += 'او'; i += 2; continue; }
+        out += 'ا';
+        if (lower[0] === 'u' || lower[0] === 'o') out += 'و';
+        if (lower[0] === 'i' || lower[0] === 'e') out += 'ي';
+        i += 1;
+        continue;
+      }
+    }
+
+    let matched = false;
+    for (const [pat, rep] of dig) {
+      if (lower.startsWith(pat, i)) {
+        out += rep;
+        i += pat.length;
+        matched = true;
+        break;
+      }
+    }
+    if (matched) continue;
+
+    const ch = lower[i];
+    if (single[ch]) {
+      out += single[ch];
+    } else if (ch === 'u' || ch === 'o') {
+      out += 'و';
+    } else if (ch === 'i' || ch === 'e') {
+      if (i === lower.length - 1 || lower[i + 1] !== 'a') out += 'ي';
+    } else if (ch === 'a' && i === lower.length - 1) {
+      out += 'ا';
+    }
+    i += 1;
+  }
+  return out || word;
+}
+
+function romanPhraseToSindhi(phrase) {
+  return String(phrase || '').replace(/[a-zA-Z']+/g, (w) => romanWordToSindhi(w));
+}
+
+async function transliteratePhraseByLang(phrase, lang = 'ur') {
+  const clean = String(phrase || '').trim();
+  if (!clean || !/[a-zA-Z]/.test(clean)) return phrase;
+  if (lang === 'sd') {
+    return romanPhraseToSindhi(clean);
+  }
+  try {
+    const url = `https://inputtools.google.com/request?text=${encodeURIComponent(clean)}&itc=ur-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8`;
+    const res = await fetch(url);
+    if (!res.ok) return phrase;
+    const json = await res.json();
+    const out = json?.[1]?.[0]?.[1]?.[0];
+    return typeof out === 'string' && out.trim() ? out : phrase;
+  } catch {
+    return phrase;
+  }
+}
+
+async function convertLinesRomanByLang(text, lang = 'ur') {
+  const lines = String(text || '').split('\n');
+  const converted = await Promise.all(lines.map(async (line) => {
+    if (!/[a-zA-Z]/.test(line)) return line;
+    const tsMatch = line.match(/^(\s*\[\d{1,2}:\d{2}(?:\.\d{1,3})?\]\s*)(.*)$/);
+    const prefix = tsMatch ? tsMatch[1] : '';
+    const body = tsMatch ? tsMatch[2] : line;
+    if (!/[a-zA-Z]/.test(body)) return line;
+    const leadMatch = body.match(/^([.,،!?\s]*)/);
+    const trailMatch = body.match(/([.,،!?\s]*)$/);
+    const lead = leadMatch ? leadMatch[1] : '';
+    const trail = trailMatch ? trailMatch[1] : '';
+    const core = body.slice(lead.length, body.length - trail.length).trim();
+    if (!core || !/[a-zA-Z]/.test(core)) return line;
+    const targetCore = await transliteratePhraseByLang(core, lang);
+    return `${prefix}${targetCore}${trail || (lead.trim() ? lead.trim() : '')}`;
+  }));
+  return converted.join('\n');
+}
+
+function attachRomanScriptConverterTools(textareaId, checkboxId, convertBtnId, langSelectId, undoBtnId = '') {
+  const ta = document.getElementById(textareaId);
+  const chk = document.getElementById(checkboxId);
+  const btn = document.getElementById(convertBtnId);
+  const langSel = document.getElementById(langSelectId);
+  const undoBtn = undoBtnId ? document.getElementById(undoBtnId) : null;
+  if (!ta) return;
+
+  let prevSnapshot = '';
+  const getLang = () => langSel?.value || 'ur';
+
+  const runFullConvert = async () => {
+    const raw = ta.value || '';
+    if (!raw.trim()) return showToast('Pehle kuch text likhein ya paste karein.');
+    if (!/[a-zA-Z]/.test(raw)) return showToast('Ye text pehle se hi Urdu / Sindhi mein hai!');
+    prevSnapshot = raw;
+    const lang = getLang();
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Converting...'; }
+    try {
+      ta.value = await convertLinesRomanByLang(raw, lang);
+      if (undoBtn) undoBtn.classList.remove('hidden');
+      showToast(lang === 'sd' ? '✨ Text سنڌي (Sindhi) mein convert ho gaya!' : '✨ Text اردو (Urdu) mein convert ho gaya!');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '✨ Roman → Convert'; }
+    }
+  };
+
+  btn?.addEventListener('click', runFullConvert);
+  undoBtn?.addEventListener('click', () => {
+    if (!prevSnapshot) return;
+    ta.value = prevSnapshot;
+    prevSnapshot = '';
+    undoBtn.classList.add('hidden');
+  });
+
+  // Live auto-convert pasted Roman text when checkbox is enabled
+  ta.addEventListener('paste', () => {
+    if (!chk?.checked) return;
+    setTimeout(async () => {
+      if (/[a-zA-Z]/.test(ta.value || '')) {
+        prevSnapshot = ta.value;
+        ta.value = await convertLinesRomanByLang(ta.value, getLang());
+        if (undoBtn) undoBtn.classList.remove('hidden');
+      }
+    }, 30);
+  });
+
+  // Live auto-convert current Roman word as user types Space or Enter
+  ta.addEventListener('keydown', (e) => {
+    if (!chk?.checked) return;
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    const pos = ta.selectionStart;
+    if (pos !== ta.selectionEnd) return;
+    const val = ta.value;
+    const before = val.slice(0, pos);
+    const lineStart = before.lastIndexOf('\n') + 1;
+    const lineBefore = before.slice(lineStart);
+    const wordMatch = lineBefore.match(/([a-zA-Z][a-zA-Z']*)$/);
+    if (!wordMatch) return;
+    const word = wordMatch[1];
+    const startIdx = pos - word.length;
+    transliteratePhraseByLang(word, getLang()).then((outWord) => {
+      if (!outWord || outWord === word) return;
+      const curVal = ta.value;
+      const expectedEnd = startIdx + word.length;
+      if (curVal.slice(startIdx, expectedEnd) !== word) return;
+      const after = curVal.slice(expectedEnd);
+      const curCursor = ta.selectionStart;
+      ta.value = curVal.slice(0, startIdx) + outWord + after;
+      const delta = outWord.length - word.length;
+      const newPos = Math.max(0, curCursor + delta);
+      ta.setSelectionRange(newPos, newPos);
+    });
+  });
+}
+
+attachRomanScriptConverterTools('naat-lyrics', 'naat-auto-urdu', 'btn-convert-naat-urdu', 'naat-script-lang', 'btn-undo-naat-urdu');
+attachRomanScriptConverterTools('edit-lyrics', 'edit-auto-urdu', 'btn-convert-edit-urdu', 'edit-script-lang');
+
+document.getElementById('btn-convert-title-urdu')?.addEventListener('click', async () => {
+  const titleEn = document.getElementById('naat-title')?.value.trim() || '';
+  const titleUrEl = document.getElementById('naat-title-urdu');
+  const lang = document.getElementById('naat-script-lang')?.value || 'ur';
+  if (!titleUrEl) return;
+  const src = /[a-zA-Z]/.test(titleUrEl.value) ? titleUrEl.value.trim() : titleEn;
+  if (!src) return showToast('Pehle English ya Urdu box mein title likhein.');
+  titleUrEl.value = await transliteratePhraseByLang(src, lang);
+  showToast(lang === 'sd' ? '✨ Title سنڌي mein convert ho gaya!' : '✨ Title اردو mein convert ho gaya!');
+});
+
+let activeNaatReciterTab = '';
+let naatAdminSearchQuery = '';
+
+document.getElementById('naat-admin-search')?.addEventListener('input', (e) => {
+  naatAdminSearchQuery = e.target.value || '';
+  renderNaatsAdmin();
+});
+
+document.getElementById('btn-naat-show-all')?.addEventListener('click', () => {
+  activeNaatReciterTab = '__ALL__';
+  renderNaatsAdmin();
+});
+
 function renderNaatsAdmin() {
   const reciters = docs.naats.data?.reciters || [];
   const selectEl = document.getElementById('naat-reciter-select');
+  const prevSelectVal = selectEl?.value || '';
   selectEl.innerHTML = reciters.map((r) =>
     `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)} (${escapeHtml(r.nameUrdu)})</option>`
   ).join('');
 
+  const tabsEl = document.getElementById('naat-reciter-tabs');
+  const showAllBtn = document.getElementById('btn-naat-show-all');
   const listEl = document.getElementById('naats-admin-list');
   if (!reciters.length) {
+    if (tabsEl) {
+      tabsEl.classList.add('hidden');
+      tabsEl.innerHTML = '';
+    }
+    if (showAllBtn) showAllBtn.classList.add('hidden');
     listEl.innerHTML = '<p class="muted">Abhi koi Naat Khawan nahi hai.</p>';
     return;
   }
 
-  listEl.innerHTML = reciters.map((r) => `
+  // Keep valid selected tab or default to 1st Naat Khawan
+  if (!activeNaatReciterTab || (activeNaatReciterTab !== '__ALL__' && !reciters.some((r) => r.id === activeNaatReciterTab))) {
+    activeNaatReciterTab = reciters[0].id;
+  }
+  if (prevSelectVal && reciters.some((r) => r.id === prevSelectVal)) {
+    selectEl.value = prevSelectVal;
+  } else if (activeNaatReciterTab !== '__ALL__') {
+    selectEl.value = activeNaatReciterTab;
+  }
+
+  const totalNaatsCount = reciters.reduce((sum, r) => sum + (r.naats?.length || 0), 0);
+  if (showAllBtn) {
+    showAllBtn.classList.remove('hidden');
+    showAllBtn.textContent = `📋 Sab (${totalNaatsCount})`;
+    showAllBtn.classList.toggle('active', activeNaatReciterTab === '__ALL__');
+  }
+
+  if (tabsEl) {
+    tabsEl.classList.remove('hidden');
+    tabsEl.innerHTML = reciters.map((r) => `
+      <button type="button" class="naat-reciter-tab ${activeNaatReciterTab === r.id ? 'active' : ''}" data-reciter-tab="${escapeHtml(r.id)}">
+        <div class="naat-tab-main">
+          <span class="naat-tab-icon">🎙️</span>
+          <div class="naat-tab-text">
+            <div class="naat-tab-en">${escapeHtml(r.name)}</div>
+            <div class="naat-tab-ur">${escapeHtml(r.nameUrdu || '')}</div>
+          </div>
+        </div>
+        <span class="qa-tab-count">${(r.naats || []).length}</span>
+      </button>
+    `).join('');
+
+    tabsEl.querySelectorAll('[data-reciter-tab]').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        activeNaatReciterTab = tabBtn.dataset.reciterTab;
+        if (activeNaatReciterTab !== '__ALL__' && selectEl) {
+          selectEl.value = activeNaatReciterTab;
+        }
+        renderNaatsAdmin();
+      });
+    });
+  }
+
+  const q = naatAdminSearchQuery.trim().toLowerCase();
+  const visibleReciters = activeNaatReciterTab === '__ALL__'
+    ? reciters
+    : reciters.filter((r) => r.id === activeNaatReciterTab);
+
+  listEl.innerHTML = visibleReciters.map((r) => {
+    const filteredNaats = q
+      ? (r.naats || []).filter((n) =>
+          String(n.title || '').toLowerCase().includes(q) ||
+          String(n.titleUrdu || '').toLowerCase().includes(q)
+        )
+      : (r.naats || []);
+    return `
     <div class="item-box">
       <div class="item-head">
         <div>
           <div class="item-title">${escapeHtml(r.name)} — <span class="rtl-urdu">${escapeHtml(r.nameUrdu)}</span></div>
-          <div class="item-meta">${r.naats.length} Naats</div>
+          <div class="item-meta">${filteredNaats.length}${q ? ` / ${(r.naats || []).length}` : ''} Naats</div>
         </div>
         <button class="btn btn-danger" data-del-reciter="${escapeHtml(r.id)}">Delete Folder</button>
       </div>
-      ${r.naats.map((n) => `
+      ${filteredNaats.length ? filteredNaats.map((n) => {
+        const isExternal = Boolean(n.audioUrl && !isAlreadyOnMyGitHub(n.audioUrl));
+        return `
         <div class="sub-naat-row">
           <div>
             <strong>${escapeHtml(n.title)}</strong> (${escapeHtml(n.titleUrdu)})
             &nbsp; ${n.audioUrl
-              ? (isAlreadyOnMyGitHub(n.audioUrl) ? '<span class="pill-ok">Saved on GitHub ✓</span>' : '<span class="pill-warn">Online Link</span>')
+              ? (isExternal ? '<span class="pill-warn">Online Link</span>' : '<span class="pill-ok">Saved on GitHub ✓</span>')
               : '<span class="pill-warn">No MP3 Yet</span>'}
             ${/\[\d{1,2}:\d{2}/.test(n.lyrics || '') ? ' <span class="pill-ok">Synced ✓</span>' : ''}
           </div>
           <div class="btn-row">
+            ${isExternal ? `<button class="btn btn-backup" data-backup-naat="${escapeHtml(r.id)}::${escapeHtml(n.id)}">☁ Save to GitHub</button>` : ''}
             ${n.audioUrl && n.lyrics ? `<button class="btn btn-gold btn-sm" data-sync-naat="${escapeHtml(r.id)}::${escapeHtml(n.id)}">⏱ Sync Lyrics</button>` : ''}
             <label class="btn btn-outline btn-sm" style="cursor:pointer;">
               ⬆ Upload MP3
@@ -912,9 +1269,43 @@ function renderNaatsAdmin() {
             <button class="btn btn-danger" data-del-naat="${escapeHtml(r.id)}::${escapeHtml(n.id)}">Delete</button>
           </div>
         </div>
-      `).join('')}
+      `;
+      }).join('') : '<p class="muted" style="padding:0.4rem 0;">Is tab mein koi Naat nahi mili.</p>'}
     </div>
-  `).join('');
+  `;
+  }).join('');
+
+  // 1-click backup of external Online Link Naat MP3 to user's own GitHub repo
+  listEl.querySelectorAll('[data-backup-naat]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const [reciterId, naatId] = btn.dataset.backupNaat.split('::');
+      const reciter = docs.naats.data.reciters.find((r) => r.id === reciterId);
+      const naat = reciter?.naats?.find((n) => n.id === naatId);
+      if (!naat || !naat.audioUrl) return;
+      btn.disabled = true;
+      btn.textContent = '⏳ Saving...';
+      try {
+        const mirrored = await mirrorOnlineUrlToGitHub(
+          naat.audioUrl,
+          'audio',
+          naat.title,
+          (pct, meta) => showUploadProgress(`☁ Saving to GitHub: ${naat.title}`, pct, meta)
+        );
+        naat.audioUrl = mirrored.url;
+        if (mirrored.duration) naat.duration = mirrored.duration;
+        docs.naats.sha = await ghPutJson('data/naats.json', docs.naats.data, docs.naats.sha, `Backup Naat MP3 to GitHub: ${naat.title}`);
+        showUploadProgress('✓ Saved on Your GitHub!', 100, naat.title);
+        hideUploadProgress(1800);
+        renderNaatsAdmin();
+        showToast(`☁ "${naat.title}" aapke GitHub mein hamesha ke liye save ho gayi!`);
+      } catch (err) {
+        hideUploadProgress(400);
+        btn.disabled = false;
+        btn.textContent = '☁ Save to GitHub';
+        showToast(err.message, 5500);
+      }
+    });
+  });
 
   // Quick MP3 upload for existing Naat
   listEl.querySelectorAll('[data-quick-mp3]').forEach((input) => {
@@ -1014,6 +1405,7 @@ async function handleAddReciter() {
 
   try {
     docs.naats.sha = await ghPutJson('data/naats.json', docs.naats.data, docs.naats.sha, `Add Naat Khawan: ${name}`);
+    activeNaatReciterTab = id;
     document.getElementById('reciter-name').value = '';
     document.getElementById('reciter-urdu').value = '';
     document.getElementById('reciter-sub').value = '';
@@ -1030,7 +1422,12 @@ async function handleSaveNaat() {
   const title = document.getElementById('naat-title').value.trim();
   const titleUrdu = document.getElementById('naat-title-urdu').value.trim();
   const duration = document.getElementById('naat-duration').value.trim() || '05:00';
-  const lyrics = document.getElementById('naat-lyrics').value.trim();
+  let lyrics = document.getElementById('naat-lyrics').value.trim();
+  if (lyrics && /[a-zA-Z]/.test(lyrics) && document.getElementById('naat-auto-urdu')?.checked) {
+    const lang = document.getElementById('naat-script-lang')?.value || 'ur';
+    lyrics = await convertLinesRomanByLang(lyrics, lang);
+    document.getElementById('naat-lyrics').value = lyrics;
+  }
   let audioUrl = document.getElementById('naat-audio-url').value.trim();
   const mp3File = document.getElementById('naat-mp3-file').files?.[0];
 
@@ -1084,6 +1481,7 @@ async function handleSaveNaat() {
     });
 
     docs.naats.sha = await ghPutJson('data/naats.json', docs.naats.data, docs.naats.sha, `Add Naat: ${title}`);
+    activeNaatReciterTab = reciterId;
     if (mp3File) {
       showUploadProgress(`✓ Complete: ${mp3File.name}`, 100, 'GitHub par upload aur save ho gaya!');
       hideUploadProgress(1800);
@@ -1388,7 +1786,13 @@ async function handleSaveEditModal() {
         naat.titleUrdu = titleUrdu || title;
         naat.duration = duration || '05:00';
         naat.audioUrl = audioUrl;
-        naat.lyrics = document.getElementById('edit-lyrics').value.trim();
+        let editedLyrics = document.getElementById('edit-lyrics').value.trim();
+        if (editedLyrics && /[a-zA-Z]/.test(editedLyrics) && document.getElementById('edit-auto-urdu')?.checked) {
+          const lang = document.getElementById('edit-script-lang')?.value || 'ur';
+          editedLyrics = await convertLinesRomanByLang(editedLyrics, lang);
+          document.getElementById('edit-lyrics').value = editedLyrics;
+        }
+        naat.lyrics = editedLyrics;
         docs.naats.sha = await ghPutJson('data/naats.json', docs.naats.data, docs.naats.sha, `Edit Naat: ${title}`);
         renderNaatsAdmin();
         showToast('Naat update ho kar GitHub par save ho gayi!');
