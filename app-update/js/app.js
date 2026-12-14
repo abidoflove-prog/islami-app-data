@@ -353,6 +353,21 @@ function setupBottomNav() {
 
   const ingestNtfyMessage = (msg, isRealtime = false) => {
     if (!msg || msg.event !== 'message' || !msg.message) return;
+    // Silent 1-second Masjid/Azan time sync signal (never clutters user's bell inbox!)
+    if (Array.isArray(msg.tags) && msg.tags.includes('sync_masajid')) {
+      if (isRealtime) {
+        fetchAppData('masajid', { forceRefresh: true }).then((freshMas) => {
+          if (freshMas) {
+            syncHomeMasjidFromDoc(freshMas);
+            syncNativePrayerAlarms();
+            if (currentView === 'home' || currentView === 'prayers' || currentView === 'masajid') {
+              renderCurrentView();
+            }
+          }
+        }).catch(() => {});
+      }
+      return;
+    }
     if (liveNtfyMessages.some((m) => m.id === msg.id)) return;
     const item = {
       id: msg.id,
@@ -1754,19 +1769,19 @@ function setHomeMasjid(m) {
 }
 
 function getMasjidTimingsAs24h(m) {
-  const to24 = (s, fallback) => {
-    const mins = parse12hToMinutes(s);
+  const to24 = (s, fallback, defaultPeriod) => {
+    const mins = parse12hToMinutes(s, defaultPeriod);
     if (mins < 0) return fallback;
     const h = Math.floor(mins / 60);
     const r = mins % 60;
     return `${String(h).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
   };
   return {
-    Fajr: to24(m.fajr, '05:30'),
-    Dhuhr: to24(m.zuhar, '13:15'),
-    Asr: to24(m.asr, '16:30'),
-    Maghrib: to24(m.maghrib, '17:35'),
-    Isha: to24(m.isha, '19:15')
+    Fajr: to24(m.fajr, '05:30', 'AM'),
+    Dhuhr: to24(m.zuhar, '13:15', 'PM'),
+    Asr: to24(m.asr, '16:30', 'PM'),
+    Maghrib: to24(m.maghrib, '17:35', 'PM'),
+    Isha: to24(m.isha, '19:15', 'PM')
   };
 }
 
@@ -1813,19 +1828,26 @@ async function getMasajidDoc() {
   }
 }
 
-function parse12hToMinutes(str) {
-  const m = String(str || '').trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+function parse12hToMinutes(str, defaultPeriod = '') {
+  const clean = String(str || '').trim();
+  const m = clean.match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
   if (!m) return -1;
-  let h = Number(m[1]) % 12;
-  if (m[3].toUpperCase() === 'PM') h += 12;
-  return h * 60 + Number(m[2]);
+  let h = Number(m[1]);
+  const mins = Number(m[2]);
+  if (h > 23 || mins > 59) return -1;
+  const period = (m[3] || (h <= 12 ? defaultPeriod : '') || '').toUpperCase();
+  if (period === 'AM' || period === 'PM') {
+    h = h % 12;
+    if (period === 'PM') h += 12;
+  }
+  return h * 60 + mins;
 }
 
 function detectNextJamaatKey(m) {
   const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
   const order = ['fajr', 'zuhar', 'asr', 'maghrib', 'isha'];
   for (const k of order) {
-    const mins = parse12hToMinutes(m[k]);
+    const mins = parse12hToMinutes(m[k], k === 'fajr' ? 'AM' : 'PM');
     if (mins > nowMin) return k;
   }
   return 'fajr';
@@ -4427,17 +4449,17 @@ function setPrayerNotifEnabled(on) {
 }
 
 function getEffectiveAzanTimings(hm, cityTimings) {
-  const to24 = (s, fb) => {
-    const mins = parse12hToMinutes(s);
+  const to24 = (s, fb, defaultPeriod) => {
+    const mins = parse12hToMinutes(s, defaultPeriod);
     if (mins < 0) return fb;
     return `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
   };
   return {
-    Fajr: hm?.azanFajr ? to24(hm.azanFajr, cityTimings.Fajr) : cityTimings.Fajr,
-    Dhuhr: hm?.azanZuhar ? to24(hm.azanZuhar, cityTimings.Dhuhr) : cityTimings.Dhuhr,
-    Asr: hm?.azanAsr ? to24(hm.azanAsr, cityTimings.Asr) : cityTimings.Asr,
-    Maghrib: hm?.azanMaghrib ? to24(hm.azanMaghrib, cityTimings.Maghrib) : cityTimings.Maghrib,
-    Isha: hm?.azanIsha ? to24(hm.azanIsha, cityTimings.Isha) : cityTimings.Isha
+    Fajr: hm?.azanFajr ? to24(hm.azanFajr, cityTimings.Fajr, 'AM') : cityTimings.Fajr,
+    Dhuhr: hm?.azanZuhar ? to24(hm.azanZuhar, cityTimings.Dhuhr, 'PM') : cityTimings.Dhuhr,
+    Asr: hm?.azanAsr ? to24(hm.azanAsr, cityTimings.Asr, 'PM') : cityTimings.Asr,
+    Maghrib: hm?.azanMaghrib ? to24(hm.azanMaghrib, cityTimings.Maghrib, 'PM') : cityTimings.Maghrib,
+    Isha: hm?.azanIsha ? to24(hm.azanIsha, cityTimings.Isha, 'PM') : cityTimings.Isha
   };
 }
 
