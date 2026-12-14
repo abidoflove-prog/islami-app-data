@@ -168,7 +168,16 @@
       "name": "Ali Haider",
       "nameUrdu": "علی حیدر",
       "subtitle": "ثناء خوانِ رسول ﷺ",
-      "naats": []
+      "naats": [
+        {
+          "id": "naat-1797258097204",
+          "title": "Dil Badal De",
+          "titleUrdu": "دل بدل دے",
+          "duration": "05:00",
+          "audioUrl": "https://www.naatsharif.com/download-mp3/ali-haider/mola-dil-badal-de.mp3",
+          "lyrics": "badal de dil ki duniya dil badal de\nkhudaya fazl farma dil badal de...\nhawao hirs vala dil badal de,\nmera gaflat mai dooba dilbadal de\nkhudaya fazl farma dil badal de...\ngunahgari mai kab tak umr kaatu,\nbadal de mera rasta dil badal de\nsunu mai naam tera dhadkanu mai,\nmaza aajaye maula dil badal de\nrahu baitha mai apna sar jhuka kar,\nsuroor aisa aata kar dil badal de\nkhudaya fazl farma dil badal de...\ntera ho jaoo itni aarzu hai,\nbas itni hai tamana dil badal de\ntera ho jaoo itni aarzu hai,\nbas itni hai tamana dil badal de\npada hu tere dar par dil shikasta,\nrahu kyun dil shikasta dil badal de\nkhudaya fazl farma dil badal de...\nkaru qurban apni sari khushiyan,\ntu apna gam aata kar dil badal de\nbas ek fariyaad sun le mere maula...\nmeri fariyad sun le mere maula...\nbana le apna banada dil badal de...\njo ho deedar tera roze mehshar,\ntu dekhe muskurakar, dil badalde...\nkhudaya fazl farma dil badal de...\nhawao hirs vala dil badal de,\nmera gaflat mai dooba dil badal de...\nbadal de dil ki duniya dil badal de...\nkhudaya fazl farma dil badal de...\n\nkhudaya fazl farma dil badal de ...\nkhudaya fazl farma dil badal de..."
+        }
+      ]
     }
   ]
 }
