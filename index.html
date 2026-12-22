@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#064E3B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Noor-e-Islam — Quran Sharif, Selected Surahs, 6 Kalimat, Durood Pak & Fazilat, Naat Sharif" />
+
+  <title>Noor-e-Islam — نورِ اسلام</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icon.svg" />
+
+  <!-- Google Fonts: Arabic (Amiri Quran & Scheherazade New), Urdu (Noto Nastaliq Urdu), UI (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/style.css?v=100" />
+</head>
+<body>
+
+  <!-- ==================== SPLASH SCREEN ==================== -->
+  <div id="splash-screen" class="splash-screen" aria-label="Splash Screen">
+    <div class="splash-pattern"></div>
+    <div class="splash-content">
+      <div class="splash-bismillah arabic-text">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div>
+      <div class="splash-logo-ring">
+        <img src="./assets/icon.svg" alt="Quran Sharif Logo" class="splash-logo" />
+      </div>
+      <div class="splash-bismillah arabic-text" style="margin:0.35rem 0 0.25rem;font-size:1.35rem;color:#FFE999;">اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ</div>
+      <h1 class="splash-title-urdu urdu-text">نورِ اسلام</h1>
+      <p class="splash-title-en">NOOR-E-ISLAM</p>
+      <p class="splash-tagline">قرآنِ پاک • کلمات • درودِ پاک • نعتِ شریف</p>
+      <div class="splash-loader">
+        <div class="splash-loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-actions">
+        <button id="btn-menu-drawer" class="icon-btn" aria-label="Open Menu" title="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <button id="btn-back" class="icon-btn hidden" aria-label="Go Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-title-wrap">
+        <h2 id="header-title-urdu" class="header-title-urdu arabic-text is-long">اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ</h2>
+        <span id="header-title-en" class="header-title-en">Noor-e-Islam</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-notif-bell" class="icon-btn" aria-label="Notifications" title="Notifications & Updates" style="position:relative;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span id="notif-bell-badge" class="bell-badge hidden">1</span>
+        </button>
+        <button id="btn-refresh-app" class="icon-btn" aria-label="Refresh App" title="Refresh Latest Data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="main-content" class="main-content" role="main">
+      <!-- Views are rendered here dynamically by js/app.js -->
+    </main>
+
+    <!-- Floating Background Mini-Player Bar (shows when navigating away while audio plays) -->
+    <div id="mini-player" class="mini-player hidden">
+      <div class="mini-player-info" id="mini-player-open">
+        <span class="mini-player-dot">♪</span>
+        <div class="mini-player-text">
+          <div id="mini-player-title" class="mini-player-title urdu-text"></div>
+          <div id="mini-player-sub" class="mini-player-sub"></div>
+        </div>
+      </div>
+      <div class="mini-player-actions">
+        <button id="mini-btn-toggle" class="mini-btn" aria-label="Play or Pause">⏸</button>
+        <button id="mini-btn-close" class="mini-btn mini-btn-close" aria-label="Stop">✕</button>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar (5 Tabs: Home, Quran, Tasbeeh, Qibla, Naats) -->
+    <nav class="bottom-nav" aria-label="Main Navigation">
+      <button class="nav-item active" data-route="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-route="quran">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5a2 2 0 012-2h6a2 2 0 012 2v15a1 1 0 00-1-1H4a2 2 0 01-2-2V5z"/><path d="M22 5a2 2 0 00-2-2h-6a2 2 0 00-2 2v15a1 1 0 011-1h7a2 2 0 002-2V5z"/></svg>
+        <span>Quran</span>
+      </button>
+      <button class="nav-item" data-route="tasbeeh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="19" r="2"/><line x1="12" y1="16" x2="12" y2="17"/></svg>
+        <span>Tasbeeh</span>
+      </button>
+      <button class="nav-item" data-route="qibla">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>Qibla</span>
+      </button>
+      <button class="nav-item" data-route="naats">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>Naats</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== GITHUB DATA INFO MODAL ==================== -->
+  <div id="info-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>GitHub Data Integration</h3>
+        <button id="btn-close-modal" class="icon-btn-dark" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="status-pill" id="data-source-pill">Source: Local JSON</div>
+        <p class="modal-text" id="offline-summary-text">
+          <strong>Offline Storage:</strong> Checking...
+        </p>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;margin-bottom:0.85rem;">
+          <button id="btn-sync-offline" class="pin-submit-btn">✓ Save Full Quran Offline</button>
+          <button id="btn-clear-offline-audio" class="clear-audio-btn">🗑 Clear Offline Audio</button>
+        </div>
+        <p class="modal-text">
+          Quran Pak, Kalimat, Durood aur jo bhi Naat aap ek martaba play kar lein, woh khud-ba-khud aapke mobile mein save ho jati hain aur <strong>offline (bina internet)</strong> bhi chalti hain.
+        </p>
+        <p class="modal-text small" id="current-base-url"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN PIN CODE MODAL ==================== -->
+  <div id="admin-pin-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🔒 Admin Panel Access</h3>
+        <button id="btn-close-pin" class="icon-btn-dark" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" style="text-align:center;">
+        <p class="modal-text">Admin Panel kholne ke liye apna <strong>6-Digit PIN Code</strong> enter karein:</p>
+        <input
+          id="admin-pin-input"
+          class="pin-input"
+          type="password"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="••••••"
+          autocomplete="off"
+        />
+        <p id="pin-error" class="pin-error hidden">Ghalat PIN code! Dobara koshish karein.</p>
+        <button id="btn-unlock-admin" class="pin-submit-btn">Unlock Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE-OUT SIDEBAR MENU DRAWER ==================== -->
+  <div id="app-sidebar-overlay" class="sidebar-overlay hidden" role="dialog" aria-modal="true" aria-label="App Menu">
+    <aside id="app-sidebar" class="app-sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">
+          <img src="./assets/icon.svg" alt="Noor-e-Islam" class="sidebar-logo" />
+          <div>
+            <div class="sidebar-title-ur urdu-text">نورِ اسلام</div>
+            <div class="sidebar-title-en">NOOR-E-ISLAM • <span id="sidebar-ver-badge">v1.0.6</span></div>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="icon-btn-dark" aria-label="Close Menu">✕</button>
+      </div>
+      <div class="sidebar-salawat arabic-text">اَلصَّلٰوۃُ وَالسَّلَامُ عَلَیْکَ یَا رَسُوْلَ اللّٰہ ﷺ</div>
+
+      <div class="sidebar-body">
+        <div class="sidebar-section-lbl">Islamic Sections</div>
+        <button class="sidebar-item" data-drawer-route="home"><span>🏠</span><span>Home Dashboard</span></button>
+        <button class="sidebar-item" data-drawer-route="quran"><span>📖</span><span>Quran Sharif (30 Paras / 114 Surahs)</span></button>
+        <button class="sidebar-item" data-drawer-route="quran-audio"><span>🎧</span><span>Quran MP3 Audio</span></button>
+        <button class="sidebar-item" data-drawer-route="masajid"><span>🕌</span><span>Masajid Jama'at Times</span></button>
+        <button class="sidebar-item" data-drawer-route="books"><span>📚</span><span>Islamic Books</span></button>
+        <button class="sidebar-item" data-drawer-route="hadith"><span>📜</span><span>Sahih Bukhari (100 Hadiths)</span></button>
+        <button class="sidebar-item" data-drawer-route="naats"><span>🎵</span><span>Naat Sharif</span></button>
+        <button class="sidebar-item" data-drawer-route="allah-names"><span>✨</span><span>99 Names (Allah &amp; Nabi ﷺ)</span></button>
+        <button class="sidebar-item" data-drawer-route="durood"><span>💚</span><span>Durood-e-Pak &amp; Fazilat</span></button>
+        <button class="sidebar-item" data-drawer-route="duas"><span>🤲</span><span>Masnoon Duas</span></button>
+        <button class="sidebar-item" data-drawer-route="calendar"><span>🌙</span><span>Islamic Hijri Calendar</span></button>
+        <button class="sidebar-item" data-drawer-route="qibla"><span>🧭</span><span>Qibla Finder</span></button>
+        <button class="sidebar-item" data-drawer-route="tasbeeh"><span>📿</span><span>Digital Tasbeeh Counter</span></button>
+
+        <div class="sidebar-section-lbl" style="margin-top:0.75rem;">Settings &amp; Tools</div>
+        <button class="sidebar-item" data-drawer-tool="refresh" id="drawer-btn-refresh"><span>↻</span><span>Refresh Latest Data</span></button>
+        <button class="sidebar-item" data-drawer-tool="night" id="drawer-btn-night"><span>🌙</span><span id="drawer-night-lbl">Quran Night Mode: OFF</span></button>
+        <button class="sidebar-item" data-drawer-tool="share" id="drawer-btn-share"><span>📤</span><span>Share Noor-e-Islam App</span></button>
+        <button class="sidebar-item" data-drawer-tool="settings" id="drawer-btn-settings"><span>⚙️</span><span>Settings, Updates &amp; Storage</span></button>
+        <button class="sidebar-item sidebar-item-gold" data-drawer-tool="admin" id="drawer-btn-admin"><span>🔒</span><span>Admin Panel (PIN Required)</span></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== NOTIFICATION CENTER MODAL ==================== -->
+  <div id="notif-center-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Notifications">
+    <div class="modal-card" style="max-height:82vh;display:flex;flex-direction:column;">
+      <div class="modal-header">
+        <h3>🔔 Notifications &amp; Alerts</h3>
+        <button id="btn-close-notif-center" class="icon-btn-dark" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="notif-center-body" style="overflow-y:auto;display:flex;flex-direction:column;gap:0.65rem;">
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/app.js?v=100"></script>
+</body>
+</html>

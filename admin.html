@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor-e-Islam — Admin Panel (GitHub CMS)</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/admin.css?v=11" />
+</head>
+<body>
+  <header class="admin-topbar">
+    <div class="topbar-brand">
+      <img src="./assets/icon.svg" alt="Logo" class="brand-logo" />
+      <div>
+        <h1>Noor-e-Islam Admin Panel</h1>
+        <p>Direct GitHub CMS • Naat MP3, Surahs, Durood & Kalimat</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="conn-badge" class="conn-badge offline">Not Connected</span>
+      <a href="./index.html" class="btn btn-gold">← Back to App</a>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="admin-sidebar">
+      <button class="side-tab active" data-tab="settings">⚙️ GitHub Connect</button>
+      <button class="side-tab" data-tab="quranaudio">🎧 Quran MP3</button>
+      <button class="side-tab" data-tab="naats">🎵 Naat Sharif & MP3</button>
+      <button class="side-tab" data-tab="selected">📖 Selected Surahs</button>
+      <button class="side-tab" data-tab="durood">💚 Durood & Fazilat</button>
+      <button class="side-tab" data-tab="kalimat">⭐ 6 Kalimat</button>
+      <button class="side-tab" data-tab="companion">🏠 Home & Companion</button>
+      <button class="side-tab" data-tab="layout">📱 Menu &amp; Layout</button>
+      <button class="side-tab" data-tab="duas">🤲 Masnoon Duas</button>
+      <button class="side-tab" data-tab="masajid">🕌 Masajid Jama'at</button>
+      <button class="side-tab" data-tab="books">📚 Islamic Books</button>
+      <button class="side-tab" data-tab="hadith">📜 Hadith-e-Nabawi</button>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="admin-main">
+
+      <!-- ==================== TAB 1: GITHUB SETTINGS ==================== -->
+      <section id="tab-settings" class="tab-panel active">
+        <div class="panel-header">
+          <h2>GitHub Repository Connection</h2>
+          <p>Yahan apna GitHub Token lagayein taake aap jo bhi upload ya edit karein, direct aapke GitHub repo mein save ho jaye.</p>
+        </div>
+
+        <div class="card">
+          <div class="form-grid">
+            <div class="field">
+              <label>GitHub Username</label>
+              <input id="gh-owner" type="text" placeholder="abidoflove-prog" />
+            </div>
+            <div class="field">
+              <label>Repository Name</label>
+              <input id="gh-repo" type="text" placeholder="islami-app-data" />
+            </div>
+            <div class="field">
+              <label>Branch</label>
+              <input id="gh-branch" type="text" value="main" />
+            </div>
+            <div class="field full">
+              <label>GitHub Personal Access Token (PAT)</label>
+              <input id="gh-token" type="text" style="-webkit-text-security: disc;" autocomplete="off" spellcheck="false" placeholder="ghp_xxxxxxxxxxxx ya github_pat_xxxxxxxxxxxx" />
+              <small>Token sirf aapke apne computer ke browser (localStorage) mein save hota hai, kahin upload nahi hota.</small>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-save-gh" class="btn btn-primary">Save & Connect GitHub</button>
+            <button id="btn-test-gh" class="btn btn-outline">Test Connection</button>
+          </div>
+        </div>
+
+        <div class="card help-card">
+          <h3>GitHub Token 30 Seconds mein Kaise Banayein?</h3>
+          <ol class="steps-list">
+            <li>GitHub kholein -> upar right corner par apni <strong>Profile Picture</strong> -> <strong>Settings</strong> par click karein.</li>
+            <li>Left sidebar mein sabse neeche <strong>Developer settings</strong> -> <strong>Personal access tokens</strong> -> <strong>Tokens (classic)</strong> par click karein.</li>
+            <li><strong>Generate new token (classic)</strong> par click karein -> Note mein <code>Islami App Admin</code> likhein -> <strong><code>repo</code></strong> checkbox par tick lagayein -> neeche <strong>Generate token</strong> dabayein.</li>
+            <li>Jo token (`ghp_...`) banay usay copy karke upar box mein paste karein aur <strong>Save & Connect GitHub</strong> dabayein!</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: QURAN SHARIF MP3 UPLOAD ==================== -->
+      <section id="tab-quranaudio" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Quran Sharif MP3 (Arabic / Urdu / Arabic + Urdu)</h2>
+            <p>Teeno categories mein Surah ya Para ki MP3 upload karein — direct GitHub par save ho kar foran app mein chalegi!</p>
+          </div>
+          <button id="btn-reload-qa" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Quran MP3 Upload Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Category Select Karein</label>
+              <select id="qa-cat-select">
+                <option value="arabic">Arabic Only (صرف عربی تلاوت)</option>
+                <option value="urdu">Urdu Only (صرف اردو ترجمہ)</option>
+                <option value="arabic_urdu">Arabic + Urdu (عربی مع اردو ترجمہ)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Type Select Karein (Surah ya Para)</label>
+              <select id="qa-group-select">
+                <option value="surah">Surah-wise (114 Surahs)</option>
+                <option value="para">Para-wise (30 Paras)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="qa-num-label">Surah No. (1 - 114) — Number likhte hi naam khud aa jayega!</label>
+              <input id="qa-surah-num" type="number" min="1" max="114" placeholder="e.g. 1, 2, 36, 67..." />
+            </div>
+            <div class="field">
+              <label>Qari / Reciter Name (Optional)</label>
+              <input id="qa-reciter" type="text" placeholder="e.g. Qari Abdul Basit / Fateh Muhammad Jalandhri" />
+            </div>
+            <div class="field">
+              <label>Surah / Para Title (English — Auto-Fill)</label>
+              <input id="qa-title" type="text" placeholder="e.g. Surah Yaseen ya Para 30" />
+            </div>
+            <div class="field">
+              <label>Surah / Para Title (Urdu — Auto-Fill)</label>
+              <input id="qa-title-urdu" class="rtl-urdu" type="text" placeholder="سورۃ یٰسٓ یا پارہ ۳۰" />
+            </div>
+            <div class="field">
+              <label>Duration (Optional)</label>
+              <input id="qa-duration" type="text" placeholder="e.g. 14:20" />
+            </div>
+            <div class="field">
+              <label>Direct MP3 URL (Optional — auto GitHub par backup ho jayegi!)</label>
+              <input id="qa-audio-url" type="url" placeholder="https://server8.mp3quran.net/afs/036.mp3" />
+              <label class="check-inline">
+                <input id="qa-mirror-gh" type="checkbox" checked />
+                <span>Online link ko automatically mere GitHub mein save (backup) karo</span>
+              </label>
+            </div>
+
+            <div class="field full">
+              <label>Upload 1 ya Zyada Quran MP3 Files (Ctrl+A se sare Paras/Surahs ek sath select kar sakte hain!)</label>
+              <div class="file-drop">
+                <input id="qa-mp3-file" type="file" accept=".mp3,audio/mpeg,audio/*" multiple />
+                <p id="qa-mp3-status" class="muted">Chhoti files (10 MB tak) seedha yahan se upload karein. Bari Para files (12–25 MB) ke liye neeche GitHub Upload button use karein:</p>
+                <div class="btn-row" style="margin-top:0.55rem;justify-content:center;">
+                  <button type="button" id="btn-qa-open-gh-upload" class="btn btn-outline btn-sm">🌐 GitHub Par Upload Karein (12–25 MB)</button>
+                  <button type="button" id="btn-qa-pick-gh" class="btn btn-gold btn-sm">📂 GitHub Folder se File Chunein</button>
+                </div>
+                <select id="qa-gh-file-select" class="hidden" style="margin-top:0.55rem;width:100%;padding:0.55rem;border-radius:8px;border:1.5px solid var(--gold-400);font-weight:600;"></select>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-save-qa" class="btn btn-primary">⬆ Upload Quran MP3 & Save to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Quran MP3s (Teeno Categories)</h3>
+          <div id="qa-admin-list" class="admin-list">
+            <p class="muted">GitHub connect karke "Load from GitHub" dabayein.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: NAAT SHARIF & MP3 UPLOAD ==================== -->
+      <section id="tab-naats" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Naat Sharif & Direct MP3 Upload</h2>
+            <p>Naye Naat Khawan banayein, direct computer se MP3 upload karein aur Urdu Lyrics add karein.</p>
+          </div>
+          <button id="btn-reload-naats" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <!-- Add Reciter Form -->
+        <div class="card">
+          <h3>1. Naya Naat Khawan Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Naat Khawan Name (English)</label>
+              <input id="reciter-name" type="text" placeholder="e.g. Hafiz Tahir Qadri" />
+            </div>
+            <div class="field">
+              <label>Naat Khawan Name (Urdu)</label>
+              <input id="reciter-urdu" class="rtl-urdu" type="text" placeholder="حافظ طاہر قادری" />
+            </div>
+            <div class="field full">
+              <label>Subtitle (Urdu)</label>
+              <input id="reciter-sub" class="rtl-urdu" type="text" placeholder="معروف ثناء خوانِ رسول ﷺ" />
+            </div>
+          </div>
+          <button id="btn-add-reciter" class="btn btn-primary">+ Add Naat Khawan to GitHub</button>
+        </div>
+
+        <!-- Add Naat + Direct MP3 Upload Form -->
+        <div class="card">
+          <h3>2. Nayi Naat Add Karein (Direct MP3 Upload to GitHub)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Select Naat Khawan</label>
+              <select id="naat-reciter-select"></select>
+            </div>
+            <div class="field">
+              <label>Duration (Optional)</label>
+              <input id="naat-duration" type="text" placeholder="e.g. 05:30" />
+            </div>
+            <div class="field">
+              <label>Naat Title (English)</label>
+              <input id="naat-title" type="text" placeholder="e.g. Ya Nabi Salam Alaika" />
+            </div>
+            <div class="field">
+              <div class="row-between" style="gap:0.35rem;">
+                <label for="naat-title-urdu" style="margin:0;">Naat Title (Urdu / Sindhi)</label>
+                <button type="button" id="btn-convert-title-urdu" class="btn btn-outline btn-sm" style="padding:0.18rem 0.55rem;font-size:0.7rem;">✨ اردو / سنڌي</button>
+              </div>
+              <input id="naat-title-urdu" class="rtl-urdu" type="text" placeholder="یا نبی سلام علیک" />
+            </div>
+
+            <div class="field full">
+              <label>Upload MP3 Audio File (Direct GitHub `audio/` folder mein upload hogi)</label>
+              <div class="file-drop">
+                <input id="naat-mp3-file" type="file" accept=".mp3,audio/mpeg,audio/*" />
+                <p id="mp3-status" class="muted">Chhoti files (10 MB tak) seedha select karein. Bari files (12–25 MB) ke liye neeche GitHub Upload button use karein:</p>
+                <div class="btn-row" style="margin-top:0.55rem;justify-content:center;">
+                  <button type="button" id="btn-naat-open-gh-upload" class="btn btn-outline btn-sm">🌐 GitHub Par Upload Karein (12–25 MB)</button>
+                  <button type="button" id="btn-naat-pick-gh" class="btn btn-gold btn-sm">📂 GitHub Folder se File Chunein</button>
+                </div>
+                <select id="naat-gh-file-select" class="hidden" style="margin-top:0.55rem;width:100%;padding:0.55rem;border-radius:8px;border:1.5px solid var(--gold-400);font-weight:600;"></select>
+              </div>
+            </div>
+
+            <div class="field full">
+              <label>Ya Direct Audio URL Paste Karein (Auto-fill ho jayega agar MP3 upload ki ho)</label>
+              <input id="naat-audio-url" type="url" placeholder="https://raw.githubusercontent.com/..." />
+              <label class="check-inline">
+                <input id="naat-mirror-gh" type="checkbox" checked />
+                <span>Online link ko automatically mere GitHub mein save (backup) karo</span>
+              </label>
+            </div>
+
+            <div class="field full">
+              <div class="row-between" style="gap:0.5rem;margin-bottom:0.25rem;">
+                <label for="naat-lyrics" style="margin:0;">Naat Lyrics (Urdu / Sindhi) — Auto-Highlight &amp; LRC Sync Supported</label>
+                <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                  <select id="naat-script-lang" class="lang-pill-select" title="Convert Language">
+                    <option value="ur">اردو (Urdu)</option>
+                    <option value="sd">سنڌي (Sindhi)</option>
+                  </select>
+                  <label class="check-inline" style="margin:0;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                    <input id="naat-auto-urdu" type="checkbox" checked />
+                    <span>✨ Auto Convert</span>
+                  </label>
+                  <button type="button" id="btn-convert-naat-urdu" class="btn btn-gold btn-sm">✨ Roman → Convert</button>
+                  <button type="button" id="btn-undo-naat-urdu" class="btn btn-outline btn-sm hidden">↩ Undo</button>
+                </div>
+              </div>
+              <textarea id="naat-lyrics" class="rtl-urdu" rows="5" placeholder="نعت کے اشعار یہاں لکھیں... (Urdu ya Sindhi chun kar Roman likhein)&#10;[00:12] بھر دو جھولی میری تاجدارِ مدینہ"></textarea>
+              <p class="muted" style="margin-top:4px;font-size:11.5px;">Tip: Upar se <strong>اردو</strong> ya <strong>سنڌي (Sindhi)</strong> select karein aur Roman mein likh kar <strong>✨ Roman → Convert</strong> dabayein (ya Auto Convert ON rakhein)!</p>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-save-naat" class="btn btn-primary">⬆ Upload MP3 & Save Naat to GitHub</button>
+          </div>
+        </div>
+
+        <!-- Existing Reciters & Naats List -->
+        <div class="card">
+          <div class="naat-header-bar">
+            <h3 style="margin-bottom:0;padding-bottom:0;border-bottom:none;">Maujooda Naat Khawan aur Naats</h3>
+            <div class="naat-header-tools">
+              <button type="button" id="btn-naat-show-all" class="naat-all-pill hidden">📋 Sab (0)</button>
+              <input id="naat-admin-search" class="naat-search-input" type="search" placeholder="🔍 Naat search karein..." />
+            </div>
+          </div>
+          <div id="naat-reciter-tabs" class="naat-reciter-tabs hidden"></div>
+          <div id="naats-admin-list" class="admin-list" style="margin-top:0.9rem;">
+            <p class="muted">GitHub connect karke "Load from GitHub" dabayein.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: SELECTED SURAHS ==================== -->
+      <section id="tab-selected" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Selected Surahs (منتخب سورتیں و آیات)</h2>
+            <p>Koi bhi mukammal Surah ya kisi Surah ki khas ayaten (maslan Baqarah 285-286) add/delete karein.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-default-selected" class="btn btn-gold">✨ Push New Surahs (22) to GitHub</button>
+            <button id="btn-reload-selected" class="btn btn-outline">↻ Load from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Selected Surah / Ayaten Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Surah Number (1 - 114)</label>
+              <input id="sel-num" type="number" min="1" max="114" placeholder="e.g. 36 (Yaseen) ya 2 (Baqarah)" />
+            </div>
+            <div class="field">
+              <label>Name (English)</label>
+              <input id="sel-name" type="text" placeholder="e.g. Surah Yaseen" />
+            </div>
+            <div class="field">
+              <label>Arabic Name</label>
+              <input id="sel-arabic" class="rtl-arabic" type="text" placeholder="سُورَةُ يٰسٓ" />
+            </div>
+            <div class="field">
+              <label>Urdu Name</label>
+              <input id="sel-urdu" class="rtl-urdu" type="text" placeholder="سورۃ یٰسٓ" />
+            </div>
+            <div class="field">
+              <label>Start Ayah (Optional — sirf khas ayaton ke liye)</label>
+              <input id="sel-start" type="number" min="1" placeholder="e.g. 285 (khali chhorein poori Surah ke liye)" />
+            </div>
+            <div class="field">
+              <label>End Ayah (Optional)</label>
+              <input id="sel-end" type="number" min="1" placeholder="e.g. 286" />
+            </div>
+            <div class="field">
+              <label>Total Ayat Count</label>
+              <input id="sel-count" type="number" min="1" placeholder="e.g. 83 ya 2" />
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <select id="sel-type">
+                <option value="مکی">مکی (Makki)</option>
+                <option value="مدنی">مدنی (Madani)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Fazilat (Urdu)</label>
+              <textarea id="sel-fazilat" class="rtl-urdu" rows="3" placeholder="اس سورت یا آیت کی فضیلت اردو میں لکھیں..."></textarea>
+            </div>
+          </div>
+          <button id="btn-add-selected" class="btn btn-primary">+ Save Selected Surah to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Selected Surahs</h3>
+          <div id="selected-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: DUROOD & FAZILAT ==================== -->
+      <section id="tab-durood" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Salawat & Fazilat (درودِ پاک اور فضیلت)</h2>
+            <p>Naye Durood-e-Pak aur unki Urdu Fazilat add ya delete karein.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-default-durood" class="btn btn-gold">✨ Push New Durood (12) to GitHub</button>
+            <button id="btn-reload-durood" class="btn btn-outline">↻ Load from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Naya Durood-e-Pak Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Title (English)</label>
+              <input id="dur-title" type="text" placeholder="e.g. Durood-e-Nariya" />
+            </div>
+            <div class="field">
+              <label>Title (Urdu)</label>
+              <input id="dur-urdu" class="rtl-urdu" type="text" placeholder="درودِ ناریہ" />
+            </div>
+            <div class="field full">
+              <label>Short Tag (Urdu)</label>
+              <input id="dur-tag" class="rtl-urdu" type="text" placeholder="مشکلات کا حل" />
+            </div>
+            <div class="field full">
+              <label>Arabic Text</label>
+              <textarea id="dur-arabic" class="rtl-arabic" rows="4" placeholder="اَللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً..."></textarea>
+            </div>
+            <div class="field full">
+              <label>Fazilat (Urdu)</label>
+              <textarea id="dur-fazilat" class="rtl-urdu" rows="3" placeholder="درودِ پاک کی فضیلت اردو میں لکھیں..."></textarea>
+            </div>
+          </div>
+          <button id="btn-add-durood" class="btn btn-primary">+ Save Durood to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Durood-e-Pak</h3>
+          <div id="durood-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: 6 KALIMAT ==================== -->
+      <section id="tab-kalimat" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>6 Kalimat (چھ کلمے)</h2>
+            <p>Kalimat ka Arabic text aur Urdu tarjuma edit ya update karein.</p>
+          </div>
+          <button id="btn-reload-kalimat" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Kalimat (Edit & Save to GitHub)</h3>
+          <div id="kalimat-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: HOME & COMPANION CONTROL ==================== -->
+      <section id="tab-companion" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Home Screen, Tasbeeh &amp; Daily Inspiration</h2>
+            <p>Home screen ka Greeting, Prayer City, All Features show/hide, Daily Inspiration aur Tasbeeh Azkar direct GitHub se control karein.</p>
+          </div>
+          <button id="btn-reload-companion" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card" style="border:1.5px solid #D4AF37;background:linear-gradient(135deg,#FFFDF7,#FFF9E6);">
+          <h3>📢 Send Instant Notification / Message to All Mobile Users</h3>
+          <p class="muted" style="margin-bottom:0.7rem;">Yahan se koi bhi Islamic message, Jummah/Eid ailan ya Masjid alert likh kar <strong>Send</strong> karein — sab users ke mobile par foran Notification aur 🔔 Bell mein aa jayega!</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Notification Title</label>
+              <input id="ann-title" type="text" placeholder="e.g. 🕌 Jummah Mubarak / Masjid Ailan" />
+            </div>
+            <div class="field full">
+              <label>Message (Urdu / Roman Urdu / English)</label>
+              <textarea id="ann-body" rows="2" placeholder="e.g. Aaj Muhammadi Masjid mein Jummah ki Jama'at 02:45 PM par hogi."></textarea>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-send-admin-notif" class="btn btn-primary">📢 Send Notification Now</button>
+            <button id="btn-clear-admin-notif" class="btn btn-outline btn-sm">Clear Active Message</button>
+          </div>
+          <div id="ann-active-preview" class="muted" style="margin-top:0.6rem;font-size:0.82rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Home Screen Settings &amp; Features Show/Hide</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Home Greeting Title</label>
+              <input id="comp-greeting" type="text" placeholder="Assalamu Alaikum 👋" />
+            </div>
+            <div class="field">
+              <label>Default Prayer City (Sab users ke Dashboard par show hoga)</label>
+              <select id="comp-city-select"></select>
+            </div>
+            <div class="field">
+              <label>Ya Custom City Name (Agar list mein na ho)</label>
+              <input id="comp-city" type="text" placeholder="e.g. Shikarpur, Sukkur, Larkana..." />
+            </div>
+            <div class="field">
+              <label>Default Fiqh (Pakistan Standard: Hanafi)</label>
+              <select id="comp-school">
+                <option value="1">Hanafi (Pakistan Standard)</option>
+                <option value="0">Shafi'i / Standard</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>🌙 Hijri Date Adjustment (Chaand / Ruet-e-Hilal ke hisab se)</label>
+              <select id="comp-hijri-offset">
+                <option value="-2">-2 Days</option>
+                <option value="-1">-1 Day (1 din kam)</option>
+                <option value="0" selected>0 (Auto / Default)</option>
+                <option value="1">+1 Day (1 din zyada)</option>
+                <option value="2">+2 Days</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Default Dashboard Masjid (Optional — agar select karein to sab ke Dashboard par is Masjid ka Jama'at time chalega)</label>
+              <select id="comp-default-masjid">
+                <option value="">-- City Azan Prayer Times (Default) --</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>🖼️ Dashboard Card Photo Upload (Direct GitHub par save hogi)</label>
+              <input id="comp-hero-file" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>Ya Direct Dashboard Photo URL (Khali chhodein = Default Madinah Photo)</label>
+              <input id="comp-hero-url" type="url" placeholder="https://raw.githubusercontent.com/..." />
+            </div>
+            <div class="field full">
+              <img id="comp-hero-preview" src="./assets/hero-madinah.jpg" alt="Dashboard Photo Preview" style="width:100%;max-height:140px;object-fit:cover;border-radius:12px;border:1.5px solid #D4AF37;" />
+            </div>
+          </div>
+          <button id="btn-save-home-cfg" class="btn btn-primary">☁ Save Home Settings to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>📲 App Version &amp; Live OTA Update (Bina APK Install Kiye Update Bhejein!)</h3>
+          <p class="muted" style="margin-bottom:0.8rem;">Ab bar-bar APK install karne ki zaroorat nahi! Naya Version Number likhein (maslan <code>1.0.3</code>) aur <strong>"🚀 Push Live OTA Update (No APK)"</strong> dabayein — sab users ke mobile mein Settings → <strong>Update Now</strong> par click karte hi 2 seconds mein app update ho jayegi!</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>Latest App Version (e.g. 1.0.3 ya 1.1.0)</label>
+              <input id="comp-latest-ver" type="text" placeholder="1.0.3" />
+            </div>
+            <div class="field">
+              <label>APK Download Link (Khali chhodein = Direct In-App OTA Update!)</label>
+              <input id="comp-apk-url" type="url" placeholder="Khali chhodein for 2-second In-App Update" />
+            </div>
+            <div class="field full">
+              <label>Update Notes (Kya Naya Hai — Users ko nazar aayega)</label>
+              <input id="comp-update-notes" type="text" placeholder="e.g. Naye Islamic books, speed improvement aur bug fixes." />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-push-ota-live" class="btn btn-primary">🚀 Push Live OTA Update (No APK Needed)</button>
+            <button id="btn-save-app-update" class="btn btn-gold">Save Version Info Only</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Daily Inspiration Add Karein (Rozana Ayat / Hadith)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Arabic Text</label>
+              <input id="insp-arabic" class="rtl-arabic" type="text" placeholder="وَاذْكُرْ رَّبَّكَ إِذَا نَسِيتَ" />
+            </div>
+            <div class="field">
+              <label>English Translation</label>
+              <input id="insp-en" type="text" placeholder="And remember your Lord when you forget." />
+            </div>
+            <div class="field">
+              <label>Reference (e.g. Quran 18:24)</label>
+              <input id="insp-ref" type="text" placeholder="Quran 18:24" />
+            </div>
+            <div class="field full">
+              <label>Urdu Tarjuma</label>
+              <input id="insp-ur" class="rtl-urdu" type="text" placeholder="اور جب بھول جاؤ تو اپنے رب کو یاد کرو۔" />
+            </div>
+          </div>
+          <button id="btn-add-insp" class="btn btn-gold">+ Add Daily Inspiration to GitHub</button>
+          <div id="insp-admin-list" class="admin-list" style="margin-top:0.9rem;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Tasbeeh Azkar Add Karein (تسبیح کے اذکار)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Zikr Arabic</label>
+              <input id="tas-arabic" class="rtl-arabic" type="text" placeholder="سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ" />
+            </div>
+            <div class="field">
+              <label>English Meaning</label>
+              <input id="tas-en" type="text" placeholder="Glory be to Allah" />
+            </div>
+            <div class="field">
+              <label>Default Target (33 / 100 / 1000)</label>
+              <input id="tas-target" type="number" value="100" min="1" />
+            </div>
+            <div class="field full">
+              <label>Urdu Tarjuma</label>
+              <input id="tas-ur" class="rtl-urdu" type="text" placeholder="اللہ پاک ہے اپنی تعریف کے ساتھ" />
+            </div>
+          </div>
+          <button id="btn-add-tasbeeh" class="btn btn-primary">+ Add Tasbeeh Zikr to GitHub</button>
+          <div id="tasbeeh-admin-list" class="admin-list" style="margin-top:0.9rem;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: MASNOON DUAS ==================== -->
+      <section id="tab-duas" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Masnoon Duas (مسنون دعائیں)</h2>
+            <p>Rozmara ki Masnoon Duas Arabic aur Urdu tarjume ke sath add ya delete karein.</p>
+          </div>
+          <button id="btn-reload-duas" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Masnoon Dua Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Title (English)</label>
+              <input id="dua-title" type="text" placeholder="e.g. Safar ki Dua" />
+            </div>
+            <div class="field">
+              <label>Title (Urdu)</label>
+              <input id="dua-urdu-title" class="rtl-urdu" type="text" placeholder="سفر کی دعا" />
+            </div>
+            <div class="field full">
+              <label>Dua Arabic Text</label>
+              <textarea id="dua-arabic" class="rtl-arabic" rows="3" placeholder="عربی دعا یہاں لکھیں..."></textarea>
+            </div>
+            <div class="field full">
+              <label>Urdu Tarjuma</label>
+              <textarea id="dua-urdu" class="rtl-urdu" rows="3" placeholder="اردو ترجمہ یہاں لکھیں..."></textarea>
+            </div>
+          </div>
+          <button id="btn-add-dua" class="btn btn-primary">+ Save Dua to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Masnoon Duas</h3>
+          <div id="duas-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 8: MASAJID JAMA'AT TIMES ==================== -->
+      <section id="tab-masajid" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Masajid Jama'at Times (مساجد اوقاتِ جماعت)</h2>
+            <p>Apne shehar ki tamam masajid ke Fajr, Zuhar, Asr, Maghrib, Isha aur Jummah ke jama'at timings khud add aur update karein.</p>
+          </div>
+          <button id="btn-reload-masajid" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>City Name (Shehar ka Naam)</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>City Name</label>
+              <input id="mas-city" type="text" placeholder="e.g. Sukkur, Karachi, Lahore" />
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <button id="btn-save-mas-city" class="btn btn-outline">✓ Save City Name</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="mas-form-heading">Nayi Masjid Add Karein (ya Edit Karein)</h3>
+          <input id="mas-edit-id" type="hidden" value="" />
+          <div class="form-grid">
+            <div class="field">
+              <label>Masjid Name</label>
+              <input id="mas-name" type="text" placeholder="e.g. Masjid Babul Islam" />
+            </div>
+            <div class="field">
+              <label>Area / Address</label>
+              <input id="mas-area" type="text" placeholder="e.g. Anaj Bazar Sukkur" />
+            </div>
+            <div class="field full">
+              <label>Google Maps Link (Optional)</label>
+              <input id="mas-map" type="url" placeholder="https://maps.google.com/..." />
+            </div>
+            <div class="field">
+              <label>Masjid Photo Upload (Optional — GitHub par save hogi)</label>
+              <input id="mas-photo-file" type="file" accept="image/*" />
+            </div>
+            <div class="field">
+              <label>Ya Direct Photo URL (Auto-fill if uploaded)</label>
+              <input id="mas-photo-url" type="url" placeholder="https://raw.githubusercontent.com/..." />
+            </div>
+            <div class="field">
+              <label>Fajr Jama'at (فجر)</label>
+              <input id="mas-fajr" type="text" placeholder="06:45 AM" />
+            </div>
+            <div class="field">
+              <label>Zuhar Jama'at (ظہر)</label>
+              <input id="mas-zuhar" type="text" placeholder="01:15 PM" />
+            </div>
+            <div class="field">
+              <label>Asr Jama'at (عصر)</label>
+              <input id="mas-asr" type="text" placeholder="04:30 PM" />
+            </div>
+            <div class="field">
+              <label>Maghrib Jama'at (مغرب)</label>
+              <input id="mas-maghrib" type="text" placeholder="05:34 PM" />
+            </div>
+            <div class="field">
+              <label>Isha Jama'at (عشاء)</label>
+              <input id="mas-isha" type="text" placeholder="07:15 PM" />
+            </div>
+            <div class="field">
+              <label>Jummah Jama'at (جمعہ)</label>
+              <input id="mas-jummah" type="text" placeholder="01:15 PM" />
+            </div>
+            <div class="field full" style="margin-top:0.35rem;padding-top:0.55rem;border-top:1px dashed #D8D0C0;">
+              <label style="color:#064E3B;font-weight:700;">🔊 Masjid Azan Times (Optional — Khali chhodein to City ka auto Azan time chalega)</label>
+            </div>
+            <div class="field">
+              <label>Fajr Azan (فجر اذان)</label>
+              <input id="mas-azan-fajr" type="text" placeholder="05:45 AM" />
+            </div>
+            <div class="field">
+              <label>Zuhar Azan (ظہر اذان)</label>
+              <input id="mas-azan-zuhar" type="text" placeholder="12:30 PM" />
+            </div>
+            <div class="field">
+              <label>Asr Azan (عصر اذان)</label>
+              <input id="mas-azan-asr" type="text" placeholder="04:00 PM" />
+            </div>
+            <div class="field">
+              <label>Maghrib Azan (مغرب اذان)</label>
+              <input id="mas-azan-maghrib" type="text" placeholder="05:31 PM" />
+            </div>
+            <div class="field">
+              <label>Isha Azan (عشاء اذان)</label>
+              <input id="mas-azan-isha" type="text" placeholder="07:00 PM" />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-save-masjid" class="btn btn-primary">+ Save Masjid to GitHub</button>
+            <button id="btn-cancel-masjid" class="btn btn-outline hidden">Cancel Edit</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🔔 Namaz &amp; Masjid Notification Timings (3 Alerts Control)</h3>
+          <p class="muted" style="margin-bottom:0.75rem;">Yahan se set karein ke mobile par <strong>Azan</strong> ke waqt, <strong>Jama'at se pehle</strong>, aur <strong>Jama'at shuru hone</strong> par alag-alag notification aaye:</p>
+          <div class="form-grid">
+            <div class="field">
+              <label>1️⃣ Azan ke Waqt Notification</label>
+              <select id="comp-notif-azan">
+                <option value="1" selected>ON — Azan ke waqt alert aaye</option>
+                <option value="0">OFF — Band</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>2️⃣ Namaz / Jama'at se Kitne Min Pehle</label>
+              <select id="comp-notif-before">
+                <option value="0">OFF (Band)</option>
+                <option value="5" selected>5 Minutes Pehle</option>
+                <option value="10">10 Minutes Pehle</option>
+                <option value="15">15 Minutes Pehle</option>
+                <option value="20">20 Minutes Pehle</option>
+                <option value="30">30 Minutes Pehle</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>3️⃣ Exact Namaz / Jama'at Start Hone par Alag Notification</label>
+              <select id="comp-notif-attime">
+                <option value="1" selected>ON — Jama'at start par alag notification aaye</option>
+                <option value="0">OFF — Band</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-save-mas-notifs" class="btn btn-primary">🔔 Save Notification Timings to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Masajid</h3>
+          <div id="masajid-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6B: MENU & LAYOUT (HOME GRID + LEFT SIDEBAR) ==================== -->
+      <section id="tab-layout" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>📱 Menu &amp; Layout Control (Home Screen + Sidebar Menu)</h2>
+            <p>Home screen par features ki tarteeb (↑ ↓), tadaad (3/6/8/More) aur Left Sidebar Menu (☰) mein konse options nazar aayein sab yahan se control karein!</p>
+          </div>
+          <button id="btn-reload-layout" class="btn btn-outline">↻ Load from GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>🏠 Home Screen Features — Order (↑ ↓) &amp; Limit (+More)</h3>
+          <div class="form-grid">
+            <div class="field full">
+              <label>Home Screen par Pehle Kitne Features Show Hon (Baaki "More" button mein chalein jayein ge)</label>
+              <select id="comp-feat-limit">
+                <option value="0">Sab Show Karein (All)</option>
+                <option value="3">3 Features + More Button</option>
+                <option value="4">4 Features + More Button</option>
+                <option value="6">6 Features + More Button</option>
+                <option value="7">7 Features + More Button (2 Rows)</option>
+                <option value="8">8 Features + More Button</option>
+                <option value="11">11 Features + More Button (3 Rows)</option>
+                <option value="12">12 Features + More Button</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Home Screen Features — Tick/Untick aur Tarteeb (↑ ↓ se jo chahein #1 par rakhein!)</label>
+              <div id="comp-features-checks" style="display:flex;flex-direction:column;gap:0.4rem;margin-top:0.35rem;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>☰ Left Sidebar Menu Bar — Konse Options Show Hon</h3>
+          <p class="muted" style="margin-bottom:0.65rem;">Jis option par tick hoga woh mobile app ke left side wale <strong>☰ Menu Sidebar</strong> mein nazar aayega:</p>
+          <div id="comp-sidebar-checks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:0.45rem;margin-bottom:0.85rem;"></div>
+          <button id="btn-save-layout-cfg" class="btn btn-primary">☁ Save Menu &amp; Layout to GitHub</button>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 9: ISLAMIC BOOKS LIBRARY ==================== -->
+      <section id="tab-books" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Islamic Books Library (مکمل اسلامی کتب)</h2>
+            <p>Complete Islamic books (jaise Barkat-ul-Salat) add karein — Archive.org ka link ya PDF link daalein, app mein page-by-page book reader chalega!</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-default-books" class="btn btn-gold">✨ Push Default Books (2) to GitHub</button>
+            <button id="btn-reload-books" class="btn btn-outline">↻ Load from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Complete Book Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Book Title (English)</label>
+              <input id="book-title" type="text" placeholder="e.g. Barkat-ul-Salat" />
+            </div>
+            <div class="field">
+              <label>Book Title (Urdu / Sindhi / Arabic)</label>
+              <input id="book-title-ur" class="rtl-urdu" type="text" placeholder="برکاتُ الصَّلٰوۃ" />
+            </div>
+            <div class="field">
+              <label>Author / Compiler</label>
+              <input id="book-author" type="text" placeholder="e.g. Faqir Muhammad Ismail Naqshbandi" />
+            </div>
+            <div class="field">
+              <label>Language</label>
+              <input id="book-lang" type="text" placeholder="Urdu / Sindhi / Arabic" />
+            </div>
+            <div class="field full">
+              <label>Archive.org Book Link ya ID (e.g. https://archive.org/details/barkat-ul-salat)</label>
+              <input id="book-archive-url" type="text" placeholder="https://archive.org/details/barkat-ul-salat" />
+            </div>
+            <div class="field">
+              <label>Total Pages (Safhaat ki tadaad)</label>
+              <input id="book-pages" type="number" min="1" placeholder="365" />
+            </div>
+            <div class="field">
+              <label>📄 PDF File Upload (Direct GitHub `books/` mein save hogi)</label>
+              <input id="book-pdf-file" type="file" accept="application/pdf" />
+            </div>
+            <div class="field full">
+              <label>Ya Direct PDF Link (GitHub / Archive.org — Auto-fill if uploaded)</label>
+              <input id="book-pdf-url" type="url" placeholder="https://raw.githubusercontent.com/.../books/kitab.pdf" />
+              <div class="btn-row" style="margin-top:0.45rem;">
+                <button type="button" id="btn-book-open-gh-upload" class="btn btn-outline btn-sm">🌐 Open GitHub `books/` Upload (Large PDFs)</button>
+                <button type="button" id="btn-book-pick-gh" class="btn btn-outline btn-sm">📂 Pick PDF from GitHub `books/`</button>
+              </div>
+              <select id="book-gh-file-select" class="hidden" style="margin-top:0.45rem;"></select>
+            </div>
+            <div class="field full">
+              <label>Short Subtitle / Description</label>
+              <input id="book-subtitle" type="text" placeholder="e.g. Durood Pak jo Kamil ain Mukammal Majmuo" />
+            </div>
+          </div>
+          <button id="btn-add-book" class="btn btn-primary">+ Save Complete Book to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Islamic Books (GitHub Backup Status)</h3>
+          <p class="muted" style="margin-bottom:0.75rem;">Agar aap chahte hain ke kal Archive.org se kitab delete bhi ho jaye to aapke GitHub mein mehfooz rahe: neeche <strong>"⬇ 1. Download PDF"</strong> dabakar file save karein aur <strong>"☁ 2. Save PDF to GitHub"</strong> se apne GitHub mein upload kar dein!</p>
+          <input id="book-row-pdf-picker" type="file" accept="application/pdf" class="hidden" />
+          <div id="books-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 10: HADITH-E-NABAWI (SAHIH BUKHARI) ==================== -->
+      <section id="tab-hadith" class="tab-panel">
+        <div class="panel-header row-between">
+          <div>
+            <h2>Sahih al-Bukhari — Hadith-e-Nabawi ﷺ</h2>
+            <p>100 Sahih Bukhari Hadiths GitHub par push karein, ya apni nayi Hadith add/delete karein.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sync-default-hadith" class="btn btn-gold">✨ Push 100 Sahih Bukhari Hadiths to GitHub</button>
+            <button id="btn-reload-hadith" class="btn btn-outline">↻ Load from GitHub</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Nayi Hadith Add Karein</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Hadith Number</label>
+              <input id="had-num" type="number" min="1" placeholder="e.g. 101" />
+            </div>
+            <div class="field">
+              <label>Reference (Hawala)</label>
+              <input id="had-ref" class="rtl-urdu" type="text" placeholder="صحیح بخاری: 101" />
+            </div>
+            <div class="field full">
+              <label>Arabic Text</label>
+              <textarea id="had-arabic" class="rtl-arabic" rows="3" placeholder="حَدَّثَنَا..."></textarea>
+            </div>
+            <div class="field full">
+              <label>Urdu Translation (اردو ترجمہ)</label>
+              <textarea id="had-urdu" class="rtl-urdu" rows="3" placeholder="حدیث شریف کا اردو ترجمہ لکھیں..."></textarea>
+            </div>
+          </div>
+          <button id="btn-add-hadith" class="btn btn-primary">+ Save Hadith to GitHub</button>
+        </div>
+
+        <div class="card">
+          <h3>Maujooda Hadiths (<span id="hadith-admin-count">0</span>)</h3>
+          <div id="hadith-admin-list" class="admin-list"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Edit Item Modal (Quran MP3 & Naat) -->
+  <div id="edit-modal" class="admin-modal-overlay hidden">
+    <div class="admin-modal-card">
+      <div class="admin-modal-head">
+        <h3 id="edit-modal-heading">✏️ Edit Item</h3>
+        <button id="btn-close-edit" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label>Title (English)</label>
+            <input id="edit-title" type="text" />
+          </div>
+          <div class="field">
+            <label>Title (Urdu)</label>
+            <input id="edit-title-urdu" class="rtl-urdu" type="text" />
+          </div>
+          <div class="field" id="edit-reciter-wrap">
+            <label>Qari / Reciter Name</label>
+            <input id="edit-reciter" type="text" />
+          </div>
+          <div class="field">
+            <label>Duration</label>
+            <input id="edit-duration" type="text" placeholder="e.g. 05:30" />
+          </div>
+          <div class="field full">
+            <label>Audio MP3 URL</label>
+            <input id="edit-audio-url" type="url" />
+          </div>
+          <div class="field full hidden" id="edit-lyrics-wrap">
+            <div class="row-between" style="gap:0.5rem;margin-bottom:0.25rem;">
+              <label for="edit-lyrics" style="margin:0;">Lyrics (Urdu / Sindhi)</label>
+              <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                <select id="edit-script-lang" class="lang-pill-select" title="Convert Language">
+                  <option value="ur">اردو (Urdu)</option>
+                  <option value="sd">سنڌي (Sindhi)</option>
+                </select>
+                <label class="check-inline" style="margin:0;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                  <input id="edit-auto-urdu" type="checkbox" checked />
+                  <span>✨ Auto Convert</span>
+                </label>
+                <button type="button" id="btn-convert-edit-urdu" class="btn btn-gold btn-sm">✨ Roman → Convert</button>
+              </div>
+            </div>
+            <textarea id="edit-lyrics" class="rtl-urdu" rows="4"></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-save-edit" class="btn btn-primary">✓ Save Changes to GitHub</button>
+          <button id="btn-cancel-edit" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Lyrics Tap-to-Sync Studio Modal -->
+  <div id="sync-modal" class="admin-modal-overlay hidden">
+    <div class="admin-modal-card sync-modal-card">
+      <div class="admin-modal-head">
+        <div>
+          <h3 id="sync-modal-heading">⏱ Live Lyrics Sync Studio</h3>
+          <div id="sync-modal-sub" style="font-size:0.75rem;color:rgba(255,255,255,0.75);margin-top:2px;">Play dabayein aur jaise hi agli line shuru ho, Spacebar ya Stamp button dabayein</div>
+        </div>
+        <button id="btn-close-sync" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <div class="sync-player-bar">
+          <audio id="sync-audio" controls preload="auto"></audio>
+          <div class="sync-player-tools">
+            <button id="btn-sync-back3" class="btn btn-outline btn-sm">⏪ -3s</button>
+            <span id="sync-current-time" class="sync-clock">00:00</span>
+            <button id="btn-sync-fwd3" class="btn btn-outline btn-sm">+3s ⏩</button>
+          </div>
+        </div>
+
+        <div class="sync-action-bar">
+          <button id="btn-sync-stamp" class="btn btn-primary sync-stamp-btn">⏱ Stamp Next Line (Space)</button>
+          <button id="btn-sync-undo" class="btn btn-outline btn-sm">↩ Undo</button>
+          <button id="btn-sync-reset" class="btn btn-danger btn-sm">↺ Reset All</button>
+        </div>
+
+        <div id="sync-lines-list" class="sync-lines-list"></div>
+
+        <div class="btn-row" style="margin-top:0.85rem;">
+          <button id="btn-sync-save" class="btn btn-gold">☁ Save Synced Lyrics to GitHub</button>
+          <button id="btn-sync-cancel" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live MP3 Upload Progress Banner -->
+  <div id="upload-progress-banner" class="upload-progress-banner hidden">
+    <div class="upload-progress-top">
+      <span id="upload-progress-label">Uploading MP3...</span>
+      <strong id="upload-progress-pct">0%</strong>
+    </div>
+    <div class="upload-progress-track">
+      <div id="upload-progress-fill" class="upload-progress-fill" style="width:0%"></div>
+    </div>
+    <div id="upload-progress-meta" class="upload-progress-meta">Preparing file...</div>
+  </div>
+
+  <div id="admin-toast" class="admin-toast hidden"></div>
+
+  <script type="module" src="./js/admin.js?v=51"></script>
+</body>
+</html>
