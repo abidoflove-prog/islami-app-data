@@ -215,9 +215,7 @@
   "homeFeaturesV2": true,
   "sidebarItems": [
     "home",
-    "quran",
     "masajid",
-    "allah-names",
     "tool:night",
     "tool:share",
     "tool:settings",
